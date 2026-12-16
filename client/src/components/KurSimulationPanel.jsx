@@ -1,6 +1,7 @@
 import {
   READINESS_GRADE_META,
   formatIdr,
+  formatIdrParts,
   formatPercent,
 } from '../utils/formatters.js';
 
@@ -19,55 +20,55 @@ export default function KurSimulationPanel({
   const gradeMeta = READINESS_GRADE_META[grade] || READINESS_GRADE_META.BELUM_SIAP;
   const isDsrSafe = dsr <= 35;
 
-  const scoreBarColor =
-    score >= 80
-      ? 'bg-[#0F5132]'
-      : score >= 65
-        ? 'bg-[#0F5132]'
-        : score >= 50
-          ? 'bg-[#B45309]'
-          : 'bg-[#B91C1C]';
+  const sliderMax = Math.max(
+    100000000,
+    Number(evaluation?.recommended_plafon || 100000000)
+  );
+  const sliderMaxLabel = `Rp ${Math.round(sliderMax / 1000000)} jt`;
+  const installmentParts = formatIdrParts(evaluation?.monthly_installment);
 
   return (
     <section
       id="panel-simulasi"
       aria-labelledby="heading-simulasi"
-      className="no-print rounded-lg border border-[#DDD7CC] bg-[#FFFFFF] p-4 sm:p-6"
+      className="no-print space-y-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2 id="heading-simulasi" className="text-lg font-bold text-[#18221F]">
-            Simulasi dan Skor Kesiapan KUR
-          </h2>
-          <p className="mt-1 text-xs text-[#4A5550]">
-            Dihitung deterministik oleh fungsi SQL PostgreSQL (bunga efektif {evaluation?.annual_interest_rate ?? '6.00'}% per tahun).
-          </p>
-        </div>
-        <span className={`inline-flex rounded-sm px-2.5 py-1 text-xs font-semibold ${gradeMeta.badgeClass}`}>
-          {gradeMeta.label}
-        </span>
-      </div>
-
-      {/* Focal Point: Skor 0-100 & DSR */}
-      <div className="mt-4 rounded-md bg-[#F7F5F0] p-4">
-        <div className="flex items-end justify-between gap-4">
+      {/* Satu Featured Sky Card di dashboard sesuai sistem Clearday */}
+      <div className="clearday-featured-sky rounded-[20px] p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-[#4A5550]">Skor Kesiapan KUR</p>
-            <p className="mt-1 font-mono text-4xl font-bold tracking-tight text-[#18221F] tabular-nums">
-              {score}
-              <span className="text-lg font-medium text-[#4A5550]">/100</span>
+            <h2
+              id="heading-simulasi"
+              className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#FFFFFF]"
+            >
+              Simulasi dan Skor KUR
+            </h2>
+            <p className="mt-1 text-[13px] text-[#EDF4FF]">
+              Evaluasi deterministik SQL (bunga {evaluation?.annual_interest_rate ?? '6.00'}% p.a.)
             </p>
           </div>
+          <span
+            className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${gradeMeta.badgeClass}`}
+          >
+            {gradeMeta.label}
+          </span>
+        </div>
+
+        <div className="mt-6 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[14px] font-medium text-[#EDF4FF]">Skor Kesiapan</p>
+            <p className="mt-1 text-[40px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums">
+              {score}
+              <span className="ml-1 text-[18px] font-medium text-[#EDF4FF]">/ 100</span>
+            </p>
+          </div>
+
           <div className="text-right">
-            <p className="text-xs font-semibold text-[#4A5550]">Debt Service Ratio (DSR)</p>
-            <p
-              className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
-                isDsrSafe ? 'text-[#0B3D26]' : 'text-[#B91C1C]'
-              }`}
-            >
+            <p className="text-[14px] font-medium text-[#EDF4FF]">DSR</p>
+            <p className="mt-1 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums">
               {formatPercent(dsr)}
             </p>
-            <p className="text-xs text-[#4A5550]">
+            <p className="mt-1 text-[13px] text-[#EDF4FF]">
               {isDsrSafe ? 'Aman (batas <= 35%)' : 'Melebihi batas aman 35%'}
             </p>
           </div>
@@ -79,39 +80,36 @@ export default function KurSimulationPanel({
           aria-valuenow={score}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="mt-3 h-3 w-full overflow-hidden rounded-sm bg-[#DDD7CC]"
+          className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#FFFFFF]/24"
         >
           <div
-            className={`h-full transition-all ${scoreBarColor}`}
+            className="clearday-ease h-full rounded-full bg-[#FFFFFF] transition-all duration-300"
             style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
           />
         </div>
 
-        <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#DDD7CC] pt-3 text-xs">
+        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#FFFFFF]/30 pt-4">
           <div>
-            <dt className="text-[#4A5550]">Angsuran / Bulan</dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-[#18221F] tabular-nums">
-              {formatIdr(evaluation?.monthly_installment)}
+            <dt className="text-[13px] text-[#EDF4FF]">Angsuran / Bulan</dt>
+            <dd className="mt-1 inline-flex items-start font-semibold text-[#FFFFFF] tabular-nums">
+              <span className="mr-0.5 mt-0.5 text-[12px] leading-none">{installmentParts.currency}</span>
+              <span className="text-[18px] leading-[1.2]">{installmentParts.amount}</span>
             </dd>
           </div>
           <div>
-            <dt className="text-[#4A5550]">Margin Usaha / Rasio Prive</dt>
-            <dd className="mt-0.5 font-mono text-sm font-semibold text-[#18221F] tabular-nums">
+            <dt className="text-[13px] text-[#EDF4FF]">Margin / Rasio Prive</dt>
+            <dd className="mt-1 text-[16px] font-semibold text-[#FFFFFF] tabular-nums">
               {formatPercent(evaluation?.profit_margin_percent, 1)} / {formatPercent(evaluation?.prive_ratio_percent, 1)}
             </dd>
           </div>
         </dl>
-      </div>
 
-      {/* Rekomendasi Aman SQL */}
-      <div className="mt-4 rounded-md border border-[#0F5132]/30 bg-[#E7F3EC] p-3.5">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold text-[#0B3D26]">Rekomendasi Plafon dan Tenor Aman SQL</p>
-            <p className="mt-0.5 font-mono text-sm font-bold text-[#0B3D26] tabular-nums">
-              {formatIdr(evaluation?.recommended_plafon)} | Tenor {evaluation?.recommended_tenor ?? 24} Bulan
-            </p>
-          </div>
+        <div className="mt-5 border-t border-[#FFFFFF]/30 pt-4">
+          <p className="text-[13px] text-[#EDF4FF]">Rekomendasi Plafon dan Tenor Aman SQL</p>
+          <p className="mt-1 text-[18px] font-semibold text-[#FFFFFF] tabular-nums">
+            {formatIdr(evaluation?.recommended_plafon)} | Tenor {evaluation?.recommended_tenor ?? 24} Bulan
+          </p>
+
           <button
             type="button"
             disabled={simulating || !evaluation}
@@ -121,28 +119,46 @@ export default function KurSimulationPanel({
                 Number(evaluation.recommended_tenor || simTenor)
               )
             }
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0B3D26] disabled:opacity-60"
+            className="focus-on-dark group mt-4 inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-[#0B1220] pl-6 pr-2 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1B2740] disabled:opacity-60"
           >
-            Terapkan Rekomendasi
+            <span>Terapkan Rekomendasi</span>
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0B1220]"
+            >
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Kontrol Simulasi Real-Time */}
-      <div className="mt-5 space-y-4 border-t border-[#DDD7CC] pt-4">
+      {/* Panel Simulator Plafon & Tenor (Flat Dashboard Card) */}
+      <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#18221F]">Simulator Plafon dan Tenor</h3>
+          <h3 className="text-[16px] font-semibold text-[#0B1220]">
+            Simulator Plafon dan Tenor
+          </h3>
           {simulating && (
-            <span className="text-xs font-medium text-[#4A5550]">Menghitung SQL...</span>
+            <span className="text-[13px] font-medium text-[#1257E3]">Menghitung SQL...</span>
           )}
         </div>
 
-        <div>
+        <div className="mt-4">
           <div className="flex items-baseline justify-between gap-2">
-            <label htmlFor="sim-plafon-range" className="text-xs font-semibold text-[#18221F]">
+            <label htmlFor="sim-plafon-range" className="text-[14px] font-medium text-[#0B1220]">
               Target Plafon Pengajuan
             </label>
-            <span className="font-mono text-sm font-bold text-[#18221F] tabular-nums">
+            <span className="text-[15px] font-semibold text-[#1257E3] tabular-nums">
               {formatIdr(simPlafon)}
             </span>
           </div>
@@ -150,22 +166,26 @@ export default function KurSimulationPanel({
             id="sim-plafon-range"
             type="range"
             min={5000000}
-            max={100000000}
+            max={sliderMax}
             step={1000000}
-            value={simPlafon}
+            value={Math.min(simPlafon, sliderMax)}
             onChange={(e) => onChangeSimulation(Number(e.target.value), simTenor)}
-            className="mt-2 h-2 w-full accent-[#0F5132]"
+            className="mt-3 h-2 w-full accent-[#1257E3]"
           />
-          <div className="mt-1 flex justify-between font-mono text-[11px] text-[#4A5550]">
+          <div className="mt-1.5 flex justify-between text-[12px] text-[#5A6475] tabular-nums">
             <span>Rp 5 jt</span>
             <span>Rp 50 jt</span>
-            <span>Rp 100 jt</span>
+            <span>{sliderMaxLabel}</span>
           </div>
         </div>
 
-        <div>
-          <span className="block text-xs font-semibold text-[#18221F]">Pilih Tenor Angsuran</span>
-          <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Pilihan tenor KUR">
+        <div className="mt-5">
+          <span className="block text-[14px] font-medium text-[#0B1220]">Pilih Tenor Angsuran</span>
+          <div
+            role="group"
+            aria-label="Pilihan tenor KUR"
+            className="mt-2 grid grid-cols-3 gap-1 rounded-[20px] bg-[#EEF2F8] p-1"
+          >
             {TENOR_CHOICES.map((tenor) => {
               const selected = Number(simTenor) === tenor;
               return (
@@ -174,10 +194,10 @@ export default function KurSimulationPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChangeSimulation(simPlafon, tenor)}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`clearday-ease inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-medium transition-colors duration-150 ${
                     selected
-                      ? 'bg-[#18221F] text-[#FFFFFF]'
-                      : 'border border-[#8C857B] bg-[#FFFFFF] text-[#18221F] hover:bg-[#F2EFE9]'
+                      ? 'bg-[#FFFFFF] text-[#0B1220] ring-1 ring-[#0B1220]/8'
+                      : 'text-[#5A6475] hover:text-[#0B1220]'
                   }`}
                 >
                   {tenor} Bulan

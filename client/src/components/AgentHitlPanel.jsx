@@ -10,6 +10,23 @@ import {
 
 const TENOR_OPTIONS = [12, 18, 24, 36, 48, 60];
 
+function ArrowGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+    >
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </svg>
+  );
+}
+
 export default function AgentHitlPanel({
   flaggedTransactions = [],
   latestProposal,
@@ -67,18 +84,18 @@ export default function AgentHitlPanel({
     },
     {
       id: 'NARRATIVE_GENERATION',
-      label: `Narasi Evaluasi (${latestProposal?.narrative_source || 'Menunggu'})`,
+      label: latestProposal ? `Narasi via ${latestProposal.narrative_source}` : 'Narasi Evaluasi',
       done: Boolean(latestProposal),
     },
     {
       id: 'PENDING_HUMAN',
-      label: 'Gerbang Persetujuan Pemilik (PENDING_HUMAN)',
+      label: 'Gerbang Persetujuan Pemilik',
       active: isPendingHuman,
       done: isApproved,
     },
     {
       id: 'APPROVED',
-      label: 'Dossier Siap-Bank Terbit (APPROVED)',
+      label: 'Dossier Siap-Bank Terbit',
       done: isApproved,
     },
   ];
@@ -135,15 +152,18 @@ export default function AgentHitlPanel({
     <section
       id="panel-hitl"
       aria-labelledby="heading-hitl"
-      className="no-print rounded-lg border border-[#DDD7CC] bg-[#FFFFFF] p-4 sm:p-6"
+      className="no-print rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-8"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 id="heading-hitl" className="text-lg font-bold text-[#18221F]">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h2
+            id="heading-hitl"
+            className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]"
+          >
             Audit Agen dan Persetujuan Pemilik (HITL)
           </h2>
-          <p className="mt-1 text-sm text-[#4A5550]">
-            Agen menghitung metrik via SQL, menandai transaksi meragukan, dan berhenti di status PENDING_HUMAN sampai Anda menyetujuinya.
+          <p className="mt-1 text-[15px] text-[#5A6475]">
+            Agen menghitung metrik lewat SQL, menandai transaksi meragukan, dan berhenti di PENDING_HUMAN sampai Anda menyetujuinya.
           </p>
         </div>
 
@@ -151,28 +171,57 @@ export default function AgentHitlPanel({
           type="button"
           onClick={onRunAudit}
           disabled={auditing}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0B3D26] disabled:opacity-60"
+          className={
+            isPendingHuman
+              ? 'inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#0B1220]/16 bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8] disabled:bg-[#EEF2F8] disabled:text-[#5A6475]'
+              : 'clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium'
+          }
         >
-          {auditing ? 'Menjalankan Audit...' : 'Jalankan Audit KUR'}
+          <span>
+            {auditing
+              ? 'Menjalankan Audit...'
+              : isPendingHuman
+                ? 'Audit Ulang KUR'
+                : 'Jalankan Audit KUR'}
+          </span>
+          {!isPendingHuman && (
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+            >
+              <ArrowGlyph />
+            </span>
+          )}
         </button>
       </div>
 
       {panelError && (
         <div
           role="alert"
-          className="mt-4 rounded-md border border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-[#7F1D1D]"
+          className="mt-4 flex items-center gap-2 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[13px] font-medium text-[#C5221F]"
         >
-          {panelError}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            className="h-4 w-4 shrink-0"
+          >
+            <circle cx="10" cy="10" r="8" />
+            <path d="M10 6v4.5M10 13.5h.01" strokeLinecap="round" />
+          </svg>
+          <span>{panelError}</span>
         </div>
       )}
 
-      {/* Alur status PENDING_HUMAN -> APPROVED */}
-      <div className="mt-5 border-t border-[#DDD7CC] pt-4">
+      {/* Alur Status PENDING_HUMAN -> APPROVED */}
+      <div className="mt-6 border-t border-[#0B1220]/8 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#18221F]">Alur Status Audit Agen</h3>
+          <h3 className="text-[16px] font-semibold text-[#0B1220]">Alur Status Audit Agen</h3>
           {latestProposal ? (
             <span
-              className={`inline-flex rounded-sm px-2.5 py-1 font-mono text-xs font-semibold ${
+              className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${
                 (PROPOSAL_STATUS_META[latestProposal.status] || PROPOSAL_STATUS_META.PENDING_HUMAN)
                   .badgeClass
               }`}
@@ -180,55 +229,61 @@ export default function AgentHitlPanel({
               {latestProposal.status}
             </span>
           ) : (
-            <span className="inline-flex rounded-sm border border-[#8C857B]/50 bg-[#F2EFE9] px-2.5 py-1 font-mono text-xs font-medium text-[#4A5550]">
+            <span className="inline-flex h-7 items-center rounded-full bg-[#EEF2F8] px-3 text-[13px] font-medium text-[#5A6475]">
               BELUM DIAUDIT
             </span>
           )}
         </div>
 
-        <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {pipelineStages.map((stage, index) => {
-            let stateStyle = 'border-[#DDD7CC] bg-[#F7F5F0] text-[#4A5550]';
-            let stateLabel = 'Menunggu';
+            const num = String(index + 1).padStart(2, '0');
+            let cardClass = 'border-[#0B1220]/8 bg-[#FCFCFE] text-[#5A6475]';
+            let discClass = 'bg-[#EEF2F8] text-[#5A6475]';
+            let stateText = 'Menunggu';
+
             if (stage.done) {
-              stateStyle = 'border-[#0F5132]/40 bg-[#E7F3EC] text-[#0B3D26]';
-              stateLabel = 'Selesai';
+              cardClass = 'border-[#176B39]/25 bg-[#DFF5E4]/55 text-[#176B39]';
+              discClass = 'bg-[#176B39] text-[#FFFFFF]';
+              stateText = 'Selesai';
             } else if (stage.active) {
-              stateStyle = 'border-[#B45309] bg-[#FEF3C7] text-[#78350F]';
-              stateLabel = 'Menunggu Anda';
+              cardClass = 'border-[#1257E3] bg-[#DCEBFD]/65 text-[#1257E3]';
+              discClass = 'bg-[#1257E3] text-[#FFFFFF]';
+              stateText = 'PENDING_HUMAN';
             }
 
             return (
-              <li
-                key={stage.id}
-                className={`rounded-md border px-3 py-2.5 text-xs ${stateStyle}`}
-              >
-                <div className="flex items-center justify-between gap-1 font-mono text-[11px] font-semibold">
-                  <span>Tahap {index + 1}</span>
-                  <span>{stateLabel}</span>
+              <li key={stage.id} className={`min-w-0 rounded-[14px] border p-3.5 ${cardClass}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums ${discClass}`}
+                  >
+                    {num}
+                  </span>
+                  <span className="truncate text-[12px] font-medium">{stateText}</span>
                 </div>
-                <p className="mt-1 font-semibold leading-snug">{stage.label}</p>
+                <p className="mt-2 break-words text-[13px] font-semibold leading-snug">{stage.label}</p>
               </li>
             );
           })}
         </ol>
       </div>
 
-      {/* Daftar transaksi meragukan / prive untuk reklasifikasi */}
-      <div className="mt-5 border-t border-[#DDD7CC] pt-4">
+      {/* Daftar transaksi meragukan / prive */}
+      <div className="mt-6 border-t border-[#0B1220]/8 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#18221F]">
+          <h3 className="text-[16px] font-semibold text-[#0B1220]">
             Transaksi Meragukan dan Prive ({flaggedTransactions.length})
           </h3>
           {flaggedTransactions.length > 0 && (
-            <span className="text-xs font-semibold text-[#78350F]">
+            <span className="text-[13px] font-medium text-[#1257E3]">
               Reklasifikasi dan konfirmasi agar skor KUR terhitung bersih
             </span>
           )}
         </div>
 
         {flaggedTransactions.length === 0 ? (
-          <div className="mt-3 rounded-md border border-[#0F5132]/30 bg-[#E7F3EC] px-3.5 py-3 text-sm text-[#0B3D26]">
+          <div className="mt-3 rounded-[14px] bg-[#DFF5E4] px-4 py-3 text-[14px] font-medium text-[#176B39]">
             Seluruh transaksi berstatus flag sudah ditinjau pemilik usaha.
           </div>
         ) : (
@@ -243,24 +298,24 @@ export default function AgentHitlPanel({
               return (
                 <li
                   key={tx.id}
-                  className="rounded-md border border-[#B45309] bg-[#FEF3C7]/45 p-3.5"
+                  className="rounded-[14px] bg-[#EEF2F8] p-4"
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <p className="text-sm font-semibold text-[#18221F]">{tx.raw_text}</p>
-                    <span className="font-mono text-sm font-bold text-[#18221F] tabular-nums">
+                    <p className="text-[15px] font-semibold text-[#0B1220]">{tx.raw_text}</p>
+                    <span className="text-[15px] font-semibold text-[#0B1220] tabular-nums">
                       {formatIdr(tx.amount)}
                     </span>
                   </div>
 
-                  <p className="mt-1 text-xs text-[#78350F]">
+                  <p className="mt-1 text-[13px] text-[#5A6475]">
                     Alasan tanda agen: {tx.flag_reason || 'Terdeteksi transaksi pribadi atau belum jelas.'} ({formatDateId(tx.tx_date)})
                   </p>
 
-                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-12 sm:items-end">
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
                     <div className="sm:col-span-4">
                       <label
                         htmlFor={`flagged-type-${tx.id}`}
-                        className="block text-xs font-semibold text-[#18221F]"
+                        className="block text-[13px] font-medium text-[#0B1220]"
                       >
                         Klasifikasi Ulang Tipe
                       </label>
@@ -273,7 +328,7 @@ export default function AgentHitlPanel({
                             [tx.id]: { ...draftEdit, tx_type: e.target.value },
                           }))
                         }
-                        className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#18221F]"
+                        className="mt-1.5 h-11 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
                       >
                         <option value="PRIVE">PRIVE (Pribadi)</option>
                         <option value="EXPENSE">EXPENSE (Beban Usaha)</option>
@@ -284,7 +339,7 @@ export default function AgentHitlPanel({
                     <div className="sm:col-span-4">
                       <label
                         htmlFor={`flagged-cat-${tx.id}`}
-                        className="block text-xs font-semibold text-[#18221F]"
+                        className="block text-[13px] font-medium text-[#0B1220]"
                       >
                         Kategori Terverifikasi
                       </label>
@@ -298,7 +353,7 @@ export default function AgentHitlPanel({
                             [tx.id]: { ...draftEdit, category: e.target.value },
                           }))
                         }
-                        className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-xs text-[#18221F]"
+                        className="mt-1.5 h-11 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-3 text-[13px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
                       />
                     </div>
 
@@ -307,7 +362,7 @@ export default function AgentHitlPanel({
                         type="button"
                         disabled={isSavingThis}
                         onClick={() => handleConfirmFlagged(tx.id)}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#18221F] px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0F5132] disabled:opacity-60"
+                        className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1B2740] disabled:bg-[#FFFFFF] disabled:text-[#5A6475]"
                       >
                         {isSavingThis ? 'Menyimpan...' : 'Konfirmasi dan Verifikasi'}
                       </button>
@@ -321,22 +376,24 @@ export default function AgentHitlPanel({
       </div>
 
       {/* Proposal & Tombol Persetujuan Pemilik */}
-      <div className="mt-5 border-t border-[#DDD7CC] pt-4">
-        <h3 className="text-sm font-bold text-[#18221F]">Proposal Audit dan Keputusan Pemilik</h3>
+      <div className="mt-6 border-t border-[#0B1220]/8 pt-5">
+        <h3 className="text-[16px] font-semibold text-[#0B1220]">
+          Proposal Audit dan Keputusan Pemilik
+        </h3>
 
         {!latestProposal ? (
-          <div className="mt-3 rounded-md border border-[#DDD7CC] bg-[#F7F5F0] p-4 text-sm text-[#4A5550]">
-            Belum ada proposal audit. Klik tombol <strong className="text-[#18221F]">Jalankan Audit KUR</strong> di kanan atas panel ini untuk membuat proposal baru pada status <span className="font-mono font-semibold text-[#18221F]">PENDING_HUMAN</span>.
+          <div className="mt-3 rounded-[14px] bg-[#EEF2F8] p-5 text-[14px] text-[#5A6475]">
+            Belum ada proposal audit. Klik tombol <strong className="text-[#0B1220]">Jalankan Audit KUR</strong> di atas untuk membuat proposal baru pada status <span className="font-semibold text-[#1257E3]">PENDING_HUMAN</span>.
           </div>
         ) : (
-          <div className="mt-3 space-y-4">
-            <div className="rounded-md border border-[#DDD7CC] bg-[#F7F5F0] p-4">
+          <div className="mt-3 space-y-5">
+            <div className="rounded-[14px] bg-[#EEF2F8] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-[#4A5550]">
+                <span className="text-[13px] font-medium text-[#5A6475]">
                   Proposal #{latestProposal.id} | Dibuat {formatDateTimeId(latestProposal.created_at)}
                 </span>
                 <span
-                  className={`inline-flex rounded-sm px-2 py-0.5 font-mono text-xs font-semibold ${
+                  className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${
                     (SOURCE_META[latestProposal.narrative_source] || SOURCE_META.RULE_FALLBACK)
                       .badgeClass
                   }`}
@@ -345,17 +402,17 @@ export default function AgentHitlPanel({
                 </span>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#18221F]">
+              <p className="mt-3 text-[15px] leading-[1.55] text-[#0B1220]">
                 {latestProposal.ai_narrative}
               </p>
 
               {isPendingHuman && (
-                <div className="mt-4 border-t border-[#DDD7CC] pt-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-5 border-t border-[#0B1220]/8 pt-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="approve-plafon-input"
-                        className="block text-xs font-semibold text-[#18221F]"
+                        className="block text-[14px] font-medium text-[#0B1220]"
                       >
                         Finalisasi Plafon Pengajuan (Rp)
                       </label>
@@ -366,14 +423,14 @@ export default function AgentHitlPanel({
                         step="1"
                         value={approvalPlafon}
                         onChange={(e) => setApprovalPlafon(e.target.value)}
-                        className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 font-mono text-sm text-[#18221F] tabular-nums"
+                        className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] font-medium text-[#0B1220] tabular-nums hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="approve-tenor-select"
-                        className="block text-xs font-semibold text-[#18221F]"
+                        className="block text-[14px] font-medium text-[#0B1220]"
                       >
                         Finalisasi Tenor (Bulan)
                       </label>
@@ -381,7 +438,7 @@ export default function AgentHitlPanel({
                         id="approve-tenor-select"
                         value={approvalTenor}
                         onChange={(e) => setApprovalTenor(e.target.value)}
-                        className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-sm text-[#18221F]"
+                        className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
                       >
                         {TENOR_OPTIONS.map((t) => (
                           <option key={t} value={t}>
@@ -392,75 +449,130 @@ export default function AgentHitlPanel({
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-[#4A5550]">
-                      Persetujuan akan menghitung ulang skor dan DSR di PostgreSQL lalu membuka Dossier Siap-Bank.
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-[13px] text-[#5A6475]">
+                      Persetujuan menghitung ulang skor dan DSR di PostgreSQL lalu membuka Dossier Siap-Bank.
                     </p>
                     <button
                       type="button"
                       disabled={approving}
                       onClick={handleApproveClick}
-                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0B3D26] disabled:opacity-60"
+                      className="clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
                     >
-                      {approving ? 'Memproses Persetujuan...' : 'Setujui Dossier KUR'}
+                      <span>{approving ? 'Memproses Persetujuan...' : 'Setujui Dossier KUR'}</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+                      >
+                        <ArrowGlyph />
+                      </span>
                     </button>
                   </div>
                 </div>
               )}
 
               {isApproved && (
-                <div className="mt-3 rounded-sm border border-[#0F5132]/40 bg-[#E7F3EC] px-3 py-2 text-xs font-semibold text-[#0B3D26]">
-                  Disetujui pemilik usaha pada {formatDateTimeId(latestProposal.approved_at)}. Dossier Siap-Bank telah dibuka di panel kanan.
+                <div className="mt-4 rounded-[10px] bg-[#DFF5E4] px-3.5 py-2.5 text-[13px] font-medium text-[#176B39]">
+                  Disetujui pemilik usaha pada {formatDateTimeId(latestProposal.approved_at)}. Dossier Siap-Bank telah dibuka.
                 </div>
               )}
             </div>
 
-            {/* Jejak agent_audit_logs */}
+            {/* Jejak agent_audit_logs dalam pola Clearday Accordion */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wide text-[#4A5550]">
+              <h4 className="text-[14px] font-medium text-[#5A6475]">
                 Jejak Audit Agen ({auditLogs.length} langkah)
               </h4>
 
               {auditLogs.length === 0 ? (
-                <p className="mt-2 text-xs text-[#4A5550]">Belum ada log eksekusi agen.</p>
+                <p className="mt-2 text-[13px] text-[#5A6475]">Belum ada log eksekusi agen.</p>
               ) : (
-                <ol className="mt-2 divide-y divide-[#DDD7CC] rounded-md border border-[#DDD7CC] bg-[#FFFFFF]">
-                  {auditLogs.map((log) => {
+                <ol className="mt-2.5 space-y-2 rounded-[20px] bg-[#EEF2F8] p-2">
+                  {auditLogs.map((log, index) => {
                     const sourceMeta = SOURCE_META[log.source] || SOURCE_META.SYSTEM;
                     const isExpanded = expandedLogId === log.id;
                     const stepLabel = AUDIT_STEP_LABELS[log.step_name] || log.step_name;
+                    const stepNum = String(index + 1).padStart(2, '0');
 
                     return (
-                      <li key={log.id} className="px-3.5 py-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold text-[#18221F]">{stepLabel}</p>
-                            <p className="mt-0.5 font-mono text-[11px] text-[#4A5550]">
-                              {log.step_name} | {log.step_status} | {log.latency_ms} ms
-                            </p>
+                      <li
+                        key={log.id}
+                        className={`relative overflow-hidden rounded-[14px] bg-[#FFFFFF] ${
+                          isExpanded ? 'ring-1 ring-[#1257E3]/25' : ''
+                        }`}
+                      >
+                        {isExpanded && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-0 left-0 w-0.5 bg-[#1257E3]"
+                          />
+                        )}
+
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => setExpandedLogId(isExpanded ? null : log.id)}
+                          className="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#EEF2F8]/60"
+                        >
+                          <div className="flex min-w-0 items-center gap-3.5">
+                            <span
+                              className={`shrink-0 text-[14px] font-medium tabular-nums ${
+                                isExpanded ? 'text-[#1257E3]' : 'text-[#5A6475]'
+                              }`}
+                            >
+                              {stepNum}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-[15px] font-semibold text-[#0B1220]">{stepLabel}</p>
+                              <p className="mt-0.5 text-[13px] text-[#5A6475] tabular-nums">
+                                {log.step_name} | {log.step_status} | {log.latency_ms} ms
+                              </p>
+                            </div>
                           </div>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex shrink-0 items-center gap-2.5">
                             <span
-                              className={`inline-flex rounded-sm px-2 py-0.5 font-mono text-[11px] font-semibold ${sourceMeta.badgeClass}`}
+                              className={`hidden h-6 items-center rounded-full px-2.5 text-[12px] font-medium sm:inline-flex ${sourceMeta.badgeClass}`}
                             >
                               {sourceMeta.label}
                             </span>
-                            <button
-                              type="button"
-                              aria-expanded={isExpanded}
-                              onClick={() => setExpandedLogId(isExpanded ? null : log.id)}
-                              className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] px-2.5 py-1 text-xs font-medium text-[#18221F] hover:bg-[#F2EFE9]"
+                            <span
+                              aria-hidden="true"
+                              className={`clearday-ease inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 ${
+                                isExpanded
+                                  ? 'bg-[#1257E3] text-[#FFFFFF]'
+                                  : 'bg-[#EEF2F8] text-[#0B1220]'
+                              }`}
                             >
-                              {isExpanded ? 'Tutup Detail' : 'Lihat Detail'}
-                            </button>
+                              <svg
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.75"
+                                strokeLinecap="round"
+                                className={`clearday-ease h-4 w-4 transition-transform duration-300 ${
+                                  isExpanded ? 'rotate-[135deg]' : ''
+                                }`}
+                              >
+                                <path d="M8 3v10M3 8h10" />
+                              </svg>
+                            </span>
                           </div>
-                        </div>
+                        </button>
 
                         {isExpanded && (
-                          <pre className="mt-2 overflow-x-auto rounded-sm bg-[#F7F5F0] p-2.5 font-mono text-[11px] text-[#18221F]">
-                            {JSON.stringify(log.payload_json, null, 2)}
-                          </pre>
+                          <div className="px-4 pb-4 sm:pl-12">
+                            <div className="mb-2 flex sm:hidden">
+                              <span
+                                className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${sourceMeta.badgeClass}`}
+                              >
+                                {sourceMeta.label}
+                              </span>
+                            </div>
+                            <pre className="overflow-x-auto rounded-[10px] bg-[#EEF2F8] p-3 text-[12px] text-[#0B1220] tabular-nums">
+                              {JSON.stringify(log.payload_json, null, 2)}
+                            </pre>
+                          </div>
                         )}
                       </li>
                     );

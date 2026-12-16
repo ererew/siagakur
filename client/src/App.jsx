@@ -179,25 +179,25 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#18221F]">
+    <div className="min-h-screen bg-[#FCFCFE] text-[#0B1220]">
       <WorkspaceHeader
         health={health}
         profile={summary?.profile}
         evaluation={summary?.evaluation}
       />
 
-      <main id="main-workspace" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main id="main-workspace" className="mx-auto max-w-[1200px] px-5 py-8 md:px-8">
         {statusNotice && (
           <div
             role="status"
             aria-live="polite"
-            className="no-print mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#0F5132]/40 bg-[#E7F3EC] px-4 py-3 text-sm font-medium text-[#0B3D26]"
+            className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#DFF5E4] px-4 py-3 text-[14px] font-medium text-[#176B39]"
           >
             <span>{statusNotice}</span>
             <button
               type="button"
               onClick={() => setStatusNotice('')}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-[#0F5132]/40 bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#0B3D26] hover:bg-[#F7F5F0]"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#176B39] ring-1 ring-[#176B39]/20 hover:bg-[#FCFCFE]"
             >
               Tutup
             </button>
@@ -207,13 +207,26 @@ export default function App() {
         {error && (
           <div
             role="alert"
-            className="no-print mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#B91C1C] bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#7F1D1D]"
+            className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]"
           >
-            <span>{error}</span>
+            <div className="flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                className="h-4 w-4 shrink-0"
+              >
+                <circle cx="10" cy="10" r="8" />
+                <path d="M10 6v4.5M10 13.5h.01" strokeLinecap="round" />
+              </svg>
+              <span>{error}</span>
+            </div>
             <button
               type="button"
               onClick={() => reloadAll(simPlafon, simTenor)}
-              className="inline-flex min-h-[44px] items-center rounded-md bg-[#B91C1C] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#7F1D1D]"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#A31B18]"
             >
               Muat Ulang Data
             </button>
@@ -221,26 +234,26 @@ export default function App() {
         )}
 
         {loading && !summary ? (
-          <div className="rounded-lg border border-[#DDD7CC] bg-[#FFFFFF] p-8 text-center">
-            <p className="text-sm font-semibold text-[#18221F]">
+          <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-10 text-center">
+            <p className="text-[16px] font-semibold text-[#0B1220]">
               Memuat data pembukuan dan evaluasi SQL SiagaKur...
             </p>
-            <p className="mt-1 text-xs text-[#4A5550]">
+            <p className="mt-1.5 text-[14px] text-[#5A6475]">
               Menghubungkan ke PostgreSQL dan memeriksa status layanan agen.
             </p>
           </div>
         ) : !summary ? (
-          <div className="rounded-lg border border-[#DDD7CC] bg-[#FFFFFF] p-8 text-center">
-            <p className="text-sm font-semibold text-[#18221F]">
+          <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-10 text-center">
+            <p className="text-[16px] font-semibold text-[#0B1220]">
               Data UMKM belum tersedia.
             </p>
-            <p className="mt-1 text-xs text-[#4A5550]">
+            <p className="mt-1.5 text-[14px] text-[#5A6475]">
               Pastikan server backend berjalan dan skema database sudah terpasang.
             </p>
             <button
               type="button"
               onClick={() => reloadAll(null, null)}
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-md bg-[#0F5132] px-4 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#0B3D26]"
+              className="clearday-btn-primary mt-5 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
             >
               Coba Muat Ulang
             </button>
@@ -287,9 +300,33 @@ export default function App() {
         )}
       </main>
 
-      <footer className="no-print border-t border-[#DDD7CC] bg-[#FFFFFF] py-4">
-        <div className="mx-auto max-w-7xl px-4 text-xs text-[#4A5550] sm:px-6 lg:px-8">
-          SiagaKur: Pembukuan dan Audit Kesiapan KUR UMKM. Seluruh kalkulasi finansial dieksekusi deterministik oleh PostgreSQL Stored Functions.
+      <footer className="no-print border-t border-[#0B1220]/8 bg-[#FCFCFE] py-8">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-8">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 shrink-0 rounded-full" />
+            <p className="text-[13px] text-[#5A6475]">
+              SiagaKur: Pembukuan dan Audit Kesiapan KUR UMKM. Kalkulasi finansial dieksekusi oleh PostgreSQL Stored Functions.
+            </p>
+          </div>
+
+          <a
+            href="#top-dashboard"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] font-medium text-[#5A6475] underline-offset-4 hover:text-[#0B1220] hover:underline"
+          >
+            <span>Kembali ke Atas</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5"
+            >
+              <path d="M8 13V3M4 7l4-4 4 4" />
+            </svg>
+          </a>
         </div>
       </footer>
     </div>

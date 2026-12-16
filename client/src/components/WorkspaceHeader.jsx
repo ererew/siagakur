@@ -1,89 +1,286 @@
-import { formatIdr } from '../utils/formatters.js';
+import { useEffect, useRef, useState } from 'react';
+import { formatIdrParts } from '../utils/formatters.js';
+
+const NAV_LINKS = [
+  { href: '#panel-pembukuan', label: 'Pembukuan' },
+  { href: '#panel-hitl', label: 'Audit HITL' },
+  { href: '#panel-simulasi', label: 'Simulasi KUR' },
+  { href: '#bank-dossier-section', label: 'Dossier' },
+];
+
+function splitTwoToneBusinessName(name) {
+  const words = String(name || 'Dapur Katering Ibu Sari').trim().split(/\s+/);
+  if (words.length <= 2) {
+    return { lead: '', accent: words.join(' ') };
+  }
+  return {
+    lead: words.slice(0, -2).join(' '),
+    accent: words.slice(-2).join(' '),
+  };
+}
+
+function CleardayFigure({ value, toneClass = 'text-[#0B1220]' }) {
+  const parts = formatIdrParts(value);
+  return (
+    <span className={`inline-flex items-start font-semibold tracking-[-0.03em] tabular-nums ${toneClass}`}>
+      {parts.sign && <span className="mr-0.5 text-[24px] leading-[1.1] sm:text-[26px]">{parts.sign}</span>}
+      <span className="mr-1 mt-0.5 text-[14px] font-semibold leading-none">{parts.currency}</span>
+      <span className="text-[24px] leading-[1.1] sm:text-[26px]">{parts.amount}</span>
+    </span>
+  );
+}
 
 export default function WorkspaceHeader({ health, profile, evaluation }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef(null);
+  const closeBtnRef = useRef(null);
+
   const isApiOk = health?.status === 'ok' && health?.db === 'connected';
   const aiMode = health?.groq_configured ? 'GROQ' : 'RULE_FALLBACK';
+  const titleParts = splitTwoToneBusinessName(profile?.business_name);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
   const metrics = [
     {
       label: 'Total Omzet Tercatat',
-      value: evaluation ? formatIdr(evaluation.total_income) : '-',
+      value: evaluation?.total_income,
       note: evaluation ? `${evaluation.months_recorded} bulan pembukuan` : 'Memuat data SQL',
-      tone: 'text-[#0B3D26]',
+      toneClass: 'text-[#0B1220]',
     },
     {
       label: 'Beban Operasional Usaha',
-      value: evaluation ? formatIdr(evaluation.total_expense) : '-',
+      value: evaluation?.total_expense,
       note: 'Terpisah dari prive pribadi',
-      tone: 'text-[#18221F]',
+      toneClass: 'text-[#0B1220]',
     },
     {
       label: 'Total Prive Teridentifikasi',
-      value: evaluation ? formatIdr(evaluation.total_prive) : '-',
+      value: evaluation?.total_prive,
       note:
         evaluation && Number(evaluation.unreviewed_flagged_count) > 0
           ? `${evaluation.unreviewed_flagged_count} item perlu ditinjau`
           : 'Seluruh item telah ditinjau',
-      tone:
+      toneClass:
         evaluation && Number(evaluation.unreviewed_flagged_count) > 0
-          ? 'text-[#78350F]'
-          : 'text-[#18221F]',
+          ? 'text-[#C5221F]'
+          : 'text-[#0B1220]',
     },
     {
       label: 'Rata-rata Laba Bersih / Bulan',
-      value: evaluation ? formatIdr(evaluation.monthly_net_profit) : '-',
+      value: evaluation?.monthly_net_profit,
       note: 'Basis kalkulasi DSR KUR',
-      tone: 'text-[#0F5132]',
+      toneClass: 'text-[#1257E3]',
     },
   ];
 
   return (
-    <header className="no-print border-b border-[#DDD7CC] bg-[#FFFFFF]">
+    <header className="no-print">
       <a
         href="#main-workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0F5132] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFFFF]"
+        className="clearday-float-shadow sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#FFFFFF] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B1220]"
       >
-        Langsung ke area kerja utama
+        Langsung ke area kerja
       </a>
 
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="text-xl font-bold tracking-tight text-[#18221F] sm:text-2xl">
-                SiagaKur
-              </h1>
-              <span className="text-sm font-medium text-[#4A5550]">
-                {profile ? `${profile.business_name} (${profile.owner_name})` : 'Workspace Audit KUR UMKM'}
-              </span>
+      {/* Floating Glass Header Pill (Clearday) */}
+      <div className="fixed inset-x-0 top-2 z-40 px-2 md:top-3.5 md:px-6">
+        <div className="clearday-header-pill mx-auto flex h-[60px] max-w-[1120px] items-center justify-between rounded-full pl-4 pr-2 md:h-16 md:pl-6">
+          <a
+            href="#top-dashboard"
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2"
+          >
+            <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 shrink-0 rounded-full" />
+            <span
+              className="text-[21px] font-semibold tracking-[-0.02em] text-[#0B1220] md:text-[23px]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              SiagaKur
+            </span>
+          </a>
+
+          <nav aria-label="Navigasi panel kerja" className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-medium text-[#0B1220] transition-colors duration-150 hover:bg-[#EEF2F8]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden items-center lg:flex">
+            <a
+              href="#panel-hitl"
+              className="clearday-ease inline-flex min-h-[44px] items-center rounded-full bg-[#0B1220] px-5 text-[14px] font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#1B2740]"
+            >
+              Gerbang HITL
+            </a>
+          </div>
+
+          <button
+            ref={menuBtnRef}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-sheet"
+            onClick={() => setMenuOpen(true)}
+            className="inline-flex h-11 items-center gap-2.5 rounded-full bg-[#0B1220] pl-2 pr-4 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1B2740] lg:hidden"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0B1220]"
+            >
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
+                <path d="M4 6h12M4 10h12M4 14h12" />
+              </svg>
+            </span>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Clearday Phone Menu Sheet */}
+      {menuOpen && (
+        <div
+          id="mobile-nav-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu navigasi SiagaKur"
+          className="fixed inset-0 z-50 bg-[#0B1220]/48 lg:hidden"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setMenuOpen(false);
+              menuBtnRef.current?.focus();
+            }
+          }}
+        >
+          <div className="clearday-float-shadow flex h-full w-full flex-col justify-between bg-[#FCFCFE] px-5 pb-8 pt-4 sm:px-12">
+            <div>
+              <div className="flex h-[60px] items-center justify-between">
+                <div className="inline-flex items-center gap-2.5">
+                  <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 rounded-full" />
+                  <span
+                    className="text-[22px] font-semibold tracking-[-0.02em] text-[#0B1220]"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    SiagaKur
+                  </span>
+                </div>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    menuBtnRef.current?.focus();
+                  }}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-[#0B1220]/16 bg-[#FFFFFF] px-5 text-[15px] font-medium text-[#0B1220] hover:bg-[#EEF2F8]"
+                >
+                  Tutup
+                </button>
+              </div>
+
+              <nav aria-label="Menu mobile" className="mt-6 divide-y divide-[#0B1220]/8">
+                {NAV_LINKS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-[56px] items-center justify-between px-2 text-[20px] font-medium text-[#0B1220] hover:bg-[#EEF2F8]"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5 text-[#1257E3]"
+                    >
+                      <path d="M5 10h10M11 6l4 4-4 4" />
+                    </svg>
+                  </a>
+                ))}
+              </nav>
             </div>
-            <p className="mt-0.5 text-xs text-[#4A5550] sm:text-sm">
+
+            <a
+              href="#panel-hitl"
+              onClick={() => setMenuOpen(false)}
+              className="clearday-btn-primary inline-flex h-12 w-full items-center justify-between rounded-full pl-6 pr-2 text-[15px] font-medium"
+            >
+              <span>Buka Audit dan Persetujuan KUR</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Dashboard Identity & SQL Metric Cards */}
+      <div id="top-dashboard" className="mx-auto max-w-[1200px] px-5 pt-24 md:px-8 md:pt-28">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0B1220] md:text-[36px]">
+              {titleParts.lead ? `${titleParts.lead} ` : ''}
+              <span className="whitespace-nowrap text-[#1257E3]">{titleParts.accent}</span>
+            </h1>
+            <p className="mt-1.5 text-[15px] text-[#5A6475]">
               {profile
-                ? `Sektor: ${profile.sector}. Kalkulasi finansial dieksekusi deterministik oleh PostgreSQL.`
-                : 'Pembukuan kas usaha dan audit kesiapan Kredit Usaha Rakyat.'}
+                ? `Pemilik: ${profile.owner_name} | Sektor: ${profile.sector}. Kalkulasi finansial dieksekusi di PostgreSQL.`
+                : 'Workspace pembukuan kas usaha dan audit kesiapan KUR UMKM.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 font-medium ${
+              className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${
                 isApiOk
-                  ? 'border border-[#0F5132]/30 bg-[#E7F3EC] text-[#0B3D26]'
-                  : 'border border-[#B91C1C]/40 bg-[#FEE2E2] text-[#7F1D1D]'
+                  ? 'bg-[#DFF5E4] text-[#176B39]'
+                  : 'bg-[#FDE7E5] text-[#C5221F]'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`h-2 w-2 rounded-full ${isApiOk ? 'bg-[#0F5132]' : 'bg-[#B91C1C]'}`}
+                className={`h-1.5 w-1.5 rounded-full ${isApiOk ? 'bg-[#176B39]' : 'bg-[#C5221F]'}`}
               />
               {isApiOk ? 'Server dan Database Terhubung' : 'Koneksi Server Terputus'}
             </span>
 
             <span
-              className={`inline-flex items-center rounded-sm px-2.5 py-1.5 font-mono font-medium ${
+              className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${
                 aiMode === 'GROQ'
-                  ? 'border border-[#0F5132]/30 bg-[#E7F3EC] text-[#0B3D26]'
-                  : 'border border-[#B45309]/40 bg-[#FEF3C7] text-[#78350F]'
+                  ? 'bg-[#DFF5E4] text-[#176B39]'
+                  : 'bg-[#EEF2F8] text-[#5A6475]'
               }`}
             >
               Parser: {aiMode}
@@ -91,44 +288,21 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
           </div>
         </div>
 
-        <nav
-          aria-label="Navigasi panel kerja"
-          className="mt-4 flex flex-wrap gap-2 border-t border-[#DDD7CC] pt-3"
-        >
-          <a
-            href="#panel-pembukuan"
-            className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#18221F] transition-colors hover:bg-[#F2EFE9] sm:text-sm"
-          >
-            Pembukuan Cepat
-          </a>
-          <a
-            href="#panel-hitl"
-            className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#18221F] transition-colors hover:bg-[#F2EFE9] sm:text-sm"
-          >
-            Audit Agen dan HITL
-          </a>
-          <a
-            href="#panel-simulasi"
-            className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#18221F] transition-colors hover:bg-[#F2EFE9] sm:text-sm"
-          >
-            Simulasi dan Skor KUR
-          </a>
-          <a
-            href="#bank-dossier-section"
-            className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#18221F] transition-colors hover:bg-[#F2EFE9] sm:text-sm"
-          >
-            Dossier Siap-Bank
-          </a>
-        </nav>
-
-        <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-[#DDD7CC] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {metrics.map((item) => (
-            <div key={item.label} className="min-w-0 rounded-md bg-[#F7F5F0] px-3.5 py-2.5">
-              <dt className="text-xs font-medium text-[#4A5550]">{item.label}</dt>
-              <dd className={`mt-1 font-mono text-base font-semibold tabular-nums sm:text-lg ${item.tone}`}>
-                {item.value}
+            <div
+              key={item.label}
+              className="min-w-0 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5"
+            >
+              <dt className="text-[14px] font-medium text-[#5A6475]">{item.label}</dt>
+              <dd className="mt-2">
+                {evaluation ? (
+                  <CleardayFigure value={item.value} toneClass={item.toneClass} />
+                ) : (
+                  <span className="text-[24px] font-semibold text-[#5A6475]">-</span>
+                )}
               </dd>
-              <dd className="mt-0.5 text-xs text-[#4A5550]">{item.note}</dd>
+              <dd className="mt-1.5 text-[13px] text-[#5A6475]">{item.note}</dd>
             </div>
           ))}
         </dl>

@@ -7,6 +7,18 @@ export function formatIdr(value) {
   return `${sign}Rp ${idrFormatter.format(Math.round(Math.abs(num)))}`;
 }
 
+export function formatIdrParts(value) {
+  const num = Number(value || 0);
+  if (!Number.isFinite(num)) {
+    return { sign: '', currency: 'Rp', amount: '0' };
+  }
+  return {
+    sign: num < 0 ? '-' : '',
+    currency: 'Rp',
+    amount: idrFormatter.format(Math.round(Math.abs(num))),
+  };
+}
+
 export function formatPercent(value, digits = 2) {
   const num = Number(value || 0);
   if (!Number.isFinite(num)) return '0,00%';
@@ -40,17 +52,17 @@ export function formatDateTimeId(isoString) {
 export const TX_TYPE_META = {
   INCOME: {
     label: 'Pemasukan',
-    badgeClass: 'bg-[#E7F3EC] text-[#0B3D26] border border-[#0F5132]/30',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
     sign: '+',
   },
   EXPENSE: {
     label: 'Beban Usaha',
-    badgeClass: 'bg-[#F2EFE9] text-[#18221F] border border-[#8C857B]/50',
+    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
     sign: '-',
   },
   PRIVE: {
     label: 'Prive (Pribadi)',
-    badgeClass: 'bg-[#FEE2E2] text-[#7F1D1D] border border-[#B91C1C]/40',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
     sign: '-',
   },
 };
@@ -58,19 +70,19 @@ export const TX_TYPE_META = {
 export const READINESS_GRADE_META = {
   SANGAT_SIAP: {
     label: 'Sangat Siap KUR',
-    badgeClass: 'bg-[#0F5132] text-[#FFFFFF]',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   SIAP: {
     label: 'Siap KUR',
-    badgeClass: 'bg-[#E7F3EC] text-[#0B3D26] border border-[#0F5132]/40',
+    badgeClass: 'bg-[#FFFFFF] text-[#1257E3]',
   },
   PERLU_PERBAIKAN: {
     label: 'Perlu Perbaikan',
-    badgeClass: 'bg-[#FEF3C7] text-[#78350F] border border-[#B45309]/40',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
   },
   BELUM_SIAP: {
     label: 'Belum Siap',
-    badgeClass: 'bg-[#FEE2E2] text-[#7F1D1D] border border-[#B91C1C]/40',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
   },
 };
 
@@ -78,40 +90,40 @@ export const PROPOSAL_STATUS_META = {
   PENDING_HUMAN: {
     label: 'PENDING_HUMAN: Menunggu Persetujuan Pemilik',
     shortLabel: 'PENDING_HUMAN',
-    badgeClass: 'bg-[#FEF3C7] text-[#78350F] border border-[#B45309]',
+    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
   },
   APPROVED: {
     label: 'APPROVED: Disetujui Pemilik Usaha',
     shortLabel: 'APPROVED',
-    badgeClass: 'bg-[#0F5132] text-[#FFFFFF]',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   REJECTED: {
     label: 'REJECTED: Ditolak',
     shortLabel: 'REJECTED',
-    badgeClass: 'bg-[#FEE2E2] text-[#7F1D1D] border border-[#B91C1C]',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
   },
 };
 
 export const SOURCE_META = {
   GROQ: {
     label: 'GROQ',
-    badgeClass: 'bg-[#E7F3EC] text-[#0B3D26] border border-[#0F5132]/30',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   RULE_FALLBACK: {
     label: 'RULE_FALLBACK',
-    badgeClass: 'bg-[#FEF3C7] text-[#78350F] border border-[#B45309]/40',
+    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
   },
   SQL: {
     label: 'SQL',
-    badgeClass: 'bg-[#F2EFE9] text-[#18221F] border border-[#8C857B]/50',
+    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
   },
   HUMAN: {
     label: 'HUMAN',
-    badgeClass: 'bg-[#0F5132] text-[#FFFFFF]',
+    badgeClass: 'bg-[#0B1220] text-[#FFFFFF]',
   },
   SYSTEM: {
     label: 'SYSTEM',
-    badgeClass: 'bg-[#F2EFE9] text-[#4A5550] border border-[#8C857B]/40',
+    badgeClass: 'bg-[#EEF2F8] text-[#5A6475]',
   },
 };
 

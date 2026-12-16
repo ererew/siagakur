@@ -21,6 +21,23 @@ const FILTERS = [
   { id: 'PRIVE', label: 'Prive' },
 ];
 
+function ArrowGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+    >
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </svg>
+  );
+}
+
 export default function QuickBookkeepingPanel({
   umkmId = 1,
   transactions = [],
@@ -135,45 +152,55 @@ export default function QuickBookkeepingPanel({
     <section
       id="panel-pembukuan"
       aria-labelledby="heading-pembukuan"
-      className="no-print rounded-lg border border-[#DDD7CC] bg-[#FFFFFF] p-4 sm:p-6"
+      className="no-print rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-8"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2 id="heading-pembukuan" className="text-lg font-bold text-[#18221F]">
-            Pembukuan Cepat
-          </h2>
-          <p className="mt-1 text-sm text-[#4A5550]">
-            Masukkan catatan kas harian. Sistem memisahkan pendapatan usaha, beban, dan indikasi prive pribadi.
-          </p>
-        </div>
+      <div>
+        <h2
+          id="heading-pembukuan"
+          className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]"
+        >
+          Pembukuan Cepat
+        </h2>
+        <p className="mt-1 text-[15px] text-[#5A6475]">
+          Catat kas harian dengan bahasa sehari-hari. Sistem memisahkan pemasukan, beban usaha, dan indikasi prive.
+        </p>
       </div>
 
-      <form onSubmit={handleParseSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleParseSubmit} className="mt-5 space-y-3">
         <div>
-          <label htmlFor="raw-tx-input" className="block text-sm font-semibold text-[#18221F]">
+          <label
+            htmlFor="raw-tx-input"
+            className="block text-[14px] font-medium text-[#0B1220]"
+          >
             Catat transaksi dengan bahasa sehari-hari
           </label>
-          <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
             <input
               id="raw-tx-input"
               type="text"
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
               placeholder="Contoh: Jual katering 1.2jt atau Ambil 200rb buat pulsa pribadi"
-              className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#18221F] placeholder:text-[#4A5550]/70"
+              className="h-12 w-full min-w-0 flex-1 rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] placeholder:text-[#5A6475] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
             />
             <button
               type="submit"
               disabled={parsing}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md bg-[#0F5132] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0B3D26] disabled:opacity-60"
+              className="clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
             >
-              {parsing ? 'Menganalisis...' : 'Analisis Teks'}
+              <span>{parsing ? 'Menganalisis...' : 'Analisis Teks'}</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+              >
+                <ArrowGlyph />
+              </span>
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-[#4A5550]">Contoh cepat:</span>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-[13px] font-medium text-[#5A6475]">Contoh cepat:</span>
           {SAMPLE_PROMPTS.map((sample) => (
             <button
               key={sample}
@@ -182,7 +209,7 @@ export default function QuickBookkeepingPanel({
                 setRawText(sample);
                 setParseError('');
               }}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-[#8C857B] bg-[#F7F5F0] px-3 py-1.5 text-left text-xs font-medium text-[#18221F] transition-colors hover:bg-[#F2EFE9]"
+              className="clearday-ease inline-flex min-h-[44px] items-center rounded-full bg-[#EEF2F8] px-4 py-2 text-left text-[13px] font-medium text-[#0B1220] transition-colors duration-150 hover:bg-[#FFFFFF] hover:ring-1 hover:ring-[#0B1220]/16"
             >
               {sample}
             </button>
@@ -193,46 +220,70 @@ export default function QuickBookkeepingPanel({
       {parseError && (
         <div
           role="alert"
-          className="mt-3 rounded-md border border-[#B91C1C] bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-[#7F1D1D]"
+          className="mt-4 flex items-center gap-2 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[13px] font-medium text-[#C5221F]"
         >
-          {parseError}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            className="h-4 w-4 shrink-0"
+          >
+            <circle cx="10" cy="10" r="8" />
+            <path d="M10 6v4.5M10 13.5h.01" strokeLinecap="round" />
+          </svg>
+          <span>{parseError}</span>
         </div>
       )}
 
       {draft && (
         <form
           onSubmit={handleSaveDraft}
-          className="mt-4 rounded-md border border-[#8C857B] bg-[#F7F5F0] p-4"
+          className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#18221F]">Hasil Parsing Transaksi</h3>
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+            <h3 className="text-[15px] font-semibold text-[#0B1220]">Hasil Parsing Transaksi</h3>
+            <div className="flex flex-wrap items-center gap-2 text-[13px]">
               <span
-                className={`inline-flex items-center rounded-sm px-2 py-0.5 font-mono font-semibold ${
+                className={`inline-flex h-6 items-center rounded-full px-2.5 font-medium ${
                   (SOURCE_META[draft.source] || SOURCE_META.RULE_FALLBACK).badgeClass
                 }`}
               >
                 Sumber: {draft.source}
               </span>
-              <span className="font-mono text-[#4A5550]">{draft.latency_ms} ms</span>
+              <span className="text-[#5A6475] tabular-nums">{draft.latency_ms} ms</span>
             </div>
           </div>
 
           {draft.source === 'RULE_FALLBACK' && draft.fallback_reason && (
-            <p className="mt-2 text-xs text-[#78350F]">
-              Mode fallback aktif ({draft.fallback_reason}): teks diproses menggunakan mesin aturan deterministik lokal.
+            <p className="mt-2 text-[13px] text-[#5A6475]">
+              Mode fallback aktif ({draft.fallback_reason}): teks diproses mesin aturan deterministik lokal.
             </p>
           )}
 
           {draft.is_flagged && (
-            <div className="mt-3 rounded-sm border border-[#B45309] bg-[#FEF3C7] px-3 py-2 text-xs font-medium text-[#78350F]">
-              Peringatan Agen: {draft.flag_reason || 'Transaksi terindikasi prive atau perlu klarifikasi sebelum pengajuan KUR.'}
+            <div className="mt-3 flex items-start gap-2 rounded-[10px] bg-[#FDE7E5] px-3.5 py-2.5 text-[13px] font-medium text-[#C5221F]">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                className="mt-0.5 h-4 w-4 shrink-0"
+              >
+                <circle cx="10" cy="10" r="8" />
+                <path d="M10 6v4.5M10 13.5h.01" strokeLinecap="round" />
+              </svg>
+              <span>
+                Peringatan Agen: {draft.flag_reason || 'Transaksi terindikasi prive atau perlu klarifikasi.'}
+              </span>
             </div>
           )}
 
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="draft-type" className="block text-xs font-semibold text-[#18221F]">
+              <label htmlFor="draft-type" className="block text-[14px] font-medium text-[#0B1220]">
                 Tipe Transaksi
               </label>
               <select
@@ -246,7 +297,7 @@ export default function QuickBookkeepingPanel({
                     is_flagged: nextType === 'PRIVE' ? true : prev.is_flagged,
                   }));
                 }}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-sm text-[#18221F]"
+                className="mt-2 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
               >
                 <option value="INCOME">Pemasukan (INCOME)</option>
                 <option value="EXPENSE">Beban Usaha (EXPENSE)</option>
@@ -255,7 +306,7 @@ export default function QuickBookkeepingPanel({
             </div>
 
             <div>
-              <label htmlFor="draft-amount" className="block text-xs font-semibold text-[#18221F]">
+              <label htmlFor="draft-amount" className="block text-[14px] font-medium text-[#0B1220]">
                 Nominal (Rp)
               </label>
               <input
@@ -265,12 +316,12 @@ export default function QuickBookkeepingPanel({
                 step="1"
                 value={draft.amount}
                 onChange={(e) => setDraft((prev) => ({ ...prev, amount: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 font-mono text-sm text-[#18221F] tabular-nums"
+                className="mt-2 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] font-medium text-[#0B1220] tabular-nums hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
               />
             </div>
 
             <div>
-              <label htmlFor="draft-category" className="block text-xs font-semibold text-[#18221F]">
+              <label htmlFor="draft-category" className="block text-[14px] font-medium text-[#0B1220]">
                 Kategori
               </label>
               <input
@@ -278,12 +329,12 @@ export default function QuickBookkeepingPanel({
                 type="text"
                 value={draft.category}
                 onChange={(e) => setDraft((prev) => ({ ...prev, category: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-sm text-[#18221F]"
+                className="mt-2 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
               />
             </div>
 
             <div>
-              <label htmlFor="draft-date" className="block text-xs font-semibold text-[#18221F]">
+              <label htmlFor="draft-date" className="block text-[14px] font-medium text-[#0B1220]">
                 Tanggal
               </label>
               <input
@@ -291,23 +342,30 @@ export default function QuickBookkeepingPanel({
                 type="date"
                 value={draft.tx_date}
                 onChange={(e) => setDraft((prev) => ({ ...prev, tx_date: e.target.value }))}
-                className="mt-1 min-h-[44px] w-full rounded-md border border-[#8C857B] bg-[#FFFFFF] px-3 py-2 text-sm text-[#18221F]"
+                className="mt-2 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
               />
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F5132] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0B3D26] disabled:opacity-60"
+              className="clearday-btn-primary group inline-flex h-12 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
             >
-              {saving ? 'Menyimpan...' : 'Simpan ke Pembukuan'}
+              <span>{saving ? 'Menyimpan...' : 'Simpan ke Pembukuan'}</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+              >
+                <ArrowGlyph />
+              </span>
             </button>
+
             <button
               type="button"
               onClick={() => setDraft(null)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#8C857B] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#18221F] transition-colors hover:bg-[#F2EFE9]"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-[#0B1220]/16 bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8]"
             >
               Batal
             </button>
@@ -315,12 +373,20 @@ export default function QuickBookkeepingPanel({
         </form>
       )}
 
-      <div className="mt-6 border-t border-[#DDD7CC] pt-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="text-sm font-bold text-[#18221F]">
-            Riwayat Transaksi ({filteredTransactions.length})
-          </h3>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter riwayat transaksi">
+      {/* Riwayat Transaksi */}
+      <div className="mt-8 border-t border-[#0B1220]/8 pt-6">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[16px] font-semibold text-[#0B1220]">
+              Riwayat Transaksi ({filteredTransactions.length})
+            </h3>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter riwayat transaksi"
+            className="flex flex-wrap gap-1.5 rounded-[20px] bg-[#EEF2F8] p-1.5 sm:inline-flex sm:rounded-full"
+          >
             {FILTERS.map((filter) => {
               const selected = activeFilter === filter.id;
               return (
@@ -329,10 +395,10 @@ export default function QuickBookkeepingPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`inline-flex min-h-[44px] items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-150 ${
                     selected
-                      ? 'bg-[#18221F] text-[#FFFFFF]'
-                      : 'border border-[#8C857B] bg-[#FFFFFF] text-[#18221F] hover:bg-[#F2EFE9]'
+                      ? 'bg-[#DCEBFD] text-[#1257E3]'
+                      : 'bg-transparent text-[#0B1220] hover:bg-[#FFFFFF]'
                   }`}
                 >
                   {filter.label} ({counts[filter.id]})
@@ -343,12 +409,12 @@ export default function QuickBookkeepingPanel({
         </div>
 
         {filteredTransactions.length === 0 ? (
-          <div className="mt-4 rounded-md border border-[#DDD7CC] bg-[#F7F5F0] p-4 text-sm text-[#4A5550]">
+          <div className="mt-4 rounded-[14px] bg-[#EEF2F8] p-5 text-[14px] text-[#5A6475]">
             Tidak ada transaksi pada filter ini. Tambahkan catatan transaksi di atas atau pilih filter lain.
           </div>
         ) : (
           <>
-            {/* Tampilan kartu mobile agar bebas scroll horizontal */}
+            {/* Mobile cards (< md) */}
             <ul className="mt-4 space-y-2.5 md:hidden">
               {filteredTransactions.map((tx) => {
                 const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
@@ -356,36 +422,38 @@ export default function QuickBookkeepingPanel({
                 return (
                   <li
                     key={tx.id}
-                    className={`rounded-md border p-3 ${
+                    className={`rounded-[14px] border p-4 ${
                       needsReview
-                        ? 'border-[#B45309] bg-[#FEF3C7]/40'
-                        : 'border-[#DDD7CC] bg-[#FFFFFF]'
+                        ? 'border-[#1257E3]/30 bg-[#DCEBFD]/45'
+                        : 'border-[#0B1220]/8 bg-[#FFFFFF]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className={`inline-flex rounded-sm px-2 py-0.5 text-xs font-semibold ${typeMeta.badgeClass}`}>
+                      <span
+                        className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${typeMeta.badgeClass}`}
+                      >
                         {typeMeta.label}
                       </span>
-                      <span className="font-mono text-sm font-semibold text-[#18221F] tabular-nums">
+                      <span className="text-[15px] font-semibold text-[#0B1220] tabular-nums">
                         {typeMeta.sign} {formatIdr(tx.amount)}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm font-medium text-[#18221F]">{tx.raw_text}</p>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A5550]">
+                    <p className="mt-2.5 text-[15px] font-medium text-[#0B1220]">{tx.raw_text}</p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#5A6475]">
                       <span>
                         {tx.category} | {formatDateId(tx.tx_date)}
                       </span>
-                      <span className="font-mono">{tx.parse_source}</span>
+                      <span>{tx.parse_source}</span>
                     </div>
                     {needsReview && (
-                      <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#B45309]/30 pt-2">
-                        <span className="text-xs font-semibold text-[#78350F]">
+                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0B1220]/8 pt-3">
+                        <span className="text-[13px] font-medium text-[#C5221F]">
                           Perlu tinjauan pemilik
                         </span>
                         <button
                           type="button"
                           onClick={onJumpToReview}
-                          className="inline-flex min-h-[44px] items-center rounded-md border border-[#B45309] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#78350F] hover:bg-[#FEF3C7]"
+                          className="inline-flex min-h-[44px] items-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#1B2740]"
                         >
                           Tinjau di Panel HITL
                         </button>
@@ -396,56 +464,54 @@ export default function QuickBookkeepingPanel({
               })}
             </ul>
 
-            {/* Tabel desktop terstruktur */}
-            <div className="mt-4 hidden overflow-x-auto md:block">
-              <table className="w-full border-collapse text-left text-sm">
+            {/* Desktop table (md+) */}
+            <div className="mt-4 hidden overflow-x-auto rounded-[14px] border border-[#0B1220]/8 md:block">
+              <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#DDD7CC] text-xs font-semibold text-[#4A5550]">
-                    <th className="py-2.5 pr-3">Tanggal</th>
-                    <th className="py-2.5 pr-3">Catatan Transaksi</th>
-                    <th className="py-2.5 pr-3">Tipe dan Kategori</th>
-                    <th className="py-2.5 pr-3 text-right">Nominal</th>
-                    <th className="py-2.5 text-right">Status</th>
+                  <tr className="h-11 bg-[#EEF2F8] text-[13px] font-medium text-[#5A6475]">
+                    <th className="px-3.5">Transaksi</th>
+                    <th className="px-3">Tipe dan Kategori</th>
+                    <th className="px-3 text-right">Nominal</th>
+                    <th className="px-3.5 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDD7CC]">
+                <tbody className="divide-y divide-[#0B1220]/8 bg-[#FFFFFF] text-[14px]">
                   {filteredTransactions.map((tx) => {
                     const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
                     const needsReview = tx.is_flagged && !tx.reviewed_by_human;
                     return (
                       <tr
                         key={tx.id}
-                        className={needsReview ? 'bg-[#FEF3C7]/45' : 'hover:bg-[#F7F5F0]/70'}
+                        className={needsReview ? 'bg-[#DCEBFD]/45' : 'hover:bg-[#EEF2F8]/50'}
                       >
-                        <td className="whitespace-nowrap py-3 pr-3 text-xs text-[#4A5550]">
-                          {formatDateId(tx.tx_date)}
-                        </td>
-                        <td className="max-w-xs py-3 pr-3">
-                          <p className="font-medium text-[#18221F]">{tx.raw_text}</p>
-                          <p className="mt-0.5 font-mono text-[11px] text-[#4A5550]">
-                            Parse: {tx.parse_source}
+                        <td className="min-w-0 px-3.5 py-3">
+                          <p className="font-medium text-[#0B1220]">{tx.raw_text}</p>
+                          <p className="mt-0.5 text-[12px] text-[#5A6475]">
+                            {formatDateId(tx.tx_date)} | Parse: {tx.parse_source}
                           </p>
                         </td>
-                        <td className="py-3 pr-3">
-                          <span className={`inline-flex rounded-sm px-2 py-0.5 text-xs font-semibold ${typeMeta.badgeClass}`}>
+                        <td className="px-3 py-3">
+                          <span
+                            className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${typeMeta.badgeClass}`}
+                          >
                             {typeMeta.label}
                           </span>
-                          <p className="mt-1 text-xs text-[#4A5550]">{tx.category}</p>
+                          <p className="mt-1 text-[12px] text-[#5A6475]">{tx.category}</p>
                         </td>
-                        <td className="whitespace-nowrap py-3 pr-3 text-right font-mono font-semibold text-[#18221F] tabular-nums">
+                        <td className="whitespace-nowrap px-3 py-3 text-right font-semibold text-[#0B1220] tabular-nums">
                           {typeMeta.sign} {formatIdr(tx.amount)}
                         </td>
-                        <td className="whitespace-nowrap py-3 text-right">
+                        <td className="whitespace-nowrap px-3.5 py-3 text-right">
                           {needsReview ? (
                             <button
                               type="button"
                               onClick={onJumpToReview}
-                              className="inline-flex min-h-[44px] items-center rounded-md border border-[#B45309] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#78350F] hover:bg-[#FEF3C7]"
+                              className="inline-flex min-h-[44px] items-center rounded-full bg-[#0B1220] px-3.5 text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1B2740]"
                             >
                               Perlu Tinjau
                             </button>
                           ) : (
-                            <span className="inline-flex rounded-sm bg-[#E7F3EC] px-2 py-1 text-xs font-medium text-[#0B3D26]">
+                            <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-medium text-[#176B39]">
                               Terverifikasi
                             </span>
                           )}
