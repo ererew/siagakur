@@ -12,6 +12,7 @@ import BankDossierCard from './components/BankDossierCard.jsx';
 import KurSimulationPanel from './components/KurSimulationPanel.jsx';
 import QuickBookkeepingPanel from './components/QuickBookkeepingPanel.jsx';
 import WorkspaceHeader from './components/WorkspaceHeader.jsx';
+import WorkspaceSkeleton from './components/WorkspaceSkeleton.jsx';
 
 const UMKM_ID = 1;
 
@@ -66,6 +67,12 @@ export default function App() {
     },
     [loadWorkspace, simPlafon, simTenor]
   );
+
+  useEffect(() => {
+    if (!statusNotice) return undefined;
+    const timer = setTimeout(() => setStatusNotice(''), 6000);
+    return () => clearTimeout(timer);
+  }, [statusNotice]);
 
   useEffect(() => {
     let active = true;
@@ -187,27 +194,10 @@ export default function App() {
       />
 
       <main id="main-workspace" className="mx-auto max-w-[1200px] px-5 py-8 md:px-8">
-        {statusNotice && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#DFF5E4] px-4 py-3 text-[14px] font-medium text-[#176B39]"
-          >
-            <span>{statusNotice}</span>
-            <button
-              type="button"
-              onClick={() => setStatusNotice('')}
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#176B39] ring-1 ring-[#176B39]/20 hover:bg-[#FCFCFE]"
-            >
-              Tutup
-            </button>
-          </div>
-        )}
-
         {error && (
           <div
             role="alert"
-            className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]"
+            className="clearday-fade-in no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]"
           >
             <div className="flex items-center gap-2">
               <svg
@@ -226,7 +216,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => reloadAll(simPlafon, simTenor)}
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#A31B18]"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF] transition-transform duration-150 hover:bg-[#A31B18] active:scale-[0.985]"
             >
               Muat Ulang Data
             </button>
@@ -234,14 +224,7 @@ export default function App() {
         )}
 
         {loading && !summary ? (
-          <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-10 text-center">
-            <p className="text-[16px] font-semibold text-[#0B1220]">
-              Memuat data pembukuan dan evaluasi SQL SiagaKur...
-            </p>
-            <p className="mt-1.5 text-[14px] text-[#5A6475]">
-              Menghubungkan ke PostgreSQL dan memeriksa status layanan agen.
-            </p>
-          </div>
+          <WorkspaceSkeleton />
         ) : !summary ? (
           <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-10 text-center">
             <p className="text-[16px] font-semibold text-[#0B1220]">
@@ -299,6 +282,35 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {statusNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="clearday-float-shadow clearday-fade-in no-print fixed inset-x-4 bottom-4 z-40 flex items-center justify-between gap-3 rounded-[20px] border border-[#176B39]/20 bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DFF5E4] text-[#176B39]"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                <path d="M3.5 8.5l3 3 6-6.5" />
+              </svg>
+            </span>
+            <p className="text-[13px] font-medium leading-snug text-[#0B1220]">
+              {statusNotice}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setStatusNotice('')}
+            className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-[#EEF2F8] px-3.5 text-[13px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
 
       <footer className="no-print border-t border-[#0B1220]/8 bg-[#FCFCFE] py-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-8">

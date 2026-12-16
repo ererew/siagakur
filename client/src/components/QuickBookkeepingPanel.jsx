@@ -38,6 +38,20 @@ function ArrowGlyph() {
   );
 }
 
+function SpinnerGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="h-4 w-4 animate-spin"
+    >
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+      <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function QuickBookkeepingPanel({
   umkmId = 1,
   transactions = [],
@@ -152,7 +166,7 @@ export default function QuickBookkeepingPanel({
     <section
       id="panel-pembukuan"
       aria-labelledby="heading-pembukuan"
-      className="no-print rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-8"
+      className="no-print clearday-ease rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#0B1220]/16 sm:p-8"
     >
       <div>
         <h2
@@ -193,7 +207,7 @@ export default function QuickBookkeepingPanel({
                 aria-hidden="true"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
               >
-                <ArrowGlyph />
+                {parsing ? <SpinnerGlyph /> : <ArrowGlyph />}
               </span>
             </button>
           </div>
@@ -240,7 +254,7 @@ export default function QuickBookkeepingPanel({
       {draft && (
         <form
           onSubmit={handleSaveDraft}
-          className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
+          className="clearday-fade-in mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[15px] font-semibold text-[#0B1220]">Hasil Parsing Transaksi</h3>
@@ -358,7 +372,7 @@ export default function QuickBookkeepingPanel({
                 aria-hidden="true"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
               >
-                <ArrowGlyph />
+                {saving ? <SpinnerGlyph /> : <ArrowGlyph />}
               </span>
             </button>
 

@@ -27,6 +27,20 @@ function ArrowGlyph() {
   );
 }
 
+function SpinnerGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="h-4 w-4 animate-spin"
+    >
+      <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+      <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function AgentHitlPanel({
   flaggedTransactions = [],
   latestProposal,
@@ -152,7 +166,7 @@ export default function AgentHitlPanel({
     <section
       id="panel-hitl"
       aria-labelledby="heading-hitl"
-      className="no-print rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-8"
+      className="no-print clearday-ease rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#0B1220]/16 sm:p-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -177,7 +191,8 @@ export default function AgentHitlPanel({
               : 'clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium'
           }
         >
-          <span>
+          <span className="inline-flex items-center gap-2">
+            {auditing && isPendingHuman && <SpinnerGlyph />}
             {auditing
               ? 'Menjalankan Audit...'
               : isPendingHuman
@@ -189,7 +204,7 @@ export default function AgentHitlPanel({
               aria-hidden="true"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
             >
-              <ArrowGlyph />
+              {auditing ? <SpinnerGlyph /> : <ArrowGlyph />}
             </span>
           )}
         </button>
@@ -362,9 +377,10 @@ export default function AgentHitlPanel({
                         type="button"
                         disabled={isSavingThis}
                         onClick={() => handleConfirmFlagged(tx.id)}
-                        className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1B2740] disabled:bg-[#FFFFFF] disabled:text-[#5A6475]"
+                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1B2740] active:scale-[0.985] disabled:bg-[#FFFFFF] disabled:text-[#5A6475]"
                       >
-                        {isSavingThis ? 'Menyimpan...' : 'Konfirmasi dan Verifikasi'}
+                        {isSavingThis && <SpinnerGlyph />}
+                        <span>{isSavingThis ? 'Menyimpan...' : 'Konfirmasi dan Verifikasi'}</span>
                       </button>
                     </div>
                   </div>
@@ -464,7 +480,7 @@ export default function AgentHitlPanel({
                         aria-hidden="true"
                         className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
                       >
-                        <ArrowGlyph />
+                        {approving ? <SpinnerGlyph /> : <ArrowGlyph />}
                       </span>
                     </button>
                   </div>
@@ -561,7 +577,7 @@ export default function AgentHitlPanel({
                         </button>
 
                         {isExpanded && (
-                          <div className="px-4 pb-4 sm:pl-12">
+                          <div className="clearday-fade-in px-4 pb-4 sm:pl-12">
                             <div className="mb-2 flex sm:hidden">
                               <span
                                 className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${sourceMeta.badgeClass}`}

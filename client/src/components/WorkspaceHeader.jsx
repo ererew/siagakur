@@ -47,9 +47,12 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
 
     let cancelled = false;
     let annotation = null;
+    let resizeTimer = null;
 
-    const mountAnnotation = () => {
+    const mountAnnotation = (shouldAnimate) => {
       if (cancelled || !accentRef.current) return;
+      annotation?.remove();
+
       const prefersReducedMotion =
         window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
@@ -59,7 +62,7 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
         strokeWidth: 1.75,
         iterations: 1,
         padding: [0, 0, 2, 0],
-        animate: !prefersReducedMotion,
+        animate: shouldAnimate && !prefersReducedMotion,
         animationDuration: 600,
       });
       annotation.show();
@@ -68,14 +71,23 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
       svgs.forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
     };
 
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => mountAnnotation(false), 120);
+    };
+
     if (document.fonts?.ready) {
-      document.fonts.ready.then(mountAnnotation);
+      document.fonts.ready.then(() => mountAnnotation(true));
     } else {
-      mountAnnotation();
+      mountAnnotation(true);
     }
+
+    window.addEventListener('resize', handleResize);
 
     return () => {
       cancelled = true;
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', handleResize);
       annotation?.remove();
     };
   }, [titleParts.accent]);

@@ -119,7 +119,7 @@ export default function KurSimulationPanel({
                 Number(evaluation.recommended_tenor || simTenor)
               )
             }
-            className="focus-on-dark group mt-4 inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-[#0B1220] pl-6 pr-2 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1B2740] disabled:opacity-60"
+            className="focus-on-dark group mt-4 inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-[#0B1220] pl-6 pr-2 text-[15px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1B2740] active:scale-[0.985] disabled:opacity-60"
           >
             <span>Terapkan Rekomendasi</span>
             <span
@@ -143,13 +143,25 @@ export default function KurSimulationPanel({
       </div>
 
       {/* Panel Simulator Plafon & Tenor (Flat Dashboard Card) */}
-      <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-6">
+      <div className="clearday-ease relative overflow-hidden rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#0B1220]/16 sm:p-6">
+        {simulating && (
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-[#DCEBFD]">
+            <div className="clearday-progress-bar h-full w-1/3 rounded-full bg-[#1257E3]" />
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-[16px] font-semibold text-[#0B1220]">
             Simulator Plafon dan Tenor
           </h3>
           {simulating && (
-            <span className="text-[13px] font-medium text-[#1257E3]">Menghitung SQL...</span>
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1257E3]">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5 animate-spin">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+                <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span>Menghitung SQL...</span>
+            </span>
           )}
         </div>
 
