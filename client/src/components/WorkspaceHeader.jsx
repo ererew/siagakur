@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { annotate } from 'rough-notation';
 import { formatIdrParts } from '../utils/formatters.js';
 
 const NAV_LINKS = [
@@ -34,10 +35,50 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const accentRef = useRef(null);
 
   const isApiOk = health?.status === 'ok' && health?.db === 'connected';
   const aiMode = health?.groq_configured ? 'GROQ' : 'RULE_FALLBACK';
   const titleParts = splitTwoToneBusinessName(profile?.business_name);
+
+  useEffect(() => {
+    const el = accentRef.current;
+    if (!el || !titleParts.accent) return undefined;
+
+    let cancelled = false;
+    let annotation = null;
+
+    const mountAnnotation = () => {
+      if (cancelled || !accentRef.current) return;
+      const prefersReducedMotion =
+        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+
+      annotation = annotate(accentRef.current, {
+        type: 'underline',
+        color: '#1257E3',
+        strokeWidth: 1.75,
+        iterations: 1,
+        padding: [0, 0, 2, 0],
+        animate: !prefersReducedMotion,
+        animationDuration: 600,
+      });
+      annotation.show();
+
+      const svgs = document.querySelectorAll('svg.rough-annotation');
+      svgs.forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(mountAnnotation);
+    } else {
+      mountAnnotation();
+    }
+
+    return () => {
+      cancelled = true;
+      annotation?.remove();
+    };
+  }, [titleParts.accent]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -252,7 +293,9 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
           <div className="min-w-0">
             <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0B1220] md:text-[36px]">
               {titleParts.lead ? `${titleParts.lead} ` : ''}
-              <span className="whitespace-nowrap text-[#1257E3]">{titleParts.accent}</span>
+              <span ref={accentRef} className="inline-block whitespace-nowrap text-[#1257E3]">
+                {titleParts.accent}
+              </span>
             </h1>
             <p className="mt-1.5 text-[15px] text-[#5A6475]">
               {profile
