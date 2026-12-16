@@ -13,10 +13,21 @@ const rawGroqKey = (process.env.GROQ_API_KEY || '').trim();
 const parsedTimeout = Number.parseInt(process.env.GROQ_TIMEOUT_MS || '5000', 10);
 const parsedPort = Number.parseInt(process.env.PORT || '5000', 10);
 
+function parseOrigins(rawOrigins) {
+  const list = String(rawOrigins || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  return list.length > 0 ? list : ['http://localhost:5173'];
+}
+
+const clientOrigins = parseOrigins(process.env.CLIENT_ORIGIN);
+
 export const env = {
   port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientOrigin: clientOrigins[0],
+  clientOrigins,
   databaseUrl: process.env.DATABASE_URL || '',
   groqApiKey: PLACEHOLDER_KEYS.has(rawGroqKey) ? '' : rawGroqKey,
   groqModel: (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim(),

@@ -12,7 +12,16 @@ export function createApp() {
 
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin(origin, callback) {
+        if (!origin) {
+          return callback(null, true);
+        }
+        const normalized = origin.trim().replace(/\/+$/, '');
+        if (env.clientOrigins.includes(normalized)) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
       credentials: true,
     })
   );
