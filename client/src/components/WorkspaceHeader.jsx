@@ -228,7 +228,7 @@ export default function WorkspaceHeader({ health, profile, evaluation }) {
             }
           }}
         >
-          <div className="clearday-float-shadow flex h-full w-full flex-col justify-between bg-[#FCFCFE] px-5 pb-8 pt-4 sm:px-12">
+          <div className="clearday-float-shadow flex h-full w-full flex-col justify-between gap-6 overflow-y-auto bg-[#FCFCFE] px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-12">
             <div>
               <div className="flex h-[60px] items-center justify-between">
                 <div className="inline-flex items-center gap-2.5">

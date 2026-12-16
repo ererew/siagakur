@@ -158,7 +158,7 @@ export default function BankDossierCard({ dossier, latestProposal }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="clearday-btn-primary group inline-flex h-12 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
+                className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
               >
                 <span>Cetak / Simpan PDF</span>
                 <span

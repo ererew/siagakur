@@ -187,8 +187,8 @@ export default function AgentHitlPanel({
           disabled={auditing}
           className={
             isPendingHuman
-              ? 'inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#0B1220]/16 bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8] disabled:bg-[#EEF2F8] disabled:text-[#5A6475]'
-              : 'clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium'
+              ? 'inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full border border-[#0B1220]/16 bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8] disabled:bg-[#EEF2F8] disabled:text-[#5A6475] sm:w-auto'
+              : 'clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto'
           }
         >
           <span className="inline-flex items-center gap-2">
@@ -473,7 +473,7 @@ export default function AgentHitlPanel({
                       type="button"
                       disabled={approving}
                       onClick={handleApproveClick}
-                      className="clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
+                      className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
                     >
                       <span>{approving ? 'Memproses Persetujuan...' : 'Setujui Dossier KUR'}</span>
                       <span
@@ -539,8 +539,8 @@ export default function AgentHitlPanel({
                               {stepNum}
                             </span>
                             <div className="min-w-0">
-                              <p className="text-[15px] font-semibold text-[#0B1220]">{stepLabel}</p>
-                              <p className="mt-0.5 text-[13px] text-[#5A6475] tabular-nums">
+                              <p className="break-words text-[15px] font-semibold text-[#0B1220]">{stepLabel}</p>
+                              <p className="mt-0.5 break-words text-[13px] text-[#5A6475] tabular-nums">
                                 {log.step_name} | {log.step_status} | {log.latency_ms} ms
                               </p>
                             </div>

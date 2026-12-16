@@ -54,18 +54,18 @@ export default function KurSimulationPanel({
           </span>
         </div>
 
-        <div className="mt-6 flex items-end justify-between gap-4">
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[14px] font-medium text-[#EDF4FF]">Skor Kesiapan</p>
-            <p className="mt-1 text-[40px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums">
+            <p className="mt-1 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums sm:text-[40px]">
               {score}
-              <span className="ml-1 text-[18px] font-medium text-[#EDF4FF]">/ 100</span>
+              <span className="ml-1 text-[16px] font-medium text-[#EDF4FF] sm:text-[18px]">/ 100</span>
             </p>
           </div>
 
           <div className="text-right">
             <p className="text-[14px] font-medium text-[#EDF4FF]">DSR</p>
-            <p className="mt-1 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums">
+            <p className="mt-1 text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums sm:text-[30px]">
               {formatPercent(dsr)}
             </p>
             <p className="mt-1 text-[13px] text-[#EDF4FF]">

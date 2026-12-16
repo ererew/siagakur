@@ -287,7 +287,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="clearday-float-shadow clearday-fade-in no-print fixed inset-x-4 bottom-4 z-40 flex items-center justify-between gap-3 rounded-[20px] border border-[#176B39]/20 bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
+          className="clearday-float-shadow clearday-fade-in no-print fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 rounded-[20px] border border-[#176B39]/20 bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <span
@@ -312,7 +312,7 @@ export default function App() {
         </div>
       )}
 
-      <footer className="no-print border-t border-[#0B1220]/8 bg-[#FCFCFE] py-8">
+      <footer className="no-print border-t border-[#0B1220]/8 bg-[#FCFCFE] pb-24 pt-8 sm:pb-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-8">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 shrink-0 rounded-full" />

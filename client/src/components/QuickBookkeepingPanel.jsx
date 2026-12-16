@@ -200,7 +200,7 @@ export default function QuickBookkeepingPanel({
             <button
               type="submit"
               disabled={parsing}
-              className="clearday-btn-primary group inline-flex h-12 shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
+              className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
             >
               <span>{parsing ? 'Menganalisis...' : 'Analisis Teks'}</span>
               <span
@@ -365,7 +365,7 @@ export default function QuickBookkeepingPanel({
             <button
               type="submit"
               disabled={saving}
-              className="clearday-btn-primary group inline-flex h-12 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium"
+              className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
             >
               <span>{saving ? 'Menyimpan...' : 'Simpan ke Pembukuan'}</span>
               <span
