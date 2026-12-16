@@ -1,0 +1,19 @@
+{
+  "name": "siagakur-server",
+  "version": "1.0.0",
+  "description": "Backend API & Agent Orchestrator for SiagaKur (PADECO 2026)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:setup": "node db/setup.js",
+    "db:reset": "node db/setup.js --reset"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

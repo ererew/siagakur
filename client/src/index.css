@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2efe9;
+  --color-border-soft: #ddd7cc;
+  --color-border-control: #8c857b;
+  --color-ink: #18221f;
+  --color-ink-muted: #4a5550;
+
+  --color-emerald-core: #0f5132;
+  --color-emerald-deep: #0b3d26;
+  --color-emerald-tint: #e7f3ec;
+
+  --color-amber-core: #b45309;
+  --color-amber-ink: #78350f;
+  --color-amber-tint: #fef3c7;
+
+  --color-brick-core: #b91c1c;
+  --color-brick-ink: #7f1d1d;
+  --color-brick-tint: #fee2e2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="range"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f5132;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    color: #18221f;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #bank-dossier-section {
+    border-color: #18221f !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
