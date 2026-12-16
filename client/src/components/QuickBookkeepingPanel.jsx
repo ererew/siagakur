@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { createTransaction, parseTransaction } from '../api/client.js';
 import {
   SOURCE_META,
@@ -7,11 +8,35 @@ import {
   formatIdr,
 } from '../utils/formatters.js';
 
-const SAMPLE_PROMPTS = [
-  'Jual katering 1.2jt',
-  'Ambil 200rb buat pulsa pribadi',
-  'Transfer 1.2jt ke Pak Budi tanpa keterangan',
-];
+function getSamplePrompts(sector) {
+  const normalized = String(sector || '');
+  if (/sembako|toko|dagang|ritel|warung|grosir/i.test(normalized)) {
+    return [
+      'Jual paket sembako harian 1.5jt',
+      'Ambil kas toko 200rb buat pulsa pribadi',
+      'Transfer 900rb ke rekening keluarga tanpa nota',
+    ];
+  }
+  if (/jasa|bengkel|laundry|salon|fotokopi|konveksi|jahit/i.test(normalized)) {
+    return [
+      'Terima pembayaran jasa pelanggan 1.2jt',
+      'Ambil kas 250rb untuk beli pulsa pribadi',
+      'Transfer 1jt ke rekan tanpa keterangan nota',
+    ];
+  }
+  if (/kuliner|katering|makan|minuman|kue/i.test(normalized)) {
+    return [
+      'Jual katering 1.2jt',
+      'Ambil 200rb buat pulsa pribadi',
+      'Transfer 1.2jt ke Pak Budi tanpa keterangan',
+    ];
+  }
+  return [
+    'Terima penjualan usaha 1.5jt',
+    'Ambil kas usaha 200rb buat keperluan pribadi',
+    'Transfer 1jt tanpa keterangan nota',
+  ];
+}
 
 const FILTERS = [
   { id: 'ALL', label: 'Semua' },
@@ -54,10 +79,12 @@ function SpinnerGlyph() {
 
 export default function QuickBookkeepingPanel({
   umkmId = 1,
+  businessSector = '',
   transactions = [],
   onTransactionCreated,
   onJumpToReview,
 }) {
+  const samplePrompts = useMemo(() => getSamplePrompts(businessSector), [businessSector]);
   const [rawText, setRawText] = useState('');
   const [parsing, setParsing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -194,7 +221,7 @@ export default function QuickBookkeepingPanel({
               type="text"
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
-              placeholder="Contoh: Jual katering 1.2jt atau Ambil 200rb buat pulsa pribadi"
+              placeholder={`Contoh: ${samplePrompts[0]} atau ${samplePrompts[1]}`}
               className="h-12 w-full min-w-0 flex-1 rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] placeholder:text-[#5A6475] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
             />
             <button
@@ -215,7 +242,7 @@ export default function QuickBookkeepingPanel({
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="text-[13px] font-medium text-[#5A6475]">Contoh cepat:</span>
-          {SAMPLE_PROMPTS.map((sample) => (
+          {samplePrompts.map((sample) => (
             <button
               key={sample}
               type="button"
@@ -251,11 +278,17 @@ export default function QuickBookkeepingPanel({
         </div>
       )}
 
-      {draft && (
-        <form
-          onSubmit={handleSaveDraft}
-          className="clearday-fade-in mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
-        >
+      <AnimatePresence>
+        {draft && (
+          <motion.form
+            key="draft-preview-form"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            onSubmit={handleSaveDraft}
+            className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
+          >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[15px] font-semibold text-[#0B1220]">Hasil Parsing Transaksi</h3>
             <div className="flex flex-wrap items-center gap-2 text-[13px]">
@@ -384,8 +417,9 @@ export default function QuickBookkeepingPanel({
               Batal
             </button>
           </div>
-        </form>
-      )}
+          </motion.form>
+        )}
+      </AnimatePresence>
 
       {/* Riwayat Transaksi */}
       <div className="mt-8 border-t border-[#0B1220]/8 pt-6">
@@ -409,13 +443,23 @@ export default function QuickBookkeepingPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-150 ${
                     selected
-                      ? 'bg-[#DCEBFD] text-[#1257E3]'
-                      : 'bg-transparent text-[#0B1220] hover:bg-[#FFFFFF]'
+                      ? 'text-[#1257E3]'
+                      : 'text-[#0B1220] hover:bg-[#FFFFFF]/70'
                   }`}
                 >
-                  {filter.label} ({counts[filter.id]})
+                  {selected && (
+                    <motion.span
+                      layoutId="filter-active-pill"
+                      aria-hidden="true"
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 rounded-full bg-[#DCEBFD]"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {filter.label} ({counts[filter.id]})
+                  </span>
                 </button>
               );
             })}
@@ -429,22 +473,30 @@ export default function QuickBookkeepingPanel({
         ) : (
           <>
             {/* Mobile cards (< md) */}
-            <ul className="mt-4 space-y-2.5 md:hidden">
-              {filteredTransactions.map((tx) => {
-                const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
-                const needsReview = tx.is_flagged && !tx.reviewed_by_human;
-                return (
-                  <li
-                    key={tx.id}
-                    className={`rounded-[14px] border p-4 ${
-                      needsReview
-                        ? 'border-[#1257E3]/30 bg-[#DCEBFD]/45'
-                        : 'border-[#0B1220]/8 bg-[#FFFFFF]'
-                    }`}
-                  >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.ul
+                key={`mobile-list-${activeFilter}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 space-y-2.5 md:hidden"
+              >
+                {filteredTransactions.map((tx) => {
+                  const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
+                  const needsReview = tx.is_flagged && !tx.reviewed_by_human;
+                  return (
+                    <li
+                      key={tx.id}
+                      className={`wayfarer-lift-card rounded-[14px] border p-4 ${
+                        needsReview
+                          ? 'border-[#1257E3]/30 bg-[#DCEBFD]/45'
+                          : 'border-[#0B1220]/8 bg-[#FFFFFF]'
+                      }`}
+                    >
                     <div className="flex items-start justify-between gap-2">
                       <span
-                        className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${typeMeta.badgeClass}`}
+                        className={`inline-flex min-h-6 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium leading-none ${typeMeta.badgeClass}`}
                       >
                         {typeMeta.label}
                       </span>
@@ -476,7 +528,8 @@ export default function QuickBookkeepingPanel({
                   </li>
                 );
               })}
-            </ul>
+              </motion.ul>
+            </AnimatePresence>
 
             {/* Desktop table (md+) */}
             <div className="mt-4 hidden overflow-x-auto rounded-[14px] border border-[#0B1220]/8 md:block">
@@ -489,15 +542,25 @@ export default function QuickBookkeepingPanel({
                     <th className="px-3.5 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0B1220]/8 bg-[#FFFFFF] text-[14px]">
-                  {filteredTransactions.map((tx) => {
-                    const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
-                    const needsReview = tx.is_flagged && !tx.reviewed_by_human;
-                    return (
-                      <tr
-                        key={tx.id}
-                        className={needsReview ? 'bg-[#DCEBFD]/45' : 'hover:bg-[#EEF2F8]/50'}
-                      >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.tbody
+                    key={`desktop-table-${activeFilter}`}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="divide-y divide-[#0B1220]/8 bg-[#FFFFFF] text-[14px]"
+                  >
+                    {filteredTransactions.map((tx) => {
+                      const typeMeta = TX_TYPE_META[tx.tx_type] || TX_TYPE_META.EXPENSE;
+                      const needsReview = tx.is_flagged && !tx.reviewed_by_human;
+                      return (
+                        <tr
+                          key={tx.id}
+                          className={`transition-colors duration-200 ${
+                            needsReview ? 'bg-[#DCEBFD]/45 hover:bg-[#DCEBFD]/70' : 'hover:bg-[#EEF2F8]/65'
+                          }`}
+                        >
                         <td className="min-w-0 px-3.5 py-3">
                           <p className="font-medium text-[#0B1220]">{tx.raw_text}</p>
                           <p className="mt-0.5 text-[12px] text-[#5A6475]">
@@ -506,7 +569,7 @@ export default function QuickBookkeepingPanel({
                         </td>
                         <td className="px-3 py-3">
                           <span
-                            className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${typeMeta.badgeClass}`}
+                            className={`inline-flex min-h-6 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium leading-none ${typeMeta.badgeClass}`}
                           >
                             {typeMeta.label}
                           </span>
@@ -525,7 +588,7 @@ export default function QuickBookkeepingPanel({
                               Perlu Tinjau
                             </button>
                           ) : (
-                            <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-medium text-[#176B39]">
+                            <span className="inline-flex min-h-6 items-center whitespace-nowrap rounded-full bg-[#DFF5E4] px-2.5 py-0.5 text-[12px] font-medium leading-none text-[#176B39]">
                               Terverifikasi
                             </span>
                           )}
@@ -533,7 +596,8 @@ export default function QuickBookkeepingPanel({
                       </tr>
                     );
                   })}
-                </tbody>
+                  </motion.tbody>
+                </AnimatePresence>
               </table>
             </div>
           </>

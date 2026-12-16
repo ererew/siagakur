@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react';
 import {
   formatDateTimeId,
   formatIdr,
@@ -42,8 +43,16 @@ export default function BankDossierCard({ dossier, latestProposal }) {
           </span>
         </div>
 
-        {!isUnlocked ? (
-          <div className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5">
+        <AnimatePresence mode="wait" initial={false}>
+          {!isUnlocked ? (
+            <motion.div
+              key="dossier-locked"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
+            >
             <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
@@ -75,7 +84,7 @@ export default function BankDossierCard({ dossier, latestProposal }) {
 
                 <a
                   href="#panel-hitl"
-                  className="group mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#1257E3] underline-offset-4 hover:text-[#0E46BD] hover:underline"
+                  className="wayfarer-arrow-link group mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#1257E3] underline-offset-4 hover:text-[#0E46BD] hover:underline"
                 >
                   <span>Buka Panel Persetujuan HITL</span>
                   <svg
@@ -86,16 +95,23 @@ export default function BankDossierCard({ dossier, latestProposal }) {
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+                    className="h-4 w-4"
                   >
                     <path d="M4 10h12M11 5l5 5-5 5" />
                   </svg>
                 </a>
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="mt-5 space-y-4">
+            </motion.div>
+          ) : (
+            <motion.div
+              key="dossier-unlocked"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 space-y-4"
+            >
             <div className="rounded-[14px] bg-[#DFF5E4] p-3.5 text-[13px] text-[#176B39]">
               <p className="font-semibold">
                 Dossier Terverifikasi dan Disetujui Pemilik Usaha
@@ -179,8 +195,9 @@ export default function BankDossierCard({ dossier, latestProposal }) {
                 </span>
               </button>
             </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

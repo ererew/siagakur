@@ -2,6 +2,55 @@ import { query } from '../lib/db.js';
 import { AppError } from '../lib/errorHandler.js';
 import { buildDossierPayload } from '../agent/kurOrchestrator.js';
 
+export async function listUmkmProfiles() {
+  const res = await query(
+    `SELECT
+       id,
+       business_name,
+       owner_name,
+       sector,
+       target_plafon,
+       target_tenor,
+       annual_interest_rate,
+       created_at
+     FROM umkm_profiles
+     ORDER BY id ASC`
+  );
+  return res.rows;
+}
+
+export async function createUmkmProfile({
+  business_name,
+  owner_name,
+  sector,
+  target_plafon,
+  target_tenor,
+  annual_interest_rate = 6.0,
+}) {
+  const res = await query(
+    `INSERT INTO umkm_profiles (
+       business_name,
+       owner_name,
+       sector,
+       target_plafon,
+       target_tenor,
+       annual_interest_rate
+     )
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING
+       id,
+       business_name,
+       owner_name,
+       sector,
+       target_plafon,
+       target_tenor,
+       annual_interest_rate,
+       created_at`,
+    [business_name, owner_name, sector, target_plafon, target_tenor, annual_interest_rate]
+  );
+  return res.rows[0];
+}
+
 export async function getUmkmSummary(umkmId, plafon = null, tenor = null) {
   const profileRes = await query('SELECT * FROM umkm_profiles WHERE id = $1', [umkmId]);
   if (profileRes.rows.length === 0) {

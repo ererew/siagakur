@@ -1,4 +1,4 @@
--- Seed data demo untuk SiagaKur (1 UMKM lengkap dengan transaksi usaha & prive/anomali)
+-- Seed data demo untuk SiagaKur (2 profil UMKM contoh: kuliner & perdagangan ritel)
 
 INSERT INTO umkm_profiles (
   business_name,
@@ -15,7 +15,28 @@ SELECT
   25000000,
   24,
   6.00
-WHERE NOT EXISTS (SELECT 1 FROM umkm_profiles);
+WHERE NOT EXISTS (
+  SELECT 1 FROM umkm_profiles WHERE business_name = 'Dapur Katering Ibu Sari'
+);
+
+INSERT INTO umkm_profiles (
+  business_name,
+  owner_name,
+  sector,
+  target_plafon,
+  target_tenor,
+  annual_interest_rate
+)
+SELECT
+  'Toko Sembako Berkah Jaya',
+  'Bapak Rahmat Hidayat',
+  'Perdagangan Eceran & Sembako',
+  15000000,
+  18,
+  6.00
+WHERE NOT EXISTS (
+  SELECT 1 FROM umkm_profiles WHERE business_name = 'Toko Sembako Berkah Jaya'
+);
 
 INSERT INTO transactions (
   umkm_id,
@@ -62,4 +83,45 @@ CROSS JOIN (
     ('Transfer 1.2jt ke Pak Budi tanpa keterangan jelas', 'EXPENSE', 'Lain-lain Perlu Klarifikasi', 1200000, DATE '2026-12-14', TRUE, 'Transfer nominal besar tanpa keterangan usaha yang jelas; perlu verifikasi apakah supplier atau prive', FALSE)
 ) AS v(raw_text, tx_type, category, amount, tx_date, is_flagged, flag_reason, reviewed_by_human)
 WHERE p.business_name = 'Dapur Katering Ibu Sari'
+  AND NOT EXISTS (SELECT 1 FROM transactions WHERE umkm_id = p.id);
+
+INSERT INTO transactions (
+  umkm_id,
+  raw_text,
+  tx_type,
+  category,
+  amount,
+  tx_date,
+  is_flagged,
+  flag_reason,
+  parse_source,
+  reviewed_by_human
+)
+SELECT
+  p.id,
+  v.raw_text,
+  v.tx_type,
+  v.category,
+  v.amount,
+  v.tx_date,
+  v.is_flagged,
+  v.flag_reason,
+  'RULE_FALLBACK',
+  v.reviewed_by_human
+FROM umkm_profiles p
+CROSS JOIN (
+  VALUES
+    ('Penjualan harian beras, minyak goreng, dan gula Oktober 7.8jt', 'INCOME', 'Penjualan Ritel Sembako', 7800000, DATE '2026-10-08', FALSE, NULL, TRUE),
+    ('Kulakan beras 50 karung dan minyak goreng kemasan 5.1jt', 'EXPENSE', 'Kulakan Stok Dagangan', 5100000, DATE '2026-10-12', FALSE, NULL, TRUE),
+    ('Ambil kas toko 300rb untuk servis motor pribadi', 'PRIVE', 'Keperluan Pribadi', 300000, DATE '2026-10-20', TRUE, 'Penggunaan kas toko untuk perbaikan kendaraan pribadi (prive)', FALSE),
+
+    ('Pendapatan grosir sembako warung langganan November 8.4jt', 'INCOME', 'Penjualan Grosir Sembako', 8400000, DATE '2026-11-06', FALSE, NULL, TRUE),
+    ('Belanja stok tepung, telur, kopi, dan sewa kios November 5.6jt', 'EXPENSE', 'Stok & Sewa Kios', 5600000, DATE '2026-11-11', FALSE, NULL, TRUE),
+    ('Penjualan paket sembako mingguan pelanggan tetap 4.1jt', 'INCOME', 'Penjualan Ritel Sembako', 4100000, DATE '2026-11-24', FALSE, NULL, TRUE),
+
+    ('Penjualan paket sembako akhir tahun dan kebutuhan dapur 9.2jt', 'INCOME', 'Penjualan Ritel Sembako', 9200000, DATE '2026-12-05', FALSE, NULL, TRUE),
+    ('Restok sembako Desember dari distributor utama 6.2jt', 'EXPENSE', 'Kulakan Stok Dagangan', 6200000, DATE '2026-12-09', FALSE, NULL, TRUE),
+    ('Transfer 850rb ke rekening keluarga tanpa catatan nota', 'EXPENSE', 'Lain-lain Perlu Klarifikasi', 850000, DATE '2026-12-13', TRUE, 'Transfer keluar tanpa nota dagangan; perlu konfirmasi apakah stok atau prive', FALSE)
+) AS v(raw_text, tx_type, category, amount, tx_date, is_flagged, flag_reason, reviewed_by_human)
+WHERE p.business_name = 'Toko Sembako Berkah Jaya'
   AND NOT EXISTS (SELECT 1 FROM transactions WHERE umkm_id = p.id);

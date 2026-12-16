@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   READINESS_GRADE_META,
   formatIdr,
@@ -19,6 +22,29 @@ export default function KurSimulationPanel({
   const grade = evaluation?.readiness_grade || 'BELUM_SIAP';
   const gradeMeta = READINESS_GRADE_META[grade] || READINESS_GRADE_META.BELUM_SIAP;
   const isDsrSafe = dsr <= 35;
+  const scoreBarRef = useRef(null);
+
+  useEffect(() => {
+    const bar = scoreBarRef.current;
+    if (!bar) return undefined;
+
+    const clampedWidth = `${Math.min(100, Math.max(0, score))}%`;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+
+    if (prefersReducedMotion) {
+      bar.style.width = clampedWidth;
+      return undefined;
+    }
+
+    const tween = gsap.to(bar, {
+      width: clampedWidth,
+      duration: 0.48,
+      ease: 'power3.out',
+    });
+
+    return () => tween.kill();
+  }, [score]);
 
   const sliderMax = Math.max(
     100000000,
@@ -47,26 +73,55 @@ export default function KurSimulationPanel({
               Evaluasi deterministik SQL (bunga {evaluation?.annual_interest_rate ?? '6.00'}% p.a.)
             </p>
           </div>
-          <span
-            className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${gradeMeta.badgeClass}`}
-          >
-            {gradeMeta.label}
-          </span>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={grade}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${gradeMeta.badgeClass}`}
+            >
+              {gradeMeta.label}
+            </motion.span>
+          </AnimatePresence>
         </div>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[14px] font-medium text-[#EDF4FF]">Skor Kesiapan</p>
-            <p className="mt-1 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums sm:text-[40px]">
-              {score}
+            <p className="mt-1 inline-flex items-baseline overflow-hidden text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums sm:text-[40px]">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={score}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block"
+                >
+                  {score}
+                </motion.span>
+              </AnimatePresence>
               <span className="ml-1 text-[16px] font-medium text-[#EDF4FF] sm:text-[18px]">/ 100</span>
             </p>
           </div>
 
           <div className="text-right">
             <p className="text-[14px] font-medium text-[#EDF4FF]">DSR</p>
-            <p className="mt-1 text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums sm:text-[30px]">
-              {formatPercent(dsr)}
+            <p className="mt-1 inline-flex overflow-hidden text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums sm:text-[30px]">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={formatPercent(dsr)}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block"
+                >
+                  {formatPercent(dsr)}
+                </motion.span>
+              </AnimatePresence>
             </p>
             <p className="mt-1 text-[13px] text-[#EDF4FF]">
               {isDsrSafe ? 'Aman (batas <= 35%)' : 'Melebihi batas aman 35%'}
@@ -83,7 +138,8 @@ export default function KurSimulationPanel({
           className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#FFFFFF]/24"
         >
           <div
-            className="clearday-ease h-full rounded-full bg-[#FFFFFF] transition-all duration-300"
+            ref={scoreBarRef}
+            className="h-full rounded-full bg-[#FFFFFF]"
             style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
           />
         </div>
@@ -91,9 +147,20 @@ export default function KurSimulationPanel({
         <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#FFFFFF]/30 pt-4">
           <div>
             <dt className="text-[13px] text-[#EDF4FF]">Angsuran / Bulan</dt>
-            <dd className="mt-1 inline-flex items-start font-semibold text-[#FFFFFF] tabular-nums">
+            <dd className="mt-1 inline-flex items-start overflow-hidden font-semibold text-[#FFFFFF] tabular-nums">
               <span className="mr-0.5 mt-0.5 text-[12px] leading-none">{installmentParts.currency}</span>
-              <span className="text-[18px] leading-[1.2]">{installmentParts.amount}</span>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={installmentParts.amount}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block text-[18px] leading-[1.2]"
+                >
+                  {installmentParts.amount}
+                </motion.span>
+              </AnimatePresence>
             </dd>
           </div>
           <div>
@@ -206,13 +273,21 @@ export default function KurSimulationPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChangeSimulation(simPlafon, tenor)}
-                  className={`clearday-ease inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-medium transition-colors duration-150 ${
                     selected
-                      ? 'bg-[#FFFFFF] text-[#0B1220] ring-1 ring-[#0B1220]/8'
+                      ? 'text-[#0B1220]'
                       : 'text-[#5A6475] hover:text-[#0B1220]'
                   }`}
                 >
-                  {tenor} Bulan
+                  {selected && (
+                    <motion.span
+                      layoutId="tenor-active-pill"
+                      aria-hidden="true"
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 rounded-full bg-[#FFFFFF] ring-1 ring-[#0B1220]/8"
+                    />
+                  )}
+                  <span className="relative z-10">{tenor} Bulan</span>
                 </button>
               );
             })}

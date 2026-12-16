@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   approveProposal,
+  createUmkmProfile,
   getHealth,
   getTransactions,
+  getUmkmProfiles,
   getUmkmSummary,
   runAgentAudit,
   updateTransaction,
@@ -14,9 +21,11 @@ import QuickBookkeepingPanel from './components/QuickBookkeepingPanel.jsx';
 import WorkspaceHeader from './components/WorkspaceHeader.jsx';
 import WorkspaceSkeleton from './components/WorkspaceSkeleton.jsx';
 
-const UMKM_ID = 1;
+const DEFAULT_UMKM_ID = 1;
 
 export default function App() {
+  const [profiles, setProfiles] = useState([]);
+  const [activeUmkmId, setActiveUmkmId] = useState(DEFAULT_UMKM_ID);
   const [health, setHealth] = useState({ status: 'checking', db: 'unknown', groq_configured: false });
   const [summary, setSummary] = useState(null);
   const [transactions, setTransactions] = useState([]);
@@ -26,46 +35,56 @@ export default function App() {
   const [simulating, setSimulating] = useState(false);
   const [auditing, setAuditing] = useState(false);
   const [approving, setApproving] = useState(false);
+  const [creatingProfile, setCreatingProfile] = useState(false);
   const [error, setError] = useState('');
   const [statusNotice, setStatusNotice] = useState('');
 
   const simRequestIdRef = useRef(0);
+  const workspaceGridRef = useRef(null);
+  const hasAnimatedGridRef = useRef(false);
 
-  const loadWorkspace = useCallback(async (plafonOverride = null, tenorOverride = null) => {
-    const [healthData, summaryData, txData] = await Promise.all([
-      getHealth(),
-      getUmkmSummary(UMKM_ID, {
-        plafon: plafonOverride ?? undefined,
-        tenor: tenorOverride ?? undefined,
-      }),
-      getTransactions({ umkmId: UMKM_ID }),
-    ]);
+  const loadWorkspace = useCallback(
+    async (targetUmkmId, plafonOverride = null, tenorOverride = null) => {
+      const [healthData, profilesData, summaryData, txData] = await Promise.all([
+        getHealth(),
+        getUmkmProfiles(),
+        getUmkmSummary(targetUmkmId, {
+          plafon: plafonOverride ?? undefined,
+          tenor: tenorOverride ?? undefined,
+        }),
+        getTransactions({ umkmId: targetUmkmId }),
+      ]);
 
-    setHealth(healthData);
-    setSummary(summaryData);
-    setTransactions(txData.transactions || []);
+      setHealth(healthData);
+      setProfiles(profilesData.profiles || []);
+      setSummary(summaryData);
+      setTransactions(txData.transactions || []);
 
-    if (plafonOverride === null && summaryData?.profile?.target_plafon) {
-      setSimPlafon(Number(summaryData.profile.target_plafon));
-    }
-    if (tenorOverride === null && summaryData?.profile?.target_tenor) {
-      setSimTenor(Number(summaryData.profile.target_tenor));
-    }
-  }, []);
+      if (plafonOverride === null && summaryData?.profile?.target_plafon) {
+        setSimPlafon(Number(summaryData.profile.target_plafon));
+      }
+      if (tenorOverride === null && summaryData?.profile?.target_tenor) {
+        setSimTenor(Number(summaryData.profile.target_tenor));
+      }
+
+      return summaryData;
+    },
+    []
+  );
 
   const reloadAll = useCallback(
     async (plafonOverride = simPlafon, tenorOverride = simTenor) => {
       setLoading(true);
       setError('');
       try {
-        await loadWorkspace(plafonOverride, tenorOverride);
+        await loadWorkspace(activeUmkmId, plafonOverride, tenorOverride);
       } catch (err) {
         setError(err.message || 'Gagal memuat data SiagaKur dari server.');
       } finally {
         setLoading(false);
       }
     },
-    [loadWorkspace, simPlafon, simTenor]
+    [activeUmkmId, loadWorkspace, simPlafon, simTenor]
   );
 
   useEffect(() => {
@@ -75,12 +94,49 @@ export default function App() {
   }, [statusNotice]);
 
   useEffect(() => {
+    if (!summary || hasAnimatedGridRef.current || !workspaceGridRef.current) return undefined;
+    hasAnimatedGridRef.current = true;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('[data-gsap-above]', {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap.utils.toArray('[data-gsap-scroll]').forEach((el) => {
+          gsap.from(el, {
+            y: 28,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+            },
+          });
+        });
+      }, workspaceGridRef);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [summary]);
+
+  useEffect(() => {
     let active = true;
     (async () => {
       setLoading(true);
       setError('');
       try {
-        await loadWorkspace(null, null);
+        await loadWorkspace(activeUmkmId, null, null);
       } catch (err) {
         if (active) {
           setError(err.message || 'Gagal memuat workspace SiagaKur.');
@@ -95,7 +151,43 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [loadWorkspace]);
+  }, [activeUmkmId, loadWorkspace]);
+
+  function handleSelectProfile(nextId) {
+    const parsedId = Number(nextId);
+    if (!parsedId || parsedId === activeUmkmId) return;
+    simRequestIdRef.current += 1;
+    setSimulating(false);
+    setError('');
+    const chosen = profiles.find((item) => Number(item.id) === parsedId);
+    if (chosen) {
+      setSimPlafon(Number(chosen.target_plafon));
+      setSimTenor(Number(chosen.target_tenor));
+      setStatusNotice(`Menampilkan workspace pembukuan ${chosen.business_name}.`);
+    }
+    setActiveUmkmId(parsedId);
+  }
+
+  async function handleCreateProfile(payload) {
+    setCreatingProfile(true);
+    setError('');
+    try {
+      const result = await createUmkmProfile(payload);
+      const created = result.profile;
+      simRequestIdRef.current += 1;
+      setSimulating(false);
+      setSimPlafon(Number(created.target_plafon));
+      setSimTenor(Number(created.target_tenor));
+      setProfiles((prev) => [...prev, created]);
+      setActiveUmkmId(Number(created.id));
+      setStatusNotice(
+        `Profil usaha "${created.business_name}" berhasil ditambahkan dan diaktifkan.`
+      );
+      return created;
+    } finally {
+      setCreatingProfile(false);
+    }
+  }
 
   async function handleSimulationChange(nextPlafon, nextTenor) {
     setSimPlafon(nextPlafon);
@@ -105,7 +197,7 @@ export default function App() {
     setError('');
 
     try {
-      const updatedSummary = await getUmkmSummary(UMKM_ID, {
+      const updatedSummary = await getUmkmSummary(activeUmkmId, {
         plafon: nextPlafon,
         tenor: nextTenor,
       });
@@ -124,13 +216,13 @@ export default function App() {
   }
 
   async function handleTransactionCreated(rawText) {
-    await loadWorkspace(simPlafon, simTenor);
+    await loadWorkspace(activeUmkmId, simPlafon, simTenor);
     setStatusNotice(`Transaksi "${rawText}" berhasil disimpan ke pembukuan.`);
   }
 
   async function handleReclassifyTransaction(txId, payload) {
     await updateTransaction(txId, payload);
-    await loadWorkspace(simPlafon, simTenor);
+    await loadWorkspace(activeUmkmId, simPlafon, simTenor);
     setStatusNotice(`Transaksi #${txId} selesai diverifikasi dan skor KUR diperbarui oleh SQL.`);
   }
 
@@ -139,11 +231,11 @@ export default function App() {
     setError('');
     try {
       const auditResult = await runAgentAudit({
-        umkmId: UMKM_ID,
+        umkmId: activeUmkmId,
         requestedPlafon: simPlafon,
         requestedTenor: simTenor,
       });
-      await loadWorkspace(simPlafon, simTenor);
+      await loadWorkspace(activeUmkmId, simPlafon, simTenor);
       setStatusNotice(
         `Proposal audit #${auditResult.proposal.id} dibuat pada status PENDING_HUMAN. Menunggu persetujuan pemilik usaha.`
       );
@@ -165,6 +257,7 @@ export default function App() {
       setSimPlafon(Number(approved.proposal.requested_plafon));
       setSimTenor(Number(approved.proposal.requested_tenor));
       await loadWorkspace(
+        activeUmkmId,
         Number(approved.proposal.requested_plafon),
         Number(approved.proposal.requested_tenor)
       );
@@ -186,11 +279,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FCFCFE] text-[#0B1220]">
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="min-h-screen bg-[#FCFCFE] text-[#0B1220]">
       <WorkspaceHeader
         health={health}
         profile={summary?.profile}
         evaluation={summary?.evaluation}
+        profiles={profiles}
+        activeUmkmId={activeUmkmId}
+        creatingProfile={creatingProfile}
+        onSelectProfile={handleSelectProfile}
+        onCreateProfile={handleCreateProfile}
       />
 
       <main id="main-workspace" className="mx-auto max-w-[1200px] px-5 py-8 md:px-8">
@@ -242,75 +344,95 @@ export default function App() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div
+            ref={workspaceGridRef}
+            className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
+          >
             <div className="min-w-0 space-y-6 lg:col-span-7">
-              <QuickBookkeepingPanel
-                umkmId={UMKM_ID}
-                transactions={transactions}
-                onTransactionCreated={handleTransactionCreated}
-                onJumpToReview={handleJumpToReview}
-              />
+              <div data-gsap-above>
+                <QuickBookkeepingPanel
+                  key={activeUmkmId}
+                  umkmId={activeUmkmId}
+                  businessSector={summary?.profile?.sector || ''}
+                  transactions={transactions}
+                  onTransactionCreated={handleTransactionCreated}
+                  onJumpToReview={handleJumpToReview}
+                />
+              </div>
 
-              <AgentHitlPanel
-                flaggedTransactions={summary.flagged_transactions}
-                latestProposal={summary.latest_proposal}
-                auditLogs={summary.audit_logs}
-                simPlafon={simPlafon}
-                simTenor={simTenor}
-                auditing={auditing}
-                approving={approving}
-                onRunAudit={handleRunAudit}
-                onReclassifyTransaction={handleReclassifyTransaction}
-                onApproveProposal={handleApproveProposal}
-              />
+              <div data-gsap-scroll>
+                <AgentHitlPanel
+                  flaggedTransactions={summary.flagged_transactions}
+                  latestProposal={summary.latest_proposal}
+                  auditLogs={summary.audit_logs}
+                  simPlafon={simPlafon}
+                  simTenor={simTenor}
+                  auditing={auditing}
+                  approving={approving}
+                  onRunAudit={handleRunAudit}
+                  onReclassifyTransaction={handleReclassifyTransaction}
+                  onApproveProposal={handleApproveProposal}
+                />
+              </div>
             </div>
 
-            <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <KurSimulationPanel
-                evaluation={summary.evaluation}
-                simPlafon={simPlafon}
-                simTenor={simTenor}
-                simulating={simulating}
-                onChangeSimulation={handleSimulationChange}
-              />
+            <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:sticky lg:top-24 lg:col-span-5 lg:grid-cols-1">
+              <div data-gsap-above>
+                <KurSimulationPanel
+                  evaluation={summary.evaluation}
+                  simPlafon={simPlafon}
+                  simTenor={simTenor}
+                  simulating={simulating}
+                  onChangeSimulation={handleSimulationChange}
+                />
+              </div>
 
-              <BankDossierCard
-                dossier={summary.dossier}
-                latestProposal={summary.latest_proposal}
-              />
+              <div data-gsap-scroll>
+                <BankDossierCard
+                  dossier={summary.dossier}
+                  latestProposal={summary.latest_proposal}
+                />
+              </div>
             </div>
           </div>
         )}
       </main>
 
-      {statusNotice && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="clearday-float-shadow clearday-fade-in no-print fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 rounded-[20px] border border-[#176B39]/20 bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
-        >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DFF5E4] text-[#176B39]"
-            >
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-                <path d="M3.5 8.5l3 3 6-6.5" />
-              </svg>
-            </span>
-            <p className="text-[13px] font-medium leading-snug text-[#0B1220]">
-              {statusNotice}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setStatusNotice('')}
-            className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-[#EEF2F8] px-3.5 text-[13px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]"
+      <AnimatePresence>
+        {statusNotice && (
+          <motion.div
+            key="status-toast"
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="clearday-float-shadow no-print fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 rounded-[20px] border border-[#176B39]/20 bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-md"
           >
-            Tutup
-          </button>
-        </div>
-      )}
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DFF5E4] text-[#176B39]"
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+              </span>
+              <p className="text-[13px] font-medium leading-snug text-[#0B1220]">
+                {statusNotice}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStatusNotice('')}
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-[#EEF2F8] px-3.5 text-[13px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]"
+            >
+              Tutup
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <footer className="no-print border-t border-[#0B1220]/8 bg-[#FCFCFE] pb-24 pt-8 sm:pb-8">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-8">
@@ -323,7 +445,7 @@ export default function App() {
 
           <a
             href="#top-dashboard"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] font-medium text-[#5A6475] underline-offset-4 hover:text-[#0B1220] hover:underline"
+            className="wayfarer-arrow-link inline-flex min-h-[44px] shrink-0 items-center text-[14px] font-medium text-[#5A6475] underline-offset-4 hover:text-[#0B1220] hover:underline"
           >
             <span>Kembali ke Atas</span>
             <svg
@@ -341,6 +463,7 @@ export default function App() {
           </a>
         </div>
       </footer>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

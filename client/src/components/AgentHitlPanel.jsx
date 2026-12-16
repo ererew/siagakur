@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AUDIT_STEP_LABELS,
   PROPOSAL_STATUS_META,
@@ -56,6 +57,7 @@ export default function AgentHitlPanel({
   const [edits, setEdits] = useState({});
   const [savingTxId, setSavingTxId] = useState(null);
   const [expandedLogId, setExpandedLogId] = useState(null);
+  const logButtonRefs = useRef([]);
   const [approvalPlafon, setApprovalPlafon] = useState('');
   const [approvalTenor, setApprovalTenor] = useState('');
   const [panelError, setPanelError] = useState('');
@@ -525,10 +527,26 @@ export default function AgentHitlPanel({
                         )}
 
                         <button
+                          ref={(el) => {
+                            logButtonRefs.current[index] = el;
+                          }}
                           type="button"
                           aria-expanded={isExpanded}
                           onClick={() => setExpandedLogId(isExpanded ? null : log.id)}
-                          className="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#EEF2F8]/60"
+                          onKeyDown={(e) => {
+                            if (auditLogs.length <= 1) return;
+                            let nextIndex = null;
+                            if (e.key === 'ArrowDown') nextIndex = (index + 1) % auditLogs.length;
+                            else if (e.key === 'ArrowUp')
+                              nextIndex = (index - 1 + auditLogs.length) % auditLogs.length;
+                            else if (e.key === 'Home') nextIndex = 0;
+                            else if (e.key === 'End') nextIndex = auditLogs.length - 1;
+                            if (nextIndex !== null) {
+                              e.preventDefault();
+                              logButtonRefs.current[nextIndex]?.focus();
+                            }
+                          }}
+                          className="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-200 hover:bg-[#EEF2F8]/60"
                         >
                           <div className="flex min-w-0 items-center gap-3.5">
                             <span
@@ -576,20 +594,31 @@ export default function AgentHitlPanel({
                           </div>
                         </button>
 
-                        {isExpanded && (
-                          <div className="clearday-fade-in px-4 pb-4 sm:pl-12">
-                            <div className="mb-2 flex sm:hidden">
-                              <span
-                                className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${sourceMeta.badgeClass}`}
-                              >
-                                {sourceMeta.label}
-                              </span>
-                            </div>
-                            <pre className="overflow-x-auto rounded-[10px] bg-[#EEF2F8] p-3 text-[12px] text-[#0B1220] tabular-nums">
-                              {JSON.stringify(log.payload_json, null, 2)}
-                            </pre>
-                          </div>
-                        )}
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              key={`log-body-${log.id}`}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="px-4 pb-4 sm:pl-12">
+                                <div className="mb-2 flex sm:hidden">
+                                  <span
+                                    className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${sourceMeta.badgeClass}`}
+                                  >
+                                    {sourceMeta.label}
+                                  </span>
+                                </div>
+                                <pre className="overflow-x-auto rounded-[10px] bg-[#EEF2F8] p-3 text-[12px] text-[#0B1220] tabular-nums">
+                                  {JSON.stringify(log.payload_json, null, 2)}
+                                </pre>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </li>
                     );
                   })}

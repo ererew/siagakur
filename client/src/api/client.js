@@ -21,6 +21,17 @@ export function getHealth() {
   return apiRequest('/health');
 }
 
+export function getUmkmProfiles() {
+  return apiRequest('/umkm');
+}
+
+export function createUmkmProfile(payload) {
+  return apiRequest('/umkm', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
 export function getUmkmSummary(umkmId = 1, { plafon, tenor } = {}) {
   const params = new URLSearchParams();
   if (plafon) params.set('plafon', String(plafon));
