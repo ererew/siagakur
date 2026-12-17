@@ -18,6 +18,17 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
 
 ---
 
+## Cara Pakai Aplikasi (Untuk Juri & Pengguna)
+
+Aplikasi dapat langsung diuji melalui **Link Live Deployment** di atas atau dijalankan secara lokal (`http://localhost:5173`):
+
+1. **Pilih atau Buat Profil UMKM:** Di panel konteks bagian atas, pilih salah satu dari dua profil contoh bawaan (**Dapur Katering Ibu Sari** — sektor kuliner, atau **Toko Sembako Berkah Jaya** — sektor ritel) melalui dropdown pemilih profil, atau klik **+ Profil Usaha Baru** untuk membuat workspace pembukuan usaha Anda sendiri.
+2. **Catat Transaksi Cepat (AI + Fallback):** Masukkan transaksi harian dengan bahasa sehari-hari (atau klik contoh cepat yang menyesuaikan sektor usaha aktif), tekan **Analisis Teks**, periksa badge sumber parsing (`GROQ` atau `RULE_FALLBACK`), lalu simpan ke PostgreSQL.
+3. **Simulasi Plafon & Tenor (Deterministik SQL):** Atur nominal plafon dan tenor di panel **Simulasi & Skor KUR** untuk melihat perhitungan angsuran, DSR (%), skor kesiapan `0–100`, serta tombol **Terapkan Rekomendasi** dari PostgreSQL Stored Functions.
+4. **Audit Agen & Gerbang HITL (`PENDING_HUMAN` -> `APPROVED`):** Klik **Jalankan Audit KUR** agar agen mengevaluasi angka SQL dan berhenti di status `PENDING_HUMAN`. Tinjau transaksi meragukan/*prive* (reklasifikasi bila perlu), periksa jejak `agent_audit_logs`, lalu klik **Setujui Dossier KUR** untuk mengubah status menjadi `APPROVED` dan membuka **Dossier KUR Siap-Bank** (siap cetak/simpan PDF).
+
+---
+
 ## 1. Masalah UMKM & Solusi SiagaKur
 
 1. **Pembukuan bercampur dengan pengeluaran pribadi (*prive*):** Catatan transaksi UMKM sering tercampur dengan kebutuhan rumah tangga atau pengeluaran tanpa keterangan jelas, sehingga laba usaha terlihat lebih kecil atau tidak terpercaya di mata bank.
@@ -75,7 +86,7 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
 
 ## 4. Tech Stack & Struktur Folder Modular
 
-- **Frontend (`client/`):** React 19, Vite 6, Tailwind CSS v4
+- **Frontend (`client/`):** React 19, Vite 6, Tailwind CSS v4, GSAP, Motion, Rough Notation
 - **Backend (`server/`):** Node.js (ESM), Express 4, `pg`, `dotenv`, `cors`
 - **Database:** PostgreSQL 18 (lokal `siagakur_db`) / Neon PostgreSQL (produksi)
 - **AI & Fallback:** Groq Chat Completions API (`llama-3.3-70b-versatile`) + `ruleFallback.js`
@@ -89,7 +100,7 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
 │   ├── package.json
 │   ├── db/
 │   │   ├── schema.sql               # 4 tabel inti + fn_calculate_kur_installment & fn_evaluate_kur_readiness
-│   │   ├── seed.sql                 # Data demo UMKM (Dapur Katering Ibu Sari, 15 transaksi + 4 flagged)
+│   │   ├── seed.sql                 # 2 profil UMKM contoh (Dapur Katering Ibu Sari & Toko Sembako Berkah Jaya, 24 transaksi + 6 flagged)
 │   │   └── setup.js                 # Script setup & reset database (--reset)
 │   ├── scripts/
 │   │   └── testAiModes.js           # Uji otomatis RULE_FALLBACK (kosong & timeout) + GROQ live
@@ -105,11 +116,11 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
     ├── vite.config.js               # Proxy /api -> http://localhost:5000 saat dev lokal
     ├── .env.example                 # Template VITE_API_BASE_URL untuk Vercel
     └── src/
-        ├── App.jsx                  # Orkestrasi state 1 Workspace Utama
+        ├── App.jsx                  # Orkestrasi state 1 Workspace Utama & multi-profil UMKM
         ├── api/client.js            # Layer pemanggilan REST API
         ├── utils/formatters.js      # Format Rupiah, persen, tanggal, pemetaan status
-        └── components/              # WorkspaceHeader, QuickBookkeepingPanel, AgentHitlPanel,
-                                     # KurSimulationPanel, BankDossierCard
+        └── components/              # WorkspaceHeader, WorkspaceSkeleton, QuickBookkeepingPanel,
+                                     # AgentHitlPanel, KurSimulationPanel, BankDossierCard
 ```
 
 ### Ringkasan Endpoint API
@@ -117,6 +128,8 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
 | Method | Endpoint | Fungsi |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Status server, koneksi PostgreSQL, dan status konfigurasi Groq |
+| `GET` | `/api/umkm` | Daftar seluruh profil usaha UMKM yang tersimpan |
+| `POST` | `/api/umkm` | Buat profil usaha UMKM baru beserta target plafon & tenor |
 | `GET` | `/api/umkm/:id/summary` | Profil usaha, evaluasi SQL (`?plafon=&tenor=`), proposal terakhir, log, & *flagged* |
 | `GET` | `/api/transactions` | Daftar transaksi (`?umkm_id=1&flagged=true`) |
 | `POST` | `/api/transactions/parse` | Parse teks transaksi natural (`source`: `GROQ` atau `RULE_FALLBACK`) |
@@ -173,7 +186,7 @@ Aplikasi web pembukuan harian dan audit kesiapan **Kredit Usaha Rakyat (KUR)** b
    ```bash
    npm run db:setup --prefix server
    ```
-   Jika ingin mengembalikan database ke kondisi demo awal yang bersih (1 profil UMKM, 15 transaksi, 4 item *flagged*) kapan saja sebelum presentasi atau rekam video:
+   Jika ingin mengembalikan database ke kondisi demo awal yang bersih (2 profil contoh UMKM, 24 transaksi, 6 item *flagged*: 4 pada Dapur Katering Ibu Sari dan 2 pada Toko Sembako Berkah Jaya) kapan saja sebelum presentasi atau rekam video:
    ```bash
    npm run db:reset --prefix server
    ```
@@ -273,7 +286,7 @@ Skrip ini memverifikasi dua skenario secara otomatis:
 
 ## 8. Panduan Alur Video Demo (3–5 Menit)
 
-1. **Pembukaan & Konteks (0:00–0:45):** Tunjukkan 1 Workspace Utama **Dapur Katering Ibu Sari**, indikator database terhubung, dan Dossier Siap-Bank yang masih `TERKUNCI`.
+1. **Pembukaan & Konteks Multi-Profil (0:00–0:45):** Tunjukkan 1 Workspace Utama **Pembukuan dan Simulasi KUR UMKM**, badge `Profil Contoh Aktif` pada **Dapur Katering Ibu Sari**, pergantian profil ke **Toko Sembako Berkah Jaya** (atau modal **+ Profil Usaha Baru**), indikator database terhubung, dan Dossier Siap-Bank yang masih `TERKUNCI`.
 2. **Pembukuan Cepat & Transparansi AI/Fallback (0:45–1:45):** Masukkan transaksi `"Jual katering 1.2jt"` dan `"Ambil 200rb buat pulsa pribadi"`, perlihatkan badge sumber (`GROQ` / `RULE_FALLBACK`) serta deteksi otomatis *prive*.
 3. **Audit Agen & Gerbang HITL (1:45–3:00):** Klik **Jalankan Audit KUR**, perlihatkan agen berhenti di `PENDING_HUMAN`, buka detail `agent_audit_logs`, lalu tinjau & reklasifikasi transaksi meragukan (mis. transfer Pak Budi + transaksi *prive*).
 4. **Persetujuan Pemilik & Dossier Siap-Bank (3:00–4:15):** Klik **Setujui Dossier KUR**, tunjukkan skor KUR naik secara deterministik melalui SQL, log `HUMAN_APPROVED` tercatat, dan **Dossier KUR Siap-Bank** otomatis terbuka serta siap dicetak/disimpan sebagai PDF.

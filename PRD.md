@@ -49,7 +49,7 @@
    - Mengagregasi `transactions` (memisahkan `INCOME`, `EXPENSE`, dan `PRIVE`), menghitung laba bersih bulanan, rasio *prive*, DSR (%), skor kesiapan `0–100` (berdasarkan konsistensi pencatatan, margin usaha, DSR, dan kebersihan dari *prive* yang belum diklarifikasi), serta rekomendasi plafon & tenor aman (target DSR ≤ 35%).
 
 ### Seed Data Demo
-- 1 profil UMKM contoh (mis. **Dapur Katering Ibu Sari**) dengan histori transaksi rutin dan beberapa transaksi mencurigakan/pribadi (*prive* & anomali) agar alur deteksi agen dan kenaikan skor pasca-reklasifikasi langsung terlihat saat demo.
+- 2 profil UMKM contoh dengan sektor berbeda (**Dapur Katering Ibu Sari** — 15 transaksi termasuk 4 *flagged*, dan **Toko Sembako Berkah Jaya** — 9 transaksi termasuk 2 *flagged*; total 24 transaksi) agar alur deteksi agen dan kenaikan skor pasca-reklasifikasi langsung terlihat saat demo, ditambah fitur pembuatan profil usaha baru oleh pengguna (`POST /api/umkm`).
 
 ---
 
@@ -84,6 +84,8 @@ Intervensi Pemilik Usaha (Human-in-the-Loop)
 | Method | Endpoint | Fungsi |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Cek status server & koneksi database PostgreSQL |
+| `GET` | `/api/umkm` | Daftar seluruh profil usaha UMKM |
+| `POST` | `/api/umkm` | Buat profil usaha UMKM baru |
 | `GET` | `/api/umkm/:id/summary` | Profil UMKM, ringkasan kas/laba/prive, dan simulasi KUR terkini |
 | `GET` | `/api/transactions` | Daftar transaksi beserta status flag & sumber parsing |
 | `POST` | `/api/transactions/parse` | Parse teks natural menjadi draft transaksi (`source`: `GROQ` / `RULE_FALLBACK`) |
@@ -96,10 +98,10 @@ Intervensi Pemilik Usaha (Human-in-the-Loop)
 
 ## 6. Desain Frontend (1 Workspace Utama)
 
-Seluruh alur berada dalam **1 workspace utama** yang bersih dan responsif tanpa perpindahan halaman berlebihan:
+Seluruh alur berada dalam **1 workspace utama** yang bersih dan responsif tanpa perpindahan halaman berlebihan, dilengkapi **Profile Context & Switcher Bar** (penanda `Profil Contoh Aktif` / `Profil Usaha Anda`, dropdown pemilih profil, serta modal `+ Profil Usaha Baru`):
 
 1. **Panel Pembukuan Cepat**
-   - Input teks natural + contoh cepat sekali klik (`"Jual katering 1.2jt"`, `"Ambil 200rb buat pulsa pribadi"`).
+   - Input teks natural + contoh cepat sekali klik yang adaptif per sektor usaha (`"Jual katering 1.2jt"`, `"Jual paket sembako harian 1.5jt"`, `"Ambil 200rb buat pulsa pribadi"`).
    - Preview hasil parsing secara langsung + indikator badge sumber (`GROQ` vs `RULE_FALLBACK`).
    - Tabel riwayat transaksi dengan penanda transaksi *prive*/anomali.
 2. **Panel Agent Pipeline & Human-in-the-Loop**
@@ -114,7 +116,14 @@ Seluruh alur berada dalam **1 workspace utama** yang bersih dan responsif tanpa 
 
 ## 7. Milestone & Deliverable PADECO 2026
 
-- **16 Des 2026 (Malam Ini):** Inisialisasi repo bersih, database lokal `siagakur_db`, `.env.example`, `PRD.md`, dan Workspace Rules (`AGENTS.md`).
-- **17–19 Des 2026:** Scaffolding `client/` & `server/`, `schema.sql` + SQL Stored Functions + seed data, `groqClient.js` + `ruleFallback.js` + `kurOrchestrator.js`, serta uji seluruh endpoint (termasuk mode tanpa `GROQ_API_KEY`).
-- **20–21 Des 2026:** Implementasi 1 Workspace Utama di Frontend & integrasi end-to-end.
-- **22–23 Des 2026:** Migrasi DB ke PostgreSQL cloud (Neon/Render), deploy backend (Render/Railway) & frontend (Vercel), lengkapi `README.md`, dan rekam Video Demo (3–5 menit).
+Seluruh pengerjaan kode dilaksanakan pada masa lomba **17–23 Desember 2026**:
+
+- **17 Des 2026:** Inisialisasi kode repo bersih, scaffolding `client/` & `server/`, `schema.sql` + SQL Stored Functions + seed data, `groqClient.js` + `ruleFallback.js` + `kurOrchestrator.js`, integrasi 1 Workspace Utama, serta penyempurnaan multi-profil UMKM.
+- **18–21 Des 2026:** Uji menyeluruh mode `RULE_FALLBACK` & `GROQ`, verifikasi end-to-end HITL (`PENDING_HUMAN -> APPROVED`) pada desktop & mobile, serta finalisasi tampilan dan performa.
+- **22–23 Des 2026:** Migrasi DB ke PostgreSQL cloud (Neon), deploy backend (Render/Railway) & frontend (Vercel), melengkapi tautan di `README.md`, dan merekam **Video Demo (3–5 menit)**.
+
+### 4 Berkas Pengumpulan Wajib PADECO 2026
+1. **Repository GitHub Publik** (`https://github.com/ererew/siagakur`)
+2. **Link Live Deployment** (Vercel + Render/Railway + Neon)
+3. **README Cara Pakai** (`README.md`)
+4. **Video Demo (3–5 Menit)**
