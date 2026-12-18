@@ -5,7 +5,7 @@ export default function WorkspaceSkeleton() {
       aria-live="polite"
       className="space-y-6"
     >
-      <span className="sr-only">Memuat data pembukuan dan evaluasi SQL SiagaKur...</span>
+      <span className="sr-only">Memuat data pembukuan dan simulasi KUR SiagaKur...</span>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left 7-column skeleton: Pembukuan Cepat & Agent HITL */}

@@ -1,0 +1,440 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  getAdminSystemMetrics,
+  getAdminUsers,
+  updateAdminUserRole,
+} from '../api/client.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { AppLink } from '../lib/router.js';
+import { ROLE_META, formatRelativeTimeId } from '../utils/formatters.js';
+
+function getAdminView(pathname) {
+  if (pathname === '/admin/pengguna') return 'PENGGUNA';
+  if (pathname === '/admin/sistem') return 'SISTEM';
+  return 'IKHTISAR';
+}
+
+const FEATURE_LABELS = {
+  parse_transaction: 'Parser Teks Transaksi Harian',
+  audit_narrative_pending: 'Narasi Evaluasi Awal (PENDING_HUMAN)',
+  audit_narrative_approved: 'Narasi Final Dossier (APPROVED)',
+};
+
+const PORTAL_SHORTCUTS = [
+  {
+    to: '/pembina/aktivitas',
+    title: 'Monitoring Aktivitas',
+    desc: 'Pantau log aktivitas harian pengguna lintas peran secara real-time.',
+  },
+  {
+    to: '/pembina/prioritas',
+    title: 'Prioritas Pendampingan UMKM',
+    desc: 'Daftar UMKM binaan berdasarkan skor kesiapan dan kelengkapan berkas.',
+  },
+  {
+    to: '/pembina',
+    title: 'Persebaran Agregat Wilayah',
+    desc: 'Statistik kelayakan KUR per kecamatan dan tren keaktifan bulanan.',
+  },
+  {
+    to: '/bank',
+    title: 'Portal Verifikasi Mitra Bank',
+    desc: 'Tinjau pengajuan Dossier KUR dari UMKM yang menyalakan Bank Consent.',
+  },
+  {
+    to: '/admin/pengguna',
+    title: 'Kelola Peran Pengguna',
+    desc: 'Atur hak akses akun antara Pemilik UMKM, Pembina, dan Analis Bank.',
+  },
+  {
+    to: '/admin/sistem',
+    title: 'Observabilitas Sistem',
+    desc: 'Ukuran database PostgreSQL, telemetri GROQ vs Fallback, dan error log.',
+  },
+];
+
+export default function AdminPortalPage({ pathname, onNotify }) {
+  const { user } = useAuth();
+  const isSuperAdmin = user?.role === 'SUPER_ADMIN';
+  const view = getAdminView(pathname);
+
+  const [systemData, setSystemData] = useState(null);
+  const [users, setUsers] = useState([]);
+  const [updatingId, setUpdatingId] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const loadAdminData = useCallback(async () => {
+    if (!isSuperAdmin) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError('');
+    try {
+      if (view === 'PENGGUNA') {
+        const res = await getAdminUsers();
+        setUsers(res.users || []);
+      } else {
+        const sys = await getAdminSystemMetrics();
+        setSystemData(sys);
+      }
+    } catch (err) {
+      setError(err.message || 'Gagal memuat data Portal Super Admin.');
+    } finally {
+      setLoading(false);
+    }
+  }, [isSuperAdmin, view]);
+
+  useEffect(() => {
+    loadAdminData();
+  }, [loadAdminData]);
+
+  async function handleRoleChange(targetUserId, nextRole) {
+    setUpdatingId(targetUserId);
+    setError('');
+    try {
+      const res = await updateAdminUserRole(targetUserId, nextRole);
+      setUsers((prev) =>
+        prev.map((u) => (Number(u.id) === Number(targetUserId) ? { ...u, role: res.user.role } : u))
+      );
+      onNotify?.(`Peran akun ${res.user.email} berhasil diubah menjadi ${ROLE_META[res.user.role]?.label || res.user.role}.`);
+    } catch (err) {
+      setError(err.message || 'Gagal mengubah peran pengguna.');
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  if (!isSuperAdmin) {
+    return (
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-28 md:px-8">
+        <div className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-8 text-center">
+          <h1 className="text-[24px] font-medium text-[#0B1220]">
+            Portal Khusus Super Admin SiagaKur
+          </h1>
+          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
+            Halaman pengelolaan peran pengguna dan observabilitas sistem hanya dapat dibuka dengan
+            akun Administrator Sistem.
+          </p>
+          <AppLink
+            to="/masuk"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+          >
+            Masuk dengan Akun Demo Super Admin
+          </AppLink>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main id="main-workspace" className="mx-auto max-w-[1160px] px-5 pb-20 pt-24 md:px-8 md:pt-28">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0B1220] md:text-[36px]">
+            {view === 'PENGGUNA'
+              ? 'Kelola Pengguna & Hak Akses'
+              : view === 'SISTEM'
+                ? 'Observabilitas Sistem & Telemetri AI'
+                : 'Portal Super Admin SiagaKur'}
+          </h1>
+          <p className="mt-1.5 text-[15px] text-[#5A6475]">
+            {view === 'PENGGUNA'
+              ? 'Atur peran akun pengguna; peran Super Admin hanya dapat diubah dari database.'
+              : 'Ringkasan kesehatan layanan, pemakaian parser, dan log sistem terbaru.'}
+          </p>
+        </div>
+
+        <nav aria-label="Menu super admin" className="flex flex-wrap gap-2">
+          {[
+            { to: '/admin', id: 'IKHTISAR', label: 'Ikhtisar Portal' },
+            { to: '/admin/pengguna', id: 'PENGGUNA', label: 'Kelola Pengguna' },
+            { to: '/admin/sistem', id: 'SISTEM', label: 'Sistem & Telemetri' },
+          ].map((tab) => (
+            <AppLink
+              key={tab.id}
+              to={tab.to}
+              aria-current={view === tab.id ? 'page' : undefined}
+              className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+                view === tab.id
+                  ? 'bg-[#1257E3] text-[#FFFFFF]'
+                  : 'bg-[#EEF2F8] text-[#0B1220] hover:bg-[#DCEBFD]'
+              }`}
+            >
+              {tab.label}
+            </AppLink>
+          ))}
+        </nav>
+      </div>
+
+      {error && (
+        <div role="alert" className="mt-6 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]">
+          {error}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="mt-8 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-8 text-[14px] text-[#5A6475]">
+          Memuat data administrasi dari PostgreSQL...
+        </div>
+      ) : view === 'IKHTISAR' && systemData ? (
+        <div className="mt-6 space-y-6">
+          <div className="rounded-[20px] border border-[#1257E3]/20 bg-[#DCEBFD]/45 p-5">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#1257E3]">
+              Status Sistem Terkini
+            </p>
+            <p className="mt-1 text-[14px] text-[#0B1220]">
+              {systemData.metrics.total_users} akun terdaftar ({systemData.metrics.total_umkm} profil UMKM,{' '}
+              {systemData.metrics.total_transactions} transaksi), ukuran database{' '}
+              <strong>{systemData.metrics.db_size_pretty}</strong>, mode parser aktif:{' '}
+              <strong>{systemData.metrics.ai_active_mode}</strong>, dan{' '}
+              <strong>{systemData.recent_errors.length}</strong> error server tercatat.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PORTAL_SHORTCUTS.map((card) => (
+              <AppLink
+                key={card.to}
+                to={card.to}
+                className="wayfarer-lift-card flex flex-col justify-between rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6"
+              >
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#0B1220]">{card.title}</h2>
+                  <p className="mt-2 text-[13px] leading-relaxed text-[#5A6475]">{card.desc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center text-[13px] font-semibold text-[#1257E3]">
+                  Buka Modul
+                </span>
+              </AppLink>
+            ))}
+          </div>
+        </div>
+      ) : view === 'PENGGUNA' ? (
+        <div className="mt-6 overflow-x-auto rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF]">
+          <table className="w-full min-w-[700px] border-collapse text-left text-[14px]">
+            <thead>
+              <tr className="border-b border-[#0B1220]/8 bg-[#EEF2F8]/60 text-[12px] font-semibold uppercase tracking-wide text-[#5A6475]">
+                <th className="px-5 py-3.5">Nama Usaha / Organisasi</th>
+                <th className="px-4 py-3.5">Email Akun</th>
+                <th className="px-4 py-3.5">Peran Aktif</th>
+                <th className="px-5 py-3.5 text-right">Ubah Peran</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#0B1220]/8">
+              {users.map((u) => {
+                const rMeta = ROLE_META[u.role] || ROLE_META.UMKM_OWNER;
+                const locked = u.role === 'SUPER_ADMIN';
+                return (
+                  <tr key={u.id} className="hover:bg-[#FCFCFE]">
+                    <td className="px-5 py-4">
+                      <p className="font-semibold text-[#0B1220]">
+                        {u.business_name || u.organization_name || u.full_name}
+                      </p>
+                      <p className="text-[12px] text-[#5A6475]">{u.full_name}</p>
+                    </td>
+                    <td className="px-4 py-4 text-[#5A6475]">{u.email}</td>
+                    <td className="px-4 py-4">
+                      <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-semibold ${rMeta.badgeClass}`}>
+                        {rMeta.shortLabel}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 text-right">
+                      {locked ? (
+                        <span className="text-[13px] font-medium text-[#5A6475]">
+                          Dikunci (Database)
+                        </span>
+                      ) : (
+                        <>
+                          <label htmlFor={`role-select-${u.id}`} className="sr-only">
+                            Ubah peran {u.email}
+                          </label>
+                          <select
+                            id={`role-select-${u.id}`}
+                            value={u.role}
+                            disabled={updatingId === u.id}
+                            onChange={(e) => handleRoleChange(u.id, e.target.value)}
+                            className="h-10 rounded-[12px] border border-[#7C8799] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                          >
+                            <option value="UMKM_OWNER">Pemilik UMKM</option>
+                            <option value="PEMBINA_UMKM">Pembina UMKM (Dinas)</option>
+                            <option value="BANK_ANALYST">Mitra Bank KUR</option>
+                          </select>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : systemData ? (
+        /* TAB 3: OBSERVABILITAS SISTEM */
+        <div className="mt-6 space-y-6">
+          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
+              <dt className="text-[13px] font-medium text-[#5A6475]">Total Pengguna</dt>
+              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0B1220]">
+                {systemData.metrics.total_users}
+              </dd>
+            </div>
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
+              <dt className="text-[13px] font-medium text-[#5A6475]">Total Profil UMKM</dt>
+              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0B1220]">
+                {systemData.metrics.total_umkm}
+              </dd>
+            </div>
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
+              <dt className="text-[13px] font-medium text-[#5A6475]">Ukuran Database</dt>
+              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1257E3]">
+                {systemData.metrics.db_size_pretty}
+              </dd>
+            </div>
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
+              <dt className="text-[13px] font-medium text-[#5A6475]">Status PostgreSQL</dt>
+              <dd className="mt-2 inline-flex items-center gap-2 text-[22px] font-semibold text-[#176B39]">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#176B39]" />
+                <span>Sehat</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* AI Invocation Telemetry */}
+            <section className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-[18px] font-semibold text-[#0B1220]">
+                  Pemakaian Layanan AI vs Mode Otomatis (7 Hari)
+                </h2>
+                <span className="inline-flex h-6 items-center rounded-full bg-[#EEF2F8] px-2.5 text-[12px] font-medium text-[#5A6475]">
+                  Batas respons: {systemData.metrics.groq_timeout_ms}ms
+                </span>
+              </div>
+              <p className="mt-1 text-[13px] text-[#5A6475]">
+                Saat layanan AI tidak aktif atau lambat, sistem otomatis beralih ke mode lokal agar transaksi tetap lancar.
+              </p>
+
+              {systemData.ai_usage_7d.length === 0 ? (
+                <p className="mt-5 rounded-[14px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
+                  Belum ada log pemanggilan parser/narasi dalam 7 hari terakhir.
+                </p>
+              ) : (
+                <div className="mt-5 space-y-4">
+                  {systemData.ai_usage_7d.map((item) => {
+                    const total = Math.max(1, Number(item.total_count));
+                    const groqPct = Math.round((Number(item.groq_count) / total) * 100);
+                    const fbPct = 100 - groqPct;
+                    return (
+                      <div key={item.feature_key} className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                          <span className="font-semibold text-[#0B1220]">
+                            {FEATURE_LABELS[item.feature_key] || item.feature_key}
+                          </span>
+                          <span className="tabular-nums text-[#5A6475]">
+                            {item.groq_count} GROQ | {item.fallback_count} Fallback (rata-rata{' '}
+                            {item.avg_latency_ms}ms)
+                          </span>
+                        </div>
+                        <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#EEF2F8]">
+                          {groqPct > 0 && (
+                            <div
+                              className="h-full bg-[#176B39]"
+                              style={{ width: `${groqPct}%` }}
+                              title={`GROQ: ${groqPct}%`}
+                            />
+                          )}
+                          {fbPct > 0 && (
+                            <div
+                              className="h-full bg-[#1257E3]"
+                              style={{ width: `${fbPct}%` }}
+                              title={`RULE_FALLBACK: ${fbPct}%`}
+                            />
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {/* Server Error Logs */}
+            <section className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6 lg:col-span-5">
+              <h2 className="text-[18px] font-semibold text-[#0B1220]">
+                Log Error Server Terbaru
+              </h2>
+              <p className="mt-1 text-[13px] text-[#5A6475]">
+                Hanya mencatat exception HTTP 500 nyata pada backend.
+              </p>
+
+              {systemData.recent_errors.length === 0 ? (
+                <div className="mt-5 rounded-[16px] bg-[#DFF5E4]/65 p-4 text-[13px] font-medium text-[#176B39]">
+                  0 error tercatat. Seluruh permintaan API berjalan normal tanpa kegagalan server.
+                </div>
+              ) : (
+                <div className="mt-4 divide-y divide-[#0B1220]/8">
+                  {systemData.recent_errors.map((errItem) => (
+                    <div key={errItem.id} className="py-3 text-[13px]">
+                      <p className="font-semibold text-[#C5221F]">{errItem.error_message}</p>
+                      <p className="mt-0.5 text-[12px] text-[#5A6475]">
+                        {errItem.route_path} | {formatRelativeTimeId(errItem.created_at)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+
+          {/* RBAC Reference Table */}
+          <section className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#0B1220]">
+                  Matriks Hak Akses Rute (RBAC)
+                </h2>
+                <p className="mt-1 text-[13px] text-[#5A6475]">
+                  Referensi pembatasan akses endpoint dan halaman pada ekosistem SiagaKur.
+                </p>
+              </div>
+              <AppLink
+                to="/admin/pengguna"
+                className="inline-flex min-h-[40px] items-center rounded-full bg-[#EEF2F8] px-4 text-[13px] font-medium text-[#0B1220] hover:bg-[#DCEBFD]"
+              >
+                Kelola Pengguna
+              </AppLink>
+            </div>
+
+            <div className="mt-4 divide-y divide-[#0B1220]/8">
+              {systemData.permission_matrix.map((row) => (
+                <div
+                  key={row.route}
+                  className="flex flex-col justify-between gap-2 py-3 text-[13px] sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <code className="rounded bg-[#EEF2F8] px-2 py-0.5 font-semibold text-[#0B1220]">
+                      {row.route}
+                    </code>
+                    <span className="ml-2 text-[#5A6475]">{row.description}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {row.roles.map((r) => (
+                      <span
+                        key={r}
+                        className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${(ROLE_META[r] || ROLE_META.UMKM_OWNER).badgeClass}`}
+                      >
+                        {(ROLE_META[r] || ROLE_META.UMKM_OWNER).shortLabel}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      ) : null}
+    </main>
+  );
+}

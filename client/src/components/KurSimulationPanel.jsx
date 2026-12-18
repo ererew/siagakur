@@ -70,7 +70,7 @@ export default function KurSimulationPanel({
               Simulasi dan Skor KUR
             </h2>
             <p className="mt-1 text-[13px] text-[#EDF4FF]">
-              Evaluasi deterministik SQL (bunga {evaluation?.annual_interest_rate ?? '6.00'}% p.a.)
+              Simulasi cicilan bunga KUR {evaluation?.annual_interest_rate ?? '6.00'}% per tahun
             </p>
           </div>
           <AnimatePresence mode="popLayout" initial={false}>
@@ -172,7 +172,7 @@ export default function KurSimulationPanel({
         </dl>
 
         <div className="mt-5 border-t border-[#FFFFFF]/30 pt-4">
-          <p className="text-[13px] text-[#EDF4FF]">Rekomendasi Plafon dan Tenor Aman SQL</p>
+          <p className="text-[13px] text-[#EDF4FF]">Rekomendasi Plafon dan Tenor Aman</p>
           <p className="mt-1 text-[18px] font-semibold text-[#FFFFFF] tabular-nums">
             {formatIdr(evaluation?.recommended_plafon)} | Tenor {evaluation?.recommended_tenor ?? 24} Bulan
           </p>
@@ -227,7 +227,7 @@ export default function KurSimulationPanel({
                 <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
                 <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
-              <span>Menghitung SQL...</span>
+              <span>Menghitung simulasi...</span>
             </span>
           )}
         </div>

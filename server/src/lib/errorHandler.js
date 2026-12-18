@@ -1,3 +1,5 @@
+import { logSystemError } from '../services/telemetryService.js';
+
 export class AppError extends Error {
   constructor(message, statusCode = 500, details = null) {
     super(message);
@@ -24,6 +26,11 @@ export function errorHandler(err, req, res, next) {
 
   if (statusCode >= 500) {
     console.error('[SiagaKur Error]', err);
+    logSystemError({
+      routePath: `${req.method} ${req.originalUrl}`,
+      statusCode,
+      errorMessage: err.message || message,
+    });
   }
 
   return res.status(statusCode).json({

@@ -290,24 +290,25 @@ export default function QuickBookkeepingPanel({
             className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
           >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold text-[#0B1220]">Hasil Parsing Transaksi</h3>
-            <div className="flex flex-wrap items-center gap-2 text-[13px]">
-              <span
-                className={`inline-flex h-6 items-center rounded-full px-2.5 font-medium ${
-                  (SOURCE_META[draft.source] || SOURCE_META.RULE_FALLBACK).badgeClass
-                }`}
-              >
-                Sumber: {draft.source}
-              </span>
-              <span className="text-[#5A6475] tabular-nums">{draft.latency_ms} ms</span>
-            </div>
+            <h3 className="text-[15px] font-semibold text-[#0B1220]">Hasil Analisis Transaksi</h3>
+            <span
+              className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${
+                (SOURCE_META[draft.source] || SOURCE_META.RULE_FALLBACK).badgeClass
+              }`}
+            >
+              {(SOURCE_META[draft.source] || SOURCE_META.RULE_FALLBACK).label}
+            </span>
           </div>
 
-          {draft.source === 'RULE_FALLBACK' && draft.fallback_reason && (
-            <p className="mt-2 text-[13px] text-[#5A6475]">
-              Mode fallback aktif ({draft.fallback_reason}): teks diproses mesin aturan deterministik lokal.
+          <details className="mt-2 text-[12px] text-[#5A6475]">
+            <summary className="inline-flex items-center font-medium text-[#5A6475] hover:text-[#0B1220]">
+              Detail Teknis
+            </summary>
+            <p className="mt-1.5 rounded-[10px] bg-[#FFFFFF] px-3 py-2 tabular-nums text-[#5A6475]">
+              Sumber: {draft.source} | Latensi: {draft.latency_ms} ms
+              {draft.fallback_reason ? ` | Alasan fallback: ${draft.fallback_reason}` : ''}
             </p>
-          )}
+          </details>
 
           {draft.is_flagged && (
             <div className="mt-3 flex items-start gap-2 rounded-[10px] bg-[#FDE7E5] px-3.5 py-2.5 text-[13px] font-medium text-[#C5221F]">

@@ -1,0 +1,1565 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion } from 'motion/react';
+import { annotate } from 'rough-notation';
+import {
+  approveProposal,
+  createUmkmProfile,
+  getHealth,
+  getTransactions,
+  getUmkmProfiles,
+  getUmkmSummary,
+  runAgentAudit,
+  updateTransaction,
+  updateUmkmSettings,
+} from '../api/client.js';
+import AgentHitlPanel from '../components/AgentHitlPanel.jsx';
+import BankDossierCard from '../components/BankDossierCard.jsx';
+import KurSimulationPanel from '../components/KurSimulationPanel.jsx';
+import QuickBookkeepingPanel from '../components/QuickBookkeepingPanel.jsx';
+import WorkspaceSkeleton from '../components/WorkspaceSkeleton.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+import { AppLink, navigateTo } from '../lib/router.js';
+import {
+  BANK_REVIEW_META,
+  TX_TYPE_META,
+  formatDateTimeId,
+  formatIdr,
+  formatIdrParts,
+  formatPercent,
+} from '../utils/formatters.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SEED_BUSINESS_NAMES = new Set([
+  'Dapur Katering Ibu Sari',
+  'Toko Sembako Berkah Jaya',
+  'Galeri Tenun & Batik Priangan',
+  'Kedai Kopi & Kudapan Braga',
+  'Warung Harian Mekar Baru',
+]);
+
+const DISTRICTS = ['Coblong', 'Buahbatu', 'Lengkong', 'Cicendo', 'Sukajadi'];
+const TENOR_OPTIONS = [6, 12, 18, 24, 36, 48, 60];
+
+function CleardayFigure({ value, toneClass = 'text-[#0B1220]' }) {
+  const parts = formatIdrParts(value);
+  return (
+    <span className={`inline-flex items-start font-semibold tracking-[-0.03em] tabular-nums ${toneClass}`}>
+      {parts.sign && <span className="mr-0.5 text-[24px] leading-[1.1] sm:text-[26px]">{parts.sign}</span>}
+      <span className="mr-1 mt-0.5 text-[14px] font-semibold leading-none">{parts.currency}</span>
+      <span className="text-[24px] leading-[1.1] sm:text-[26px]">{parts.amount}</span>
+    </span>
+  );
+}
+
+function getActiveSubTab(pathname) {
+  if (pathname === '/workspace/laporan') return 'LAPORAN';
+  if (pathname === '/workspace/profil') return 'PROFIL';
+  return 'WORKSPACE';
+}
+
+export default function UmkmWorkspacePage({ pathname, onNotify }) {
+  const { user, userProfiles, authLoading } = useAuth();
+  const activeTab = getActiveSubTab(pathname);
+  const canAccessWorkspace = Boolean(
+    user && (user.role === 'UMKM_OWNER' || user.role === 'SUPER_ADMIN')
+  );
+
+  const [profiles, setProfiles] = useState([]);
+  const [activeUmkmId, setActiveUmkmId] = useState(() =>
+    userProfiles && userProfiles.length > 0 ? Number(userProfiles[0].id) : 1
+  );
+  const [health, setHealth] = useState({ status: 'checking', db: 'unknown', groq_configured: false });
+  const [summary, setSummary] = useState(null);
+  const [transactions, setTransactions] = useState([]);
+  const [simPlafon, setSimPlafon] = useState(25000000);
+  const [simTenor, setSimTenor] = useState(24);
+
+  const [loading, setLoading] = useState(true);
+  const [simulating, setSimulating] = useState(false);
+  const [auditing, setAuditing] = useState(false);
+  const [approving, setApproving] = useState(false);
+  const [creatingProfile, setCreatingProfile] = useState(false);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [error, setError] = useState('');
+
+  // Modal buat profil baru
+  const [createOpen, setCreateOpen] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [newBusinessName, setNewBusinessName] = useState('');
+  const [newOwnerName, setNewOwnerName] = useState('');
+  const [newSector, setNewSector] = useState('');
+  const [newDistrict, setNewDistrict] = useState('Coblong');
+  const [newTargetPlafon, setNewTargetPlafon] = useState('20000000');
+  const [newTargetTenor, setNewTargetTenor] = useState('24');
+
+  // Form pengaturan profil & bank consent
+  const [settingsDraft, setSettingsDraft] = useState(null);
+
+  const accentRef = useRef(null);
+  const newProfileBtnRef = useRef(null);
+  const businessNameInputRef = useRef(null);
+  const simRequestIdRef = useRef(0);
+  const workspaceGridRef = useRef(null);
+  const hasAnimatedGridRef = useRef(false);
+
+  useEffect(() => {
+    if (user?.role === 'UMKM_OWNER' && userProfiles && userProfiles.length > 0) {
+      const allowedIds = userProfiles.map((p) => Number(p.id));
+      if (!allowedIds.includes(Number(activeUmkmId))) {
+        setActiveUmkmId(allowedIds[0]);
+      }
+    }
+  }, [user, userProfiles, activeUmkmId]);
+
+  const loadWorkspace = useCallback(
+    async (targetUmkmId, plafonOverride = null, tenorOverride = null) => {
+      const fetchAll = !user || user.role === 'SUPER_ADMIN';
+      const [healthData, profilesData] = await Promise.all([
+        getHealth(),
+        getUmkmProfiles({ all: fetchAll }),
+      ]);
+
+      const availableProfiles = profilesData.profiles || [];
+      setHealth(healthData);
+      setProfiles(availableProfiles);
+
+      let effectiveId = targetUmkmId;
+      if (
+        availableProfiles.length > 0 &&
+        !availableProfiles.some((item) => Number(item.id) === Number(targetUmkmId))
+      ) {
+        effectiveId = Number(availableProfiles[0].id);
+        setActiveUmkmId(effectiveId);
+      }
+
+      const [summaryData, txData] = await Promise.all([
+        getUmkmSummary(effectiveId, {
+          plafon: plafonOverride ?? undefined,
+          tenor: tenorOverride ?? undefined,
+        }),
+        getTransactions({ umkmId: effectiveId }),
+      ]);
+
+      setSummary(summaryData);
+      setTransactions(txData.transactions || []);
+
+      if (summaryData?.profile) {
+        setSettingsDraft({
+          business_name: summaryData.profile.business_name || '',
+          owner_name: summaryData.profile.owner_name || '',
+          sector: summaryData.profile.sector || '',
+          district: summaryData.profile.district || 'Coblong',
+          address: summaryData.profile.address || '',
+          phone: summaryData.profile.phone || '',
+          taxpayer_type: summaryData.profile.taxpayer_type || 'ORANG_PRIBADI',
+          has_nib: Boolean(summaryData.profile.has_nib),
+          has_pirt: Boolean(summaryData.profile.has_pirt),
+          has_halal: Boolean(summaryData.profile.has_halal),
+          bank_consent: Boolean(summaryData.profile.bank_consent),
+          target_plafon: String(Math.round(Number(summaryData.profile.target_plafon || 20000000))),
+          target_tenor: String(summaryData.profile.target_tenor || 24),
+        });
+      }
+
+      if (plafonOverride === null && summaryData?.profile?.target_plafon) {
+        setSimPlafon(Number(summaryData.profile.target_plafon));
+      }
+      if (tenorOverride === null && summaryData?.profile?.target_tenor) {
+        setSimTenor(Number(summaryData.profile.target_tenor));
+      }
+
+      return summaryData;
+    },
+    [user]
+  );
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      onNotify?.('Silakan masuk terlebih dahulu atau pilih salah satu dari 8 akun demo 4 peran.');
+      navigateTo('/masuk', { replace: true });
+    }
+  }, [authLoading, user, onNotify]);
+
+  useEffect(() => {
+    if (authLoading || !canAccessWorkspace) return undefined;
+    let active = true;
+    (async () => {
+      setLoading(true);
+      setError('');
+      try {
+        await loadWorkspace(activeUmkmId, null, null);
+      } catch (err) {
+        if (active) setError(err.message || 'Gagal memuat workspace UMKM.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [authLoading, canAccessWorkspace, activeUmkmId, loadWorkspace]);
+
+  useEffect(() => {
+    const el = accentRef.current;
+    if (!el) return undefined;
+
+    let cancelled = false;
+    let annotation = null;
+    let resizeTimer = null;
+
+    const mountAnnotation = (shouldAnimate) => {
+      if (cancelled || !accentRef.current) return;
+      annotation?.remove();
+      const prefersReducedMotion =
+        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+      annotation = annotate(accentRef.current, {
+        type: 'underline',
+        color: '#1257E3',
+        strokeWidth: 1.75,
+        iterations: 1,
+        padding: [0, 0, 2, 0],
+        animate: shouldAnimate && !prefersReducedMotion,
+        animationDuration: 600,
+      });
+      annotation.show();
+      document
+        .querySelectorAll('svg.rough-annotation')
+        .forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
+    };
+
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => mountAnnotation(false), 120);
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => mountAnnotation(true));
+    } else {
+      mountAnnotation(true);
+    }
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      cancelled = true;
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', handleResize);
+      annotation?.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!summary || hasAnimatedGridRef.current || !workspaceGridRef.current || activeTab !== 'WORKSPACE') {
+      return undefined;
+    }
+    hasAnimatedGridRef.current = true;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.from('[data-gsap-above]', {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }, workspaceGridRef);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [summary, activeTab]);
+
+  useEffect(() => {
+    if (!createOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = setTimeout(() => businessNameInputRef.current?.focus(), 30);
+
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        setCreateOpen(false);
+        setFormError('');
+        newProfileBtnRef.current?.focus();
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [createOpen]);
+
+  function handleSelectProfile(nextId) {
+    const parsedId = Number(nextId);
+    if (!parsedId || parsedId === activeUmkmId) return;
+    simRequestIdRef.current += 1;
+    setSimulating(false);
+    setError('');
+    const chosen = profiles.find((item) => Number(item.id) === parsedId);
+    if (chosen) {
+      setSimPlafon(Number(chosen.target_plafon));
+      setSimTenor(Number(chosen.target_tenor));
+      onNotify?.(`Menampilkan workspace pembukuan ${chosen.business_name}.`);
+    }
+    setActiveUmkmId(parsedId);
+  }
+
+  async function handleSubmitNewProfile(event) {
+    event.preventDefault();
+    setFormError('');
+    const trimmedBus = newBusinessName.trim();
+    const trimmedOwn = newOwnerName.trim();
+    const trimmedSec = newSector.trim();
+    const parsedPlafon = Number(newTargetPlafon);
+    const parsedTenor = Number.parseInt(newTargetTenor, 10);
+
+    if (!trimmedBus || !trimmedOwn || !trimmedSec) {
+      setFormError('Nama usaha, nama pemilik, dan sektor usaha wajib diisi.');
+      return;
+    }
+    if (!Number.isFinite(parsedPlafon) || parsedPlafon <= 0) {
+      setFormError('Target plafon KUR harus lebih besar dari Rp 0.');
+      return;
+    }
+
+    setCreatingProfile(true);
+    try {
+      const result = await createUmkmProfile({
+        business_name: trimmedBus,
+        owner_name: trimmedOwn,
+        sector: trimmedSec,
+        district: newDistrict,
+        target_plafon: parsedPlafon,
+        target_tenor: parsedTenor,
+      });
+      const created = result.profile;
+      simRequestIdRef.current += 1;
+      setSimPlafon(Number(created.target_plafon));
+      setSimTenor(Number(created.target_tenor));
+      setProfiles((prev) => [...prev, created]);
+      setActiveUmkmId(Number(created.id));
+      setCreateOpen(false);
+      onNotify?.(`Profil usaha "${created.business_name}" berhasil ditambahkan dan diaktifkan.`);
+    } catch (err) {
+      setFormError(err.message || 'Gagal membuat profil usaha baru.');
+    } finally {
+      setCreatingProfile(false);
+    }
+  }
+
+  async function handleSimulationChange(nextPlafon, nextTenor) {
+    setSimPlafon(nextPlafon);
+    setSimTenor(nextTenor);
+    const requestId = ++simRequestIdRef.current;
+    setSimulating(true);
+    setError('');
+
+    try {
+      const updatedSummary = await getUmkmSummary(activeUmkmId, {
+        plafon: nextPlafon,
+        tenor: nextTenor,
+      });
+      if (requestId === simRequestIdRef.current) {
+        setSummary(updatedSummary);
+      }
+    } catch (err) {
+      if (requestId === simRequestIdRef.current) {
+        setError(err.message || 'Gagal menghitung simulasi KUR.');
+      }
+    } finally {
+      if (requestId === simRequestIdRef.current) {
+        setSimulating(false);
+      }
+    }
+  }
+
+  async function handleTransactionCreated(rawText) {
+    await loadWorkspace(activeUmkmId, simPlafon, simTenor);
+    onNotify?.(`Transaksi "${rawText}" berhasil disimpan ke pembukuan.`);
+  }
+
+  async function handleReclassifyTransaction(txId, payload) {
+    await updateTransaction(txId, payload);
+    await loadWorkspace(activeUmkmId, simPlafon, simTenor);
+    onNotify?.(`Transaksi #${txId} selesai diverifikasi dan skor KUR Anda telah diperbarui.`);
+  }
+
+  async function handleRunAudit() {
+    setAuditing(true);
+    setError('');
+    try {
+      const auditResult = await runAgentAudit({
+        umkmId: activeUmkmId,
+        requestedPlafon: simPlafon,
+        requestedTenor: simTenor,
+      });
+      await loadWorkspace(activeUmkmId, simPlafon, simTenor);
+      onNotify?.(
+        `Proposal audit #${auditResult.proposal.id} siap ditinjau dan menunggu persetujuan Anda.`
+      );
+    } catch (err) {
+      setError(err.message || 'Gagal menjalankan audit kelayakan KUR.');
+    } finally {
+      setAuditing(false);
+    }
+  }
+
+  async function handleApproveProposal(proposalId, { requestedPlafon, requestedTenor }) {
+    setApproving(true);
+    setError('');
+    try {
+      const approved = await approveProposal(proposalId, {
+        requestedPlafon,
+        requestedTenor,
+      });
+      setSimPlafon(Number(approved.proposal.requested_plafon));
+      setSimTenor(Number(approved.proposal.requested_tenor));
+      await loadWorkspace(
+        activeUmkmId,
+        Number(approved.proposal.requested_plafon),
+        Number(approved.proposal.requested_tenor)
+      );
+      onNotify?.(`Proposal #${proposalId} disetujui. Dossier KUR Siap-Bank kini terbuka.`);
+    } catch (err) {
+      setError(err.message || 'Gagal menyetujui proposal KUR.');
+    } finally {
+      setApproving(false);
+    }
+  }
+
+  async function handleSaveSettings(event) {
+    event.preventDefault();
+    if (!settingsDraft) return;
+    setSavingSettings(true);
+    setError('');
+    try {
+      await updateUmkmSettings(activeUmkmId, {
+        ...settingsDraft,
+        target_plafon: Number(settingsDraft.target_plafon),
+        target_tenor: Number.parseInt(settingsDraft.target_tenor, 10),
+      });
+      setSimPlafon(Number(settingsDraft.target_plafon));
+      setSimTenor(Number.parseInt(settingsDraft.target_tenor, 10));
+      await loadWorkspace(
+        activeUmkmId,
+        Number(settingsDraft.target_plafon),
+        Number.parseInt(settingsDraft.target_tenor, 10)
+      );
+      onNotify?.('Profil usaha, kelengkapan legalitas, dan pengaturan izin bank berhasil disimpan.');
+    } catch (err) {
+      setError(err.message || 'Gagal menyimpan pengaturan profil UMKM.');
+    } finally {
+      setSavingSettings(false);
+    }
+  }
+
+  function handleActionClick(action) {
+    if (action.target_tab === 'PROFIL') {
+      navigateTo('/workspace/profil');
+      return;
+    }
+    if (activeTab !== 'WORKSPACE') {
+      navigateTo(`/workspace${action.target_anchor || ''}`);
+      return;
+    }
+    if (action.target_anchor) {
+      const target = document.querySelector(action.target_anchor);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  const profile = summary?.profile;
+  const evaluation = summary?.evaluation;
+  const isApiOk = health?.status === 'ok' && health?.db === 'connected';
+  const aiMode = health?.groq_configured ? 'GROQ' : 'RULE_FALLBACK';
+  const isSeedProfile = Boolean(profile && SEED_BUSINESS_NAMES.has(profile.business_name));
+
+  const metrics = [
+    {
+      label: 'Total Omzet Tercatat',
+      value: evaluation?.total_income,
+      note: evaluation ? `${evaluation.months_recorded} bulan pembukuan` : 'Memuat data',
+      toneClass: 'text-[#0B1220]',
+    },
+    {
+      label: 'Beban Operasional Usaha',
+      value: evaluation?.total_expense,
+      note: 'Terpisah dari prive pribadi',
+      toneClass: 'text-[#0B1220]',
+    },
+    {
+      label: 'Total Prive Teridentifikasi',
+      value: evaluation?.total_prive,
+      note:
+        evaluation && Number(evaluation.unreviewed_flagged_count) > 0
+          ? `${evaluation.unreviewed_flagged_count} item perlu ditinjau`
+          : 'Seluruh item telah ditinjau',
+      toneClass:
+        evaluation && Number(evaluation.unreviewed_flagged_count) > 0
+          ? 'text-[#C5221F]'
+          : 'text-[#0B1220]',
+    },
+    {
+      label: 'Rata-rata Laba Bersih / Bulan',
+      value: evaluation?.monthly_net_profit,
+      note: 'Basis kalkulasi DSR KUR',
+      toneClass: 'text-[#1257E3]',
+    },
+  ];
+
+  const monthlyTrends = summary?.monthly_trends || [];
+  const maxTrendIncome = Math.max(
+    1,
+    ...monthlyTrends.map((m) => Math.max(Number(m.income || 0), Number(m.expense || 0)))
+  );
+  const bankReviewMeta = summary?.bank_review
+    ? BANK_REVIEW_META[summary.bank_review.status] || BANK_REVIEW_META.MENUNGGU_REVIEW
+    : null;
+
+  if (authLoading) {
+    return (
+      <main id="main-workspace" className="mx-auto max-w-[1200px] px-5 pb-20 pt-24 md:px-8 md:pt-28">
+        <WorkspaceSkeleton />
+      </main>
+    );
+  }
+
+  if (!user || !canAccessWorkspace) {
+    return (
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-28 md:px-8">
+        <div className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-8 text-center">
+          <h1 className="text-[24px] font-medium text-[#0B1220]">
+            Login Diperlukan untuk Workspace UMKM
+          </h1>
+          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
+            Masuk menggunakan akun Pemilik UMKM (atau Super Admin) untuk mencatat pembukuan,
+            menjalankan audit HITL, dan mengelola izin akses bank.
+          </p>
+          <AppLink
+            to="/masuk"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+          >
+            Masuk / Pilih Akun Demo 4 Peran
+          </AppLink>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main id="main-workspace" className="mx-auto max-w-[1200px] px-5 pb-20 pt-24 md:px-8 md:pt-28">
+      {/* Header & SQL Status */}
+      <div id="top-dashboard" className="no-print flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0B1220] md:text-[36px]">
+            Pembukuan dan Simulasi{' '}
+            <span ref={accentRef} className="inline-block whitespace-nowrap text-[#1257E3]">
+              KUR UMKM
+            </span>
+          </h1>
+          <p className="mt-1.5 text-[15px] text-[#5A6475]">
+            Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-start gap-1.5 md:items-end">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${
+                isApiOk ? 'bg-[#DFF5E4] text-[#176B39]' : 'bg-[#FDE7E5] text-[#C5221F]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${isApiOk ? 'bg-[#176B39]' : 'bg-[#C5221F]'}`}
+              />
+              {isApiOk ? 'Sistem Terhubung' : 'Koneksi Terputus'}
+            </span>
+
+            <span
+              className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${
+                aiMode === 'GROQ' ? 'bg-[#DFF5E4] text-[#176B39]' : 'bg-[#EEF2F8] text-[#5A6475]'
+              }`}
+            >
+              {aiMode === 'GROQ' ? 'AI Aktif' : 'Mode: Otomatis'}
+            </span>
+          </div>
+
+          <details className="text-[12px] text-[#5A6475]">
+            <summary className="inline-flex items-center font-medium text-[#5A6475] hover:text-[#0B1220]">
+              Detail Teknis
+            </summary>
+            <p className="mt-1 rounded-[10px] border border-[#0B1220]/8 bg-[#FFFFFF] px-3 py-1.5 text-[12px] text-[#5A6475]">
+              Database: PostgreSQL ({health?.db || 'unknown'}) | Parser: {aiMode}
+            </p>
+          </details>
+        </div>
+      </div>
+
+      {/* Profile Context & Switcher Bar */}
+      <section
+        aria-label="Konteks profil UMKM aktif"
+        className="no-print mt-5 flex flex-col gap-4 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="truncate text-[18px] font-semibold tracking-[-0.015em] text-[#0B1220]">
+              {profile?.business_name || 'Memuat profil usaha...'}
+            </p>
+            {profile?.bank_consent && (
+              <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-medium text-[#176B39]">
+                Izin Bank Aktif
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-[13px] text-[#5A6475]">
+            {profile
+              ? `${profile.owner_name} | ${profile.sector} | Kec. ${profile.district} | Target KUR ${formatIdr(profile.target_plafon)} (${profile.target_tenor} bln)`
+              : 'Pilih profil usaha atau tambahkan usaha baru.'}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center lg:shrink-0">
+          {profiles.length > 1 && (
+            <div className="min-w-0">
+              <label htmlFor="umkm-profile-select" className="sr-only">
+                Pilih Profil UMKM
+              </label>
+              <select
+                id="umkm-profile-select"
+                value={String(activeUmkmId)}
+                onChange={(e) => handleSelectProfile(Number(e.target.value))}
+                className="h-11 w-full min-w-0 rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3] sm:w-auto sm:min-w-[240px]"
+              >
+                {profiles.map((item) => (
+                  <option key={item.id} value={String(item.id)}>
+                    {item.business_name}
+                    {!user && SEED_BUSINESS_NAMES.has(item.business_name) ? ' (Contoh)' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <button
+            ref={newProfileBtnRef}
+            type="button"
+            onClick={() => {
+              setFormError('');
+              setNewBusinessName('');
+              setNewOwnerName(user?.full_name || '');
+              setNewSector('');
+              setNewDistrict('Coblong');
+              setNewTargetPlafon('20000000');
+              setNewTargetTenor('24');
+              setCreateOpen(true);
+            }}
+            className="clearday-ease inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#EEF2F8] px-5 text-[14px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3] sm:w-auto"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
+              <path d="M8 3.5v9M3.5 8h9" />
+            </svg>
+            <span>Profil Usaha Baru</span>
+          </button>
+        </div>
+      </section>
+
+      {/* 4 SQL KPI Cards */}
+      <dl className="no-print mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        {metrics.map((item) => (
+          <div
+            key={item.label}
+            className="wayfarer-lift-card min-w-0 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5"
+          >
+            <dt className="text-[14px] font-medium text-[#5A6475]">{item.label}</dt>
+            <dd className="mt-2">
+              {evaluation ? (
+                <CleardayFigure value={item.value} toneClass={item.toneClass} />
+              ) : (
+                <span className="text-[24px] font-semibold text-[#5A6475]">-</span>
+              )}
+            </dd>
+            <dd className="mt-1.5 text-[13px] text-[#5A6475]">{item.note}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* Sub-Portal Tabs */}
+      <nav
+        aria-label="Sub-menu workspace UMKM"
+        className="no-print mt-6 flex flex-wrap gap-2 border-b border-[#0B1220]/10 pb-4"
+      >
+        {[
+          { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, HITL & Simulasi KUR' },
+          { to: '/workspace/laporan', id: 'LAPORAN', label: 'Laporan Laba Rugi & Estimasi Pajak' },
+          { to: '/workspace/profil', id: 'PROFIL', label: 'Profil Usaha, Legalitas & Izin Bank' },
+        ].map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <AppLink
+              key={tab.id}
+              to={tab.to}
+              aria-current={active ? 'page' : undefined}
+              className={`inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium transition-colors ${
+                active
+                  ? 'bg-[#1257E3] text-[#FFFFFF]'
+                  : 'bg-[#EEF2F8] text-[#0B1220] hover:bg-[#DCEBFD] hover:text-[#1257E3]'
+              }`}
+            >
+              {tab.label}
+            </AppLink>
+          );
+        })}
+      </nav>
+
+      {error && (
+        <div
+          role="alert"
+          className="no-print mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => loadWorkspace(activeUmkmId, simPlafon, simTenor)}
+            className="inline-flex min-h-[42px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
+          >
+            Muat Ulang Data
+          </button>
+        </div>
+      )}
+
+      {loading && !summary ? (
+        <div className="mt-6">
+          <WorkspaceSkeleton />
+        </div>
+      ) : !summary ? (
+        <div className="mt-6 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-10 text-center">
+          <p className="text-[16px] font-semibold text-[#0B1220]">Data UMKM belum tersedia.</p>
+          <p className="mt-1.5 text-[14px] text-[#5A6475]">
+            Pastikan server backend berjalan dan skema database sudah terpasang.
+          </p>
+        </div>
+      ) : activeTab === 'WORKSPACE' ? (
+        <div className="mt-6 space-y-6 print:mt-0 print:space-y-0">
+          {/* Priority Action Recommendations & Monthly Cashflow Trend */}
+          <section className="no-print grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0B1220]">
+                  Langkah Prioritas Peningkatan Skor KUR
+                </h2>
+                <span className="inline-flex h-6 items-center rounded-full bg-[#EEF2F8] px-2.5 text-[12px] font-medium text-[#5A6475]">
+                  Skor Saat Ini: {evaluation.readiness_score}/100
+                </span>
+              </div>
+              <p className="mt-1 text-[13px] text-[#5A6475]">
+                Rekomendasi langkah paling berdampak berdasarkan catatan kas usaha Anda.
+              </p>
+
+              {summary.action_items && summary.action_items.length > 0 ? (
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {summary.action_items.map((act) => (
+                    <div
+                      key={act.id}
+                      className="flex flex-col justify-between rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8"
+                    >
+                      <div>
+                        <span className="inline-flex h-6 items-center rounded-full bg-[#DCEBFD] px-2.5 text-[11px] font-semibold text-[#1257E3]">
+                          {act.impact}
+                        </span>
+                        <h3 className="mt-2 text-[14px] font-semibold text-[#0B1220]">
+                          {act.title}
+                        </h3>
+                        <p className="mt-1 text-[12px] leading-relaxed text-[#5A6475]">
+                          {act.description}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleActionClick(act)}
+                        className="mt-3 inline-flex min-h-[40px] w-fit items-center rounded-full bg-[#0B1220] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1257E3]"
+                      >
+                        {act.cta_label}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-4 rounded-[14px] bg-[#DFF5E4] p-4 text-[13px] font-medium text-[#176B39]">
+                  Seluruh indikator pembukuan, persetujuan HITL, legalitas, dan izin bank sudah lengkap.
+                </div>
+              )}
+            </div>
+
+            {/* Monthly Cashflow Question-Driven Chart */}
+            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-5">
+              <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0B1220]">
+                Bagaimana Perbandingan Omzet & Beban per Bulan?
+              </h2>
+              <p className="mt-1 text-[13px] text-[#5A6475]">
+                Agregasi kas bulanan (biru: omzet usaha, abu gelap: beban operasional).
+              </p>
+
+              {monthlyTrends.length === 0 ? (
+                <p className="mt-6 rounded-[14px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
+                  Belum ada riwayat transaksi bulanan. Catat transaksi pertama di panel Pembukuan Cepat.
+                </p>
+              ) : (
+                <div className="mt-4 space-y-3.5">
+                  {monthlyTrends.map((m) => {
+                    const incPct = Math.max(4, Math.round((Number(m.income) / maxTrendIncome) * 100));
+                    const expPct = Math.max(4, Math.round((Number(m.expense) / maxTrendIncome) * 100));
+                    return (
+                      <div key={m.month_key} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-[12px]">
+                          <span className="font-semibold text-[#0B1220]">{m.month_label}</span>
+                          <span className="font-medium tabular-nums text-[#176B39]">
+                            Laba: {formatIdr(m.net_profit)}
+                          </span>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#EEF2F8]">
+                              <div
+                                className="h-full rounded-full bg-[#1257E3]"
+                                style={{ width: `${incPct}%` }}
+                              />
+                            </div>
+                            <span className="w-24 text-right text-[11px] tabular-nums text-[#5A6475]">
+                              {formatIdr(m.income)}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#EEF2F8]">
+                              <div
+                                className="h-full rounded-full bg-[#5A6475]"
+                                style={{ width: `${expPct}%` }}
+                              />
+                            </div>
+                            <span className="w-24 text-right text-[11px] tabular-nums text-[#5A6475]">
+                              {formatIdr(m.expense)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Main 2-Column Workspace */}
+          <div
+            ref={workspaceGridRef}
+            className="print-dossier-grid grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
+          >
+            <div className="no-print min-w-0 space-y-6 lg:col-span-7">
+              <div data-gsap-above>
+                <QuickBookkeepingPanel
+                  key={activeUmkmId}
+                  umkmId={activeUmkmId}
+                  businessSector={summary?.profile?.sector || ''}
+                  transactions={transactions}
+                  onTransactionCreated={handleTransactionCreated}
+                  onJumpToReview={() => {
+                    const target = document.getElementById('panel-hitl');
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                />
+              </div>
+
+              <div>
+                <AgentHitlPanel
+                  flaggedTransactions={summary.flagged_transactions}
+                  latestProposal={summary.latest_proposal}
+                  auditLogs={summary.audit_logs}
+                  simPlafon={simPlafon}
+                  simTenor={simTenor}
+                  auditing={auditing}
+                  approving={approving}
+                  onRunAudit={handleRunAudit}
+                  onReclassifyTransaction={handleReclassifyTransaction}
+                  onApproveProposal={handleApproveProposal}
+                />
+              </div>
+            </div>
+
+            <div className="print-dossier-col grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:sticky lg:top-24 lg:col-span-5 lg:grid-cols-1">
+              <div data-gsap-above className="no-print">
+                <KurSimulationPanel
+                  evaluation={summary.evaluation}
+                  simPlafon={simPlafon}
+                  simTenor={simTenor}
+                  simulating={simulating}
+                  onChangeSimulation={handleSimulationChange}
+                />
+              </div>
+
+              <div className="print-dossier-wrap">
+                <BankDossierCard
+                  dossier={summary.dossier}
+                  latestProposal={summary.latest_proposal}
+                  profile={summary.profile}
+                  evaluation={summary.evaluation}
+                  transactions={transactions}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : activeTab === 'LAPORAN' ? (
+        /* TAB 2: LAPORAN LABA RUGI & ESTIMASI PPH FINAL UMKM */
+        <section className="mt-6 space-y-6 print:mt-0">
+          <div className="print-avoid-break rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#0B1220]/10 pb-5">
+              <div>
+                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#0B1220]">
+                  Laporan Laba Rugi & Estimasi Pajak UMKM
+                </h2>
+                <p className="mt-1 text-[14px] text-[#5A6475]">
+                  {profile.business_name} | Pemilik: {profile.owner_name} | Periode tercatat:{' '}
+                  {evaluation.months_recorded} bulan ({evaluation.total_transactions} transaksi)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="no-print clearday-btn-primary inline-flex h-11 items-center rounded-full px-5 text-[14px] font-medium"
+              >
+                Cetak / Simpan PDF Laporan
+              </button>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="space-y-3 lg:col-span-7">
+                <h3 className="text-[15px] font-semibold text-[#0B1220]">
+                  Ringkasan Laba Rugi Operasional
+                </h3>
+                <dl className="divide-y divide-[#0B1220]/8 rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8">
+                  <div className="flex items-center justify-between py-2.5 text-[14px]">
+                    <dt className="text-[#5A6475]">Total Pendapatan / Omzet Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#0B1220]">
+                      {formatIdr(evaluation.total_income)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between py-2.5 text-[14px]">
+                    <dt className="text-[#5A6475]">Total Beban Operasional Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#0B1220]">
+                      ({formatIdr(evaluation.total_expense)})
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between py-3 text-[15px]">
+                    <dt className="font-semibold text-[#0B1220]">Laba Bersih Operasional</dt>
+                    <dd className="font-semibold tabular-nums text-[#176B39]">
+                      {formatIdr(evaluation.net_profit)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between py-2.5 text-[14px]">
+                    <dt className="text-[#5A6475]">Margin Laba Bersih Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#1257E3]">
+                      {formatPercent(evaluation.profit_margin_percent)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between py-2.5 text-[14px]">
+                    <dt className="text-[#5A6475]">
+                      Pengeluaran Pribadi / Prive (Dipisahkan dari Beban Usaha)
+                    </dt>
+                    <dd className="font-semibold tabular-nums text-[#C5221F]">
+                      {formatIdr(evaluation.total_prive)}
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* Top Categories */}
+                <h3 className="pt-3 text-[15px] font-semibold text-[#0B1220]">
+                  Komposisi Kategori Kas Terbesar
+                </h3>
+                {summary.top_categories && summary.top_categories.length > 0 ? (
+                  <div className="divide-y divide-[#0B1220]/8 rounded-[16px] border border-[#0B1220]/8 bg-[#FFFFFF]">
+                    {summary.top_categories.map((cat) => {
+                      const meta = TX_TYPE_META[cat.tx_type] || TX_TYPE_META.EXPENSE;
+                      return (
+                        <div
+                          key={`${cat.tx_type}-${cat.category}`}
+                          className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[13px]"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${meta.badgeClass}`}>
+                              {meta.label}
+                            </span>
+                            <span className="font-medium text-[#0B1220]">{cat.category}</span>
+                            <span className="text-[#5A6475]">({cat.tx_count}x)</span>
+                          </div>
+                          <span className="font-semibold tabular-nums text-[#0B1220]">
+                            {formatIdr(cat.total_amount)}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-[13px] text-[#5A6475]">Belum ada rincian kategori transaksi.</p>
+                )}
+              </div>
+
+              {/* PPh Final UMKM 0.5% Card */}
+              <div className="lg:col-span-5">
+                <div className="rounded-[20px] bg-[#EEF2F8] p-5 sm:p-6">
+                  <span
+                    className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${
+                      Number(evaluation.estimated_pph_final) > 0
+                        ? 'bg-[#DCEBFD] text-[#1257E3]'
+                        : 'bg-[#DFF5E4] text-[#176B39]'
+                    }`}
+                  >
+                    {Number(evaluation.estimated_pph_final) > 0
+                      ? 'Melewati Ambang Bebas Pajak'
+                      : 'Bebas PPh Final (Di Bawah Ambang)'}
+                  </span>
+
+                  <h3 className="mt-3 text-[18px] font-semibold text-[#0B1220]">
+                    Estimasi PPh Final UMKM 0,5% (PP 55/2022)
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#5A6475]">
+                    Wajib Pajak Orang Pribadi UMKM mendapat fasilitas bebas PPh Final untuk peredaran
+                    bruto (omzet) sampai Rp 500.000.000 per tahun. Pajak 0,5% hanya dihitung atas
+                    selisih di atas ambang tersebut.
+                  </p>
+
+                  <dl className="mt-4 space-y-2.5 rounded-[16px] bg-[#FFFFFF] p-4 text-[13px]">
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#5A6475]">Kategori Wajib Pajak</dt>
+                      <dd className="font-semibold text-[#0B1220]">
+                        {profile.taxpayer_type === 'BADAN_USAHA' ? 'Badan Usaha' : 'Orang Pribadi'}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#5A6475]">Omzet Tahun Berjalan</dt>
+                      <dd className="font-semibold tabular-nums text-[#0B1220]">
+                        {formatIdr(evaluation.current_year_income)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#5A6475]">Ambang Bebas Pajak</dt>
+                      <dd className="font-semibold tabular-nums text-[#0B1220]">
+                        {formatIdr(evaluation.tax_exempt_threshold)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#5A6475]">Dasar Omzet Kena Pajak</dt>
+                      <dd className="font-semibold tabular-nums text-[#0B1220]">
+                        {formatIdr(evaluation.taxable_income)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-[#0B1220]/10 pt-2.5 text-[15px]">
+                      <dt className="font-semibold text-[#0B1220]">Estimasi PPh Final (0,5%)</dt>
+                      <dd className="font-semibold tabular-nums text-[#1257E3]">
+                        {formatIdr(evaluation.estimated_pph_final)}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        /* TAB 3: PROFIL USAHA, LEGALITAS & BANK CONSENT */
+        <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <form
+            onSubmit={handleSaveSettings}
+            className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-7"
+          >
+            <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-[#0B1220]">
+              Identitas Usaha, Pajak & Izin Berbagi ke Bank
+            </h2>
+            <p className="mt-1 text-[13px] text-[#5A6475]">
+              Informasi ini digunakan pada Dossier KUR Siap-Bank, pemetaan kecamatan Pembina UMKM, dan pengaturan akses mitra bank.
+            </p>
+
+            {settingsDraft && (
+              <div className="mt-5 space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="set-business" className="text-[13px] font-medium text-[#0B1220]">
+                      Nama Usaha
+                    </label>
+                    <input
+                      id="set-business"
+                      type="text"
+                      required
+                      value={settingsDraft.business_name}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, business_name: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="set-owner" className="text-[13px] font-medium text-[#0B1220]">
+                      Nama Pemilik
+                    </label>
+                    <input
+                      id="set-owner"
+                      type="text"
+                      required
+                      value={settingsDraft.owner_name}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, owner_name: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="set-sector" className="text-[13px] font-medium text-[#0B1220]">
+                      Kategori / Sektor Usaha
+                    </label>
+                    <input
+                      id="set-sector"
+                      type="text"
+                      required
+                      value={settingsDraft.sector}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, sector: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="set-district" className="text-[13px] font-medium text-[#0B1220]">
+                      Kecamatan Wilayah Usaha
+                    </label>
+                    <select
+                      id="set-district"
+                      value={settingsDraft.district}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, district: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    >
+                      {DISTRICTS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="set-address" className="text-[13px] font-medium text-[#0B1220]">
+                      Alamat Tempat Usaha
+                    </label>
+                    <input
+                      id="set-address"
+                      type="text"
+                      value={settingsDraft.address}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, address: e.target.value }))
+                      }
+                      placeholder="Contoh: Jl. Tubagus Ismail No. 24"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="set-phone" className="text-[13px] font-medium text-[#0B1220]">
+                      Nomor Telepon / WhatsApp Usaha
+                    </label>
+                    <input
+                      id="set-phone"
+                      type="text"
+                      value={settingsDraft.phone}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, phone: e.target.value }))
+                      }
+                      placeholder="0812xxxxxxxx"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label htmlFor="set-taxpayer" className="text-[13px] font-medium text-[#0B1220]">
+                      Kategori Wajib Pajak
+                    </label>
+                    <select
+                      id="set-taxpayer"
+                      value={settingsDraft.taxpayer_type}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, taxpayer_type: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    >
+                      <option value="ORANG_PRIBADI">Orang Pribadi</option>
+                      <option value="BADAN_USAHA">Badan Usaha (CV/PT)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="set-plafon" className="text-[13px] font-medium text-[#0B1220]">
+                      Target Plafon KUR (Rp)
+                    </label>
+                    <input
+                      id="set-plafon"
+                      type="number"
+                      min="1000000"
+                      max="500000000"
+                      step="1"
+                      required
+                      value={settingsDraft.target_plafon}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, target_plafon: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="set-tenor" className="text-[13px] font-medium text-[#0B1220]">
+                      Tenor Rencana
+                    </label>
+                    <select
+                      id="set-tenor"
+                      value={settingsDraft.target_tenor}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, target_tenor: e.target.value }))
+                      }
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    >
+                      {TENOR_OPTIONS.map((m) => (
+                        <option key={m} value={String(m)}>
+                          {m} Bulan
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Legalitas Checklist */}
+                <fieldset className="rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8">
+                  <legend className="px-1 text-[13px] font-semibold text-[#0B1220]">
+                    Kelengkapan Legalitas Usaha
+                  </legend>
+                  <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {[
+                      { key: 'has_nib', label: 'Nomor Induk Berusaha (NIB)' },
+                      { key: 'has_pirt', label: 'Sertifikat P-IRT / Merek' },
+                      { key: 'has_halal', label: 'Sertifikasi Halal' },
+                    ].map((doc) => (
+                      <label
+                        key={doc.key}
+                        className="flex min-h-[44px] items-center gap-2.5 rounded-[12px] bg-[#FFFFFF] px-3 py-2 text-[13px] font-medium text-[#0B1220] ring-1 ring-[#0B1220]/8"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={Boolean(settingsDraft[doc.key])}
+                          onChange={(e) =>
+                            setSettingsDraft((prev) => ({
+                              ...prev,
+                              [doc.key]: e.target.checked,
+                            }))
+                          }
+                          className="h-4 w-4 accent-[#1257E3]"
+                        />
+                        <span>{doc.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                {/* Bank Consent Toggle */}
+                <div className="rounded-[18px] border border-[#1257E3]/25 bg-[#DCEBFD]/40 p-4">
+                  <label className="flex min-h-[44px] items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(settingsDraft.bank_consent)}
+                      onChange={(e) =>
+                        setSettingsDraft((prev) => ({ ...prev, bank_consent: e.target.checked }))
+                      }
+                      className="mt-1 h-5 w-5 shrink-0 accent-[#1257E3]"
+                    />
+                    <span>
+                      <span className="block text-[14px] font-semibold text-[#0B1220]">
+                        Izinkan Mitra Bank Penyalur KUR meninjau profil kelayakan & Dossier KUR usaha saya
+                      </span>
+                      <span className="mt-1 block text-[12px] leading-relaxed text-[#5A6475]">
+                        Analis bank hanya melihat identitas usaha, skor kelayakan, dan ringkasan
+                        Dossier KUR Anda. Catatan transaksi harian mentah tidak pernah dibagikan.
+                      </span>
+                    </span>
+                  </label>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={savingSettings}
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                  >
+                    {savingSettings ? 'Menyimpan Perubahan...' : 'Simpan Profil & Pengaturan Izin'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </form>
+
+          {/* Bank Review Status Side Card */}
+          <div className="space-y-5 lg:col-span-5">
+            <div className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6">
+              <h3 className="text-[18px] font-semibold text-[#0B1220]">
+                Status Peninjauan Mitra Bank
+              </h3>
+              <p className="mt-1 text-[13px] text-[#5A6475]">
+                Pembaruan langsung dari meja analis KUR perbankan atas berkas yang Anda izinkan.
+              </p>
+
+              {!profile.bank_consent ? (
+                <div className="mt-4 rounded-[16px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
+                  Izin berbagi berkas (Bank Consent) saat ini <strong>Nonaktif</strong>. Usaha Anda
+                  tidak ditampilkan di daftar pengajuan Portal Mitra Bank.
+                </div>
+              ) : summary.bank_review ? (
+                <div className="mt-4 space-y-3 rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {bankReviewMeta && (
+                      <span className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${bankReviewMeta.badgeClass}`}>
+                        {bankReviewMeta.label}
+                      </span>
+                    )}
+                    {summary.bank_review.reviewed_at && (
+                      <span className="text-[12px] text-[#5A6475]">
+                        {formatDateTimeId(summary.bank_review.reviewed_at)}
+                      </span>
+                    )}
+                  </div>
+                  {summary.bank_review.reviewed_plafon && (
+                    <p className="text-[14px] font-semibold tabular-nums text-[#0B1220]">
+                      Plafon Ditinjau: {formatIdr(summary.bank_review.reviewed_plafon)} (
+                      {summary.bank_review.reviewed_tenor} bulan)
+                    </p>
+                  )}
+                  <p className="text-[13px] text-[#5A6475]">
+                    {summary.bank_review.reviewer_note ||
+                      'Berkas Anda sudah masuk antrean peninjauan analis KUR mitra bank.'}
+                  </p>
+                  {summary.bank_review.reviewer_name && (
+                    <p className="text-[12px] font-medium text-[#0B1220]">
+                      Analis: {summary.bank_review.reviewer_name}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-4 rounded-[16px] bg-[#DCEBFD]/50 p-4 text-[13px] text-[#1257E3]">
+                  Bank Consent aktif. Menunggu peninjauan dari analis KUR mitra perbankan.
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Modal Buat Profil Usaha Baru */}
+      <AnimatePresence>
+        {createOpen && (
+          <motion.div
+            key="new-profile-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="new-profile-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setCreateOpen(false);
+                newProfileBtnRef.current?.focus();
+              }
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/45 px-4 py-6 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.985 }}
+              transition={{ duration: 0.22 }}
+              className="clearday-float-shadow w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
+              style={{ maxHeight: 'calc(100vh - 2rem)' }}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2
+                    id="new-profile-modal-title"
+                    className="text-[22px] font-medium tracking-[-0.02em] text-[#0B1220]"
+                  >
+                    Buat Profil Usaha Baru
+                  </h2>
+                  <p className="mt-1 text-[14px] text-[#5A6475]">
+                    Tambahkan unit usaha baru untuk pembukuan terpisah dan simulasi KUR.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCreateOpen(false);
+                    newProfileBtnRef.current?.focus();
+                  }}
+                  aria-label="Tutup form profil baru"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-[#EEF2F8] text-[#0B1220]"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
+                    <path d="M4 4l8 8M12 4l-8 8" />
+                  </svg>
+                </button>
+              </div>
+
+              <form onSubmit={handleSubmitNewProfile} className="mt-5 space-y-4">
+                <div>
+                  <label htmlFor="new-business-name" className="text-[13px] font-medium text-[#0B1220]">
+                    Nama Usaha
+                  </label>
+                  <input
+                    ref={businessNameInputRef}
+                    id="new-business-name"
+                    type="text"
+                    required
+                    maxLength={150}
+                    value={newBusinessName}
+                    onChange={(e) => setNewBusinessName(e.target.value)}
+                    placeholder="Contoh: Warung Kopi Nusantara"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="new-owner-name" className="text-[13px] font-medium text-[#0B1220]">
+                      Nama Pemilik
+                    </label>
+                    <input
+                      id="new-owner-name"
+                      type="text"
+                      required
+                      maxLength={120}
+                      value={newOwnerName}
+                      onChange={(e) => setNewOwnerName(e.target.value)}
+                      placeholder="Contoh: Bapak Andi Pratama"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="new-district" className="text-[13px] font-medium text-[#0B1220]">
+                      Kecamatan
+                    </label>
+                    <select
+                      id="new-district"
+                      value={newDistrict}
+                      onChange={(e) => setNewDistrict(e.target.value)}
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    >
+                      {DISTRICTS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="new-business-sector" className="text-[13px] font-medium text-[#0B1220]">
+                    Sektor Usaha
+                  </label>
+                  <input
+                    id="new-business-sector"
+                    type="text"
+                    required
+                    maxLength={100}
+                    value={newSector}
+                    onChange={(e) => setNewSector(e.target.value)}
+                    placeholder="Contoh: Kuliner & Minuman"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="new-target-plafon" className="text-[13px] font-medium text-[#0B1220]">
+                      Target Plafon KUR (Rp)
+                    </label>
+                    <input
+                      id="new-target-plafon"
+                      type="number"
+                      min="1000000"
+                      max="500000000"
+                      step="1"
+                      required
+                      value={newTargetPlafon}
+                      onChange={(e) => setNewTargetPlafon(e.target.value)}
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="new-target-tenor" className="text-[13px] font-medium text-[#0B1220]">
+                      Tenor Rencana
+                    </label>
+                    <select
+                      id="new-target-tenor"
+                      value={newTargetTenor}
+                      onChange={(e) => setNewTargetTenor(e.target.value)}
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[16px] text-[#0B1220] focus:border-2 focus:border-[#1257E3]"
+                    >
+                      {TENOR_OPTIONS.map((months) => (
+                        <option key={months} value={String(months)}>
+                          {months} Bulan
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {formError && (
+                  <div role="alert" className="rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[13px] font-medium text-[#C5221F]">
+                    {formError}
+                  </div>
+                )}
+
+                <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreateOpen(false);
+                      newProfileBtnRef.current?.focus();
+                    }}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#EEF2F8] px-5 text-[14px] font-medium text-[#0B1220]"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={creatingProfile}
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[14px] font-medium"
+                  >
+                    {creatingProfile ? 'Menyimpan...' : 'Simpan & Aktifkan Profil'}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}

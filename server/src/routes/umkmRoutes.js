@@ -4,13 +4,17 @@ import {
   createUmkmProfile,
   getUmkmSummary,
   listUmkmProfiles,
+  updateUmkmSettings,
 } from '../services/umkmService.js';
 
 const router = Router();
 
-router.get('/', async (_req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
-    const profiles = await listUmkmProfiles();
+    const scopeAll = req.query.all === 'true';
+    const profiles = await listUmkmProfiles({
+      user: scopeAll ? null : req.user || null,
+    });
     res.json({ profiles });
   } catch (err) {
     next(err);
@@ -22,6 +26,7 @@ router.post('/', async (req, res, next) => {
     const businessName = String(req.body?.business_name || '').trim();
     const ownerName = String(req.body?.owner_name || '').trim();
     const sector = String(req.body?.sector || '').trim();
+    const district = String(req.body?.district || 'Coblong').trim();
     const targetPlafon = Number(req.body?.target_plafon);
     const targetTenor = Number.parseInt(String(req.body?.target_tenor ?? ''), 10);
     const annualInterestRate =
@@ -48,14 +53,18 @@ router.post('/', async (req, res, next) => {
       throw new AppError('Suku bunga tahunan harus antara 0% sampai 50%.', 400);
     }
 
-    const profile = await createUmkmProfile({
-      business_name: businessName,
-      owner_name: ownerName,
-      sector,
-      target_plafon: targetPlafon,
-      target_tenor: targetTenor,
-      annual_interest_rate: annualInterestRate,
-    });
+    const profile = await createUmkmProfile(
+      {
+        business_name: businessName,
+        owner_name: ownerName,
+        sector,
+        district,
+        target_plafon: targetPlafon,
+        target_tenor: targetTenor,
+        annual_interest_rate: annualInterestRate,
+      },
+      req.user || null
+    );
 
     res.status(201).json({ profile });
   } catch (err) {
@@ -82,6 +91,19 @@ router.get('/:id/summary', async (req, res, next) => {
 
     const summary = await getUmkmSummary(umkmId, plafon, tenor);
     res.json(summary);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/:id/settings', async (req, res, next) => {
+  try {
+    const umkmId = Number.parseInt(req.params.id, 10);
+    if (!Number.isInteger(umkmId) || umkmId <= 0) {
+      throw new AppError('ID UMKM tidak valid.', 400);
+    }
+    const profile = await updateUmkmSettings(umkmId, req.body || {}, req.user || null);
+    res.json({ profile });
   } catch (err) {
     next(err);
   }

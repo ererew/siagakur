@@ -49,6 +49,22 @@ export function formatDateTimeId(isoString) {
   }).format(parsed);
 }
 
+export function formatRelativeTimeId(isoString) {
+  if (!isoString) return '-';
+  const parsed = new Date(isoString);
+  if (Number.isNaN(parsed.getTime())) return String(isoString);
+  const diffSec = Math.max(0, Math.floor((Date.now() - parsed.getTime()) / 1000));
+  if (diffSec < 60) return 'Baru saja';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} menit lalu`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour} jam lalu`;
+  const diffDay = Math.floor(diffHour / 24);
+  if (diffDay === 1) return 'Kemarin';
+  if (diffDay < 7) return `${diffDay} hari lalu`;
+  return formatDateId(isoString);
+}
+
 export const TX_TYPE_META = {
   INCOME: {
     label: 'Pemasukan',
@@ -71,68 +87,153 @@ export const READINESS_GRADE_META = {
   SANGAT_SIAP: {
     label: 'Sangat Siap KUR',
     badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
+    lightBadgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   SIAP: {
     label: 'Siap KUR',
     badgeClass: 'bg-[#FFFFFF] text-[#1257E3]',
+    lightBadgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
   },
   PERLU_PERBAIKAN: {
     label: 'Perlu Perbaikan',
     badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
+    lightBadgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
   },
   BELUM_SIAP: {
     label: 'Belum Siap',
     badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
+    lightBadgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
   },
 };
 
 export const PROPOSAL_STATUS_META = {
   PENDING_HUMAN: {
-    label: 'PENDING_HUMAN: Menunggu Persetujuan Pemilik',
-    shortLabel: 'PENDING_HUMAN',
+    label: 'Menunggu Persetujuan Pemilik',
+    shortLabel: 'Menunggu Persetujuan',
+    technicalCode: 'PENDING_HUMAN',
     badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
   },
   APPROVED: {
-    label: 'APPROVED: Disetujui Pemilik Usaha',
-    shortLabel: 'APPROVED',
+    label: 'Disetujui Pemilik Usaha',
+    shortLabel: 'Disetujui',
+    technicalCode: 'APPROVED',
     badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   REJECTED: {
-    label: 'REJECTED: Ditolak',
-    shortLabel: 'REJECTED',
+    label: 'Ditolak',
+    shortLabel: 'Ditolak',
+    technicalCode: 'REJECTED',
     badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
   },
 };
 
 export const SOURCE_META = {
   GROQ: {
-    label: 'GROQ',
+    label: 'AI Aktif',
+    technicalLabel: 'GROQ',
     badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
   },
   RULE_FALLBACK: {
-    label: 'RULE_FALLBACK',
+    label: 'Mode: Otomatis',
+    technicalLabel: 'RULE_FALLBACK',
     badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
   },
   SQL: {
-    label: 'SQL',
+    label: 'Hitung Otomatis',
+    technicalLabel: 'SQL',
     badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
   },
   HUMAN: {
-    label: 'HUMAN',
+    label: 'Pemilik Usaha',
+    technicalLabel: 'HUMAN',
     badgeClass: 'bg-[#0B1220] text-[#FFFFFF]',
   },
   SYSTEM: {
-    label: 'SYSTEM',
+    label: 'Sistem',
+    technicalLabel: 'SYSTEM',
     badgeClass: 'bg-[#EEF2F8] text-[#5A6475]',
   },
 };
 
+export const ROLE_META = {
+  UMKM_OWNER: {
+    label: 'Pemilik UMKM',
+    shortLabel: 'UMKM',
+    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+  },
+  PEMBINA_UMKM: {
+    label: 'Pembina UMKM (Dinas)',
+    shortLabel: 'Pembina UMKM',
+    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+  },
+  BANK_ANALYST: {
+    label: 'Mitra Bank KUR',
+    shortLabel: 'Mitra Bank',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
+  },
+  SUPER_ADMIN: {
+    label: 'Super Admin',
+    shortLabel: 'Super Admin',
+    badgeClass: 'bg-[#0B1220] text-[#FFFFFF]',
+  },
+};
+
+export const BANK_REVIEW_META = {
+  MENUNGGU_REVIEW: {
+    label: 'Menunggu Review Bank',
+    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+  },
+  DISETUJUI_BANK: {
+    label: 'Disetujui Mitra Bank',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
+  },
+  PERLU_REVISI: {
+    label: 'Perlu Revisi Berkas',
+    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+  },
+  DITOLAK_BANK: {
+    label: 'Belum Disetujui Bank',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
+  },
+};
+
+export const PRIORITY_META = {
+  TINGGI: {
+    label: 'Prioritas Tinggi',
+    badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
+  },
+  SEDANG: {
+    label: 'Prioritas Sedang',
+    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+  },
+  RENDAH: {
+    label: 'Prioritas Rendah',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
+  },
+};
+
+export const ACTION_TYPE_LABELS = {
+  LOGIN: 'Masuk Portal',
+  REGISTER: 'Daftar Akun Baru',
+  CREATE_PROFILE: 'Tambah Profil Usaha',
+  UPDATE_PROFILE: 'Perbarui Profil Usaha',
+  TOGGLE_BANK_CONSENT: 'Ubah Izin Bank',
+  CREATE_TRANSACTION: 'Catat Transaksi Kas',
+  VERIFY_TRANSACTION: 'Verifikasi Transaksi HITL',
+  RUN_AUDIT: 'Jalankan Audit KUR',
+  APPROVE_DOSSIER: 'Setujui Dossier KUR',
+  BANK_REVIEW: 'Keputusan Analis Bank',
+  CHANGE_USER_ROLE: 'Ubah Peran Pengguna',
+  VIEW_AGGREGATE: 'Tinjau Agregat Wilayah',
+  SYSTEM_CHECK: 'Pemeriksaan Sistem',
+};
+
 export const AUDIT_STEP_LABELS = {
-  SQL_EVALUATION: 'Evaluasi Keuangan SQL',
+  SQL_EVALUATION: 'Evaluasi Keuangan Usaha',
   ANOMALY_CHECK: 'Deteksi Prive dan Anomali',
-  NARRATIVE_GENERATION: 'Penyusunan Narasi Evaluasi',
-  AWAITING_HUMAN_APPROVAL: 'Berhenti di Gerbang HITL',
-  SQL_RECALCULATION: 'Kalkulasi Ulang Deterministik SQL',
-  FINAL_NARRATIVE_GENERATION: 'Finalisasi Narasi Dossier',
-  HUMAN_APPROVED: 'Persetujuan Eksplisit Pemilik Usaha',
+  NARRATIVE_GENERATION: 'Penyusunan Ringkasan Evaluasi',
+  AWAITING_HUMAN_APPROVAL: 'Menunggu Persetujuan Pemilik',
+  SQL_RECALCULATION: 'Perhitungan Ulang Kelayakan',
+  FINAL_NARRATIVE_GENERATION: 'Finalisasi Ringkasan Dossier',
+  HUMAN_APPROVED: 'Disetujui Pemilik Usaha',
 };

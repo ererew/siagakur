@@ -29,6 +29,9 @@ export const env = {
   clientOrigin: clientOrigins[0],
   clientOrigins,
   databaseUrl: process.env.DATABASE_URL || '',
+  jwtSecret:
+    (process.env.JWT_SECRET || '').trim() ||
+    'siagakur_padeco2026_local_dev_hmac_secret_key',
   groqApiKey: PLACEHOLDER_KEYS.has(rawGroqKey) ? '' : rawGroqKey,
   groqModel: (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim(),
   groqTimeoutMs: Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 5000,

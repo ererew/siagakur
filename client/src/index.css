@@ -276,19 +276,150 @@
   box-shadow: 0 24px 48px -16px rgba(18, 52, 120, 0.14);
 }
 
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm;
+}
+
 @media print {
+  html,
   body {
-    background-color: #ffffff;
-    color: #0b1220;
+    background: #ffffff !important;
+    color: #0b1220 !important;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .no-print {
+  .no-print,
+  .print-hide {
     display: none !important;
   }
 
+  .print-only {
+    display: block !important;
+  }
+
+  #main-workspace {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-dossier-grid,
+  .print-dossier-col,
+  .print-dossier-wrap {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   #bank-dossier-section {
-    border-color: rgba(11, 18, 32, 0.25) !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
     box-shadow: none !important;
-    break-inside: avoid;
+  }
+
+  #bank-dossier-section,
+  #bank-dossier-section * {
+    transform: none !important;
+  }
+
+  #bank-dossier-section .dossier-surface {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .print-grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+
+  .dossier-muted {
+    color: #2d3648 !important;
+  }
+
+  .dossier-border {
+    border-color: rgba(11, 18, 32, 0.22) !important;
+  }
+
+  .tabular-nums,
+  .dossier-num {
+    font-variant-numeric: tabular-nums lining-nums !important;
+    font-feature-settings: 'tnum' 1, 'lnum' 1 !important;
+  }
+
+  .dossier-tx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-top: 8pt;
+  }
+
+  .dossier-tx-table thead {
+    display: table-header-group;
+  }
+
+  .dossier-tx-table thead th {
+    background-color: #1257e3 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    text-align: left;
+    padding: 6pt 7pt;
+    border: none;
+  }
+
+  .dossier-tx-table tbody td {
+    padding: 5.5pt 7pt;
+    color: #0b1220 !important;
+    border-bottom: 0.5pt solid rgba(11, 18, 32, 0.08);
+    vertical-align: top;
+  }
+
+  .dossier-tx-table tbody tr:nth-child(even) {
+    background-color: #f5f7fa !important;
+  }
+
+  .print-avoid-break,
+  .dossier-print-block,
+  .dossier-tx-table tr,
+  .dossier-print-dl > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  thead {
+    display: table-header-group;
   }
 }

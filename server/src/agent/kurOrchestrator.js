@@ -1,5 +1,6 @@
 import { withTransaction } from '../lib/db.js';
 import { AppError } from '../lib/errorHandler.js';
+import { logAiInvocation } from '../services/telemetryService.js';
 import { generateAuditNarrativeWithAI } from './groqClient.js';
 
 async function insertAuditLog(
@@ -33,6 +34,11 @@ function buildDossierPayload(profile, proposal) {
     business_name: profile.business_name,
     owner_name: profile.owner_name,
     sector: profile.sector,
+    district: profile.district || 'Coblong',
+    has_nib: Boolean(profile.has_nib),
+    has_pirt: Boolean(profile.has_pirt),
+    has_halal: Boolean(profile.has_halal),
+    bank_consent: Boolean(profile.bank_consent),
     requested_plafon: Number(proposal.requested_plafon),
     requested_tenor: Number(proposal.requested_tenor),
     readiness_score: Number(proposal.readiness_score),
@@ -90,6 +96,12 @@ export async function runKurAudit({
       evaluation,
       flaggedTransactions,
       stage: 'PENDING_HUMAN',
+    });
+    logAiInvocation({
+      featureKey: 'audit_narrative_pending',
+      source: narrativeResult.source,
+      fallbackReason: narrativeResult.fallback_reason,
+      latencyMs: narrativeResult.latency_ms,
     });
 
     // Agen WAJIB berhenti pada status PENDING_HUMAN (dilarang auto-approve)
@@ -249,6 +261,12 @@ export async function approveKurProposal({
       evaluation,
       flaggedTransactions: [],
       stage: 'APPROVED',
+    });
+    logAiInvocation({
+      featureKey: 'audit_narrative_approved',
+      source: narrativeResult.source,
+      fallbackReason: narrativeResult.fallback_reason,
+      latencyMs: narrativeResult.latency_ms,
     });
 
     const updatedRes = await client.query(

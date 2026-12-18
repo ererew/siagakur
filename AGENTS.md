@@ -13,12 +13,12 @@ Semua agen dan kontributor yang bekerja di repositori **SiagaKur** wajib mematuh
 
 ## 2. Arsitektur Modular Wajib
 - **Backend (`server/`)** wajib memisahkan tanggung jawab secara tegas ke folder berikut:
-  - `server/src/routes/` — definisi endpoint Express dan validasi input ringan.
+  - `server/src/routes/` — definisi endpoint Express, proteksi RBAC, dan validasi input ringan (`health`, `public`, `auth`, `umkm`, `transaction`, `agent`, `pembina`, `bank`, `admin`).
   - `server/src/services/` — orkestrasi akses database & logika domain non-AI.
   - `server/src/agent/` — `groqClient.js`, `ruleFallback.js`, dan `kurOrchestrator.js`.
-  - `server/src/lib/` — utilitas bersama (pool PostgreSQL, error handler, formatter, env config).
-  - `server/db/` — `schema.sql`, `seed.sql`, dan script migrasi/setup database.
-- **Frontend (`client/`)** difokuskan pada **1 Workspace Utama** yang bersih dan terstruktur (Panel Pembukuan Cepat, Panel Agent Pipeline & HITL, Panel Simulasi & Skor KUR), dengan pemisahan komponen UI dan layer pemanggilan API.
+  - `server/src/lib/` — utilitas bersama (pool PostgreSQL, error handler, env config, kriptografi & JWT `security.js`, middleware autentikasi/RBAC).
+  - `server/db/` — `schema.sql`, `seed.sql`, dan script migrasi/setup database (`setup.js`).
+- **Frontend (`client/`)** memakai sistem desain **Clearday** yang menyatukan **1 Workspace Utama UMKM** (Pembukuan Cepat, Agent Pipeline & HITL, Simulasi & Skor KUR, Laporan Laba Rugi & Pajak, Profil & Bank Consent) dengan ekosistem **4 Peran Terintegrasi** (`UMKM_OWNER`, `PEMBINA_UMKM`, `BANK_ANALYST`, `SUPER_ADMIN`) serta Beranda & Cara Kerja Interaktif.
 - Dilarang menumpuk logika routing, query SQL, dan pemanggilan LLM dalam satu file.
 
 ## 3. Batas Tanggung Jawab AI vs SQL (Zero Financial Hallucination)

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { AppError } from '../lib/errorHandler.js';
 import { approveKurProposal, runKurAudit } from '../agent/kurOrchestrator.js';
 import { getProposalById, listProposals } from '../services/agentService.js';
+import { logUserActivity } from '../services/telemetryService.js';
 
 const router = Router();
 
@@ -32,6 +33,13 @@ router.post('/audit', async (req, res, next) => {
       umkmId,
       requestedPlafon,
       requestedTenor,
+    });
+    logUserActivity({
+      userId: req.user?.id || null,
+      actorName: req.user?.organization_name || req.user?.full_name || `UMKM #${umkmId}`,
+      actorRole: req.user?.role || 'UMKM_OWNER',
+      actionType: 'RUN_AUDIT',
+      actionDetail: `Menjalankan audit kesiapan KUR (proposal #${result.proposal.id}, PENDING_HUMAN)`,
     });
     res.status(201).json(result);
   } catch (err) {
@@ -95,6 +103,17 @@ router.post('/approve/:id', async (req, res, next) => {
       proposalId,
       requestedPlafon,
       requestedTenor,
+    });
+    logUserActivity({
+      userId: req.user?.id || null,
+      actorName:
+        req.user?.organization_name ||
+        req.user?.full_name ||
+        result.dossier?.business_name ||
+        `Proposal #${proposalId}`,
+      actorRole: req.user?.role || 'UMKM_OWNER',
+      actionType: 'APPROVE_DOSSIER',
+      actionDetail: `Menyetujui Dossier KUR #${proposalId} (APPROVED, skor ${result.proposal.readiness_score}/100)`,
     });
     res.json(result);
   } catch (err) {

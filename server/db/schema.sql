@@ -1,16 +1,48 @@
--- SiagaKur Database Schema & Deterministic KUR Stored Functions
+-- SiagaKur Database Schema & Deterministic KUR Stored Functions (Multi-Role Ecosystem)
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  full_name VARCHAR(120) NOT NULL,
+  role VARCHAR(30) NOT NULL DEFAULT 'UMKM_OWNER'
+    CHECK (role IN ('UMKM_OWNER', 'PEMBINA_UMKM', 'BANK_ANALYST', 'SUPER_ADMIN')),
+  organization_name VARCHAR(150),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 
 CREATE TABLE IF NOT EXISTS umkm_profiles (
   id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   business_name VARCHAR(150) NOT NULL,
   owner_name VARCHAR(120) NOT NULL,
   sector VARCHAR(100) NOT NULL,
+  district VARCHAR(80) NOT NULL DEFAULT 'Coblong',
+  address VARCHAR(250) NOT NULL DEFAULT '',
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  taxpayer_type VARCHAR(25) NOT NULL DEFAULT 'ORANG_PRIBADI'
+    CHECK (taxpayer_type IN ('ORANG_PRIBADI', 'BADAN_USAHA')),
+  has_nib BOOLEAN NOT NULL DEFAULT FALSE,
+  has_pirt BOOLEAN NOT NULL DEFAULT FALSE,
+  has_halal BOOLEAN NOT NULL DEFAULT FALSE,
+  bank_consent BOOLEAN NOT NULL DEFAULT FALSE,
   target_plafon NUMERIC(15, 2) NOT NULL CHECK (target_plafon > 0),
   target_tenor INTEGER NOT NULL CHECK (target_tenor BETWEEN 6 AND 60),
   annual_interest_rate NUMERIC(5, 2) NOT NULL DEFAULT 6.00 CHECK (annual_interest_rate >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS user_id INTEGER REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS district VARCHAR(80) NOT NULL DEFAULT 'Coblong';
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS address VARCHAR(250) NOT NULL DEFAULT '';
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS phone VARCHAR(30) NOT NULL DEFAULT '';
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS taxpayer_type VARCHAR(25) NOT NULL DEFAULT 'ORANG_PRIBADI';
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS has_nib BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS has_pirt BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS has_halal BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE umkm_profiles ADD COLUMN IF NOT EXISTS bank_consent BOOLEAN NOT NULL DEFAULT FALSE;
 
 CREATE TABLE IF NOT EXISTS transactions (
   id SERIAL PRIMARY KEY,
@@ -63,6 +95,53 @@ CREATE TABLE IF NOT EXISTS agent_audit_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS bank_reviews (
+  id SERIAL PRIMARY KEY,
+  umkm_id INTEGER NOT NULL UNIQUE REFERENCES umkm_profiles(id) ON DELETE CASCADE,
+  status VARCHAR(30) NOT NULL DEFAULT 'MENUNGGU_REVIEW'
+    CHECK (status IN ('MENUNGGU_REVIEW', 'DISETUJUI_BANK', 'PERLU_REVISI', 'DITOLAK_BANK')),
+  reviewed_plafon NUMERIC(15, 2),
+  reviewed_tenor INTEGER,
+  reviewer_note TEXT,
+  reviewed_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  reviewed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_activity_logs (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  actor_name VARCHAR(140) NOT NULL,
+  actor_role VARCHAR(30) NOT NULL,
+  action_type VARCHAR(50) NOT NULL,
+  action_detail TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_invocation_logs (
+  id SERIAL PRIMARY KEY,
+  feature_key VARCHAR(60) NOT NULL,
+  source VARCHAR(20) NOT NULL CHECK (source IN ('GROQ', 'RULE_FALLBACK')),
+  fallback_reason VARCHAR(80),
+  latency_ms INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS system_error_logs (
+  id SERIAL PRIMARY KEY,
+  route_path VARCHAR(200) NOT NULL,
+  status_code INTEGER NOT NULL DEFAULT 500,
+  error_message TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_umkm_profiles_user
+  ON umkm_profiles (user_id);
+
+CREATE INDEX IF NOT EXISTS idx_umkm_profiles_district
+  ON umkm_profiles (district);
+
 CREATE INDEX IF NOT EXISTS idx_transactions_umkm_date
   ON transactions (umkm_id, tx_date DESC, id DESC);
 
@@ -74,6 +153,15 @@ CREATE INDEX IF NOT EXISTS idx_proposals_umkm_created
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_proposal
   ON agent_audit_logs (proposal_id, created_at ASC, id ASC);
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_created
+  ON user_activity_logs (created_at DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS idx_ai_logs_created
+  ON ai_invocation_logs (created_at DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS idx_error_logs_created
+  ON system_error_logs (created_at DESC, id DESC);
 
 -- Hitung angsuran bulanan KUR dengan rumus anuitas efektif (default 6% p.a.)
 CREATE OR REPLACE FUNCTION fn_calculate_kur_installment(
@@ -104,7 +192,9 @@ BEGIN
 END;
 $$;
 
--- Evaluasi kesiapan KUR deterministik dari tabel transaksi
+DROP FUNCTION IF EXISTS fn_evaluate_kur_readiness(INTEGER, NUMERIC, INTEGER);
+
+-- Evaluasi kesiapan KUR, rincian sub-skor, dan estimasi PPh Final UMKM (PP 55/2022) secara deterministik
 CREATE OR REPLACE FUNCTION fn_evaluate_kur_readiness(
   p_umkm_id INTEGER,
   p_plafon NUMERIC DEFAULT NULL,
@@ -129,10 +219,19 @@ RETURNS TABLE (
   unreviewed_flagged_count INTEGER,
   monthly_installment NUMERIC(15, 2),
   dsr_percent NUMERIC(6, 2),
+  score_dsr INTEGER,
+  score_margin INTEGER,
+  score_consistency INTEGER,
+  score_governance INTEGER,
   readiness_score INTEGER,
   readiness_grade VARCHAR(30),
   recommended_plafon NUMERIC(15, 2),
-  recommended_tenor INTEGER
+  recommended_tenor INTEGER,
+  current_year_income NUMERIC(15, 2),
+  tax_exempt_threshold NUMERIC(15, 2),
+  taxable_income NUMERIC(15, 2),
+  estimated_pph_final NUMERIC(15, 2),
+  legal_completeness_count INTEGER
 )
 LANGUAGE plpgsql
 STABLE
@@ -147,6 +246,7 @@ DECLARE
   v_income NUMERIC(15, 2);
   v_expense NUMERIC(15, 2);
   v_prive NUMERIC(15, 2);
+  v_year_income NUMERIC(15, 2);
   v_net_profit NUMERIC(15, 2);
   v_m_income NUMERIC(15, 2);
   v_m_expense NUMERIC(15, 2);
@@ -168,6 +268,10 @@ DECLARE
   v_monthly_rate NUMERIC;
   v_raw_max_plafon NUMERIC;
   v_rec_plafon NUMERIC(15, 2);
+  v_tax_threshold NUMERIC(15, 2);
+  v_taxable NUMERIC(15, 2);
+  v_pph_final NUMERIC(15, 2);
+  v_legal_count INTEGER;
 BEGIN
   SELECT * INTO v_profile FROM umkm_profiles WHERE id = p_umkm_id;
   IF NOT FOUND THEN
@@ -184,16 +288,31 @@ BEGIN
     COALESCE(SUM(CASE WHEN t.tx_type = 'INCOME' THEN t.amount ELSE 0 END), 0),
     COALESCE(SUM(CASE WHEN t.tx_type = 'EXPENSE' THEN t.amount ELSE 0 END), 0),
     COALESCE(SUM(CASE WHEN t.tx_type = 'PRIVE' THEN t.amount ELSE 0 END), 0),
-    COUNT(*) FILTER (WHERE t.is_flagged = TRUE AND t.reviewed_by_human = FALSE)::INTEGER
+    COUNT(*) FILTER (WHERE t.is_flagged = TRUE AND t.reviewed_by_human = FALSE)::INTEGER,
+    COALESCE(
+      SUM(
+        CASE
+          WHEN t.tx_type = 'INCOME' AND EXTRACT(YEAR FROM t.tx_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+          THEN t.amount
+          ELSE 0
+        END
+      ),
+      0
+    )
   INTO
     v_months,
     v_tx_count,
     v_income,
     v_expense,
     v_prive,
-    v_flagged_count
+    v_flagged_count,
+    v_year_income
   FROM transactions t
   WHERE t.umkm_id = p_umkm_id;
+
+  IF v_year_income = 0 AND v_income > 0 THEN
+    v_year_income := v_income;
+  END IF;
 
   v_net_profit := v_income - v_expense;
   v_m_income := ROUND(v_income / v_months, 2);
@@ -306,6 +425,21 @@ BEGIN
     v_rec_plafon := LEAST(500000000, FLOOR(v_raw_max_plafon / 1000000.0) * 1000000);
   END IF;
 
+  -- Estimasi PPh Final UMKM 0,5% (PP 55/2022: WP Orang Pribadi bebas pajak s.d. Rp 500 juta/tahun)
+  IF v_profile.taxpayer_type = 'ORANG_PRIBADI' THEN
+    v_tax_threshold := 500000000;
+    v_taxable := GREATEST(0, LEAST(4800000000, v_year_income) - v_tax_threshold);
+  ELSE
+    v_tax_threshold := 0;
+    v_taxable := LEAST(4800000000, v_year_income);
+  END IF;
+  v_pph_final := ROUND(v_taxable * 0.005, 2);
+
+  v_legal_count :=
+    (CASE WHEN v_profile.has_nib THEN 1 ELSE 0 END) +
+    (CASE WHEN v_profile.has_pirt THEN 1 ELSE 0 END) +
+    (CASE WHEN v_profile.has_halal THEN 1 ELSE 0 END);
+
   RETURN QUERY SELECT
     p_umkm_id,
     v_plafon,
@@ -325,9 +459,123 @@ BEGIN
     v_flagged_count,
     v_installment,
     v_dsr,
+    v_score_dsr,
+    v_score_margin,
+    v_score_consistency,
+    v_score_governance,
     v_total_score,
     v_grade,
     v_rec_plafon,
-    v_rec_tenor;
+    v_rec_tenor,
+    v_year_income,
+    v_tax_threshold,
+    v_taxable,
+    v_pph_final,
+    v_legal_count;
+END;
+$$;
+
+-- Agregasi kelayakan ekosistem untuk Portal Pembina UMKM & statistik publik (tanpa membocorkan transaksi individu)
+CREATE OR REPLACE FUNCTION fn_pembina_aggregate_stats()
+RETURNS JSONB
+LANGUAGE plpgsql
+STABLE
+AS $$
+DECLARE
+  v_total_umkm INTEGER;
+  v_avg_score INTEGER;
+  v_ready_count INTEGER;
+  v_ready_pct INTEGER;
+  v_approved_dossiers INTEGER;
+  v_consented_bank INTEGER;
+  v_by_district JSONB;
+  v_monthly_active JSONB;
+BEGIN
+  WITH evals AS (
+    SELECT
+      p.id,
+      p.district,
+      (SELECT e.readiness_score FROM fn_evaluate_kur_readiness(p.id) e) AS score
+    FROM umkm_profiles p
+  )
+  SELECT
+    COUNT(*)::INTEGER,
+    COALESCE(ROUND(AVG(score))::INTEGER, 0),
+    COUNT(*) FILTER (WHERE score >= 65)::INTEGER
+  INTO
+    v_total_umkm,
+    v_avg_score,
+    v_ready_count
+  FROM evals;
+
+  IF v_total_umkm > 0 THEN
+    v_ready_pct := ROUND((v_ready_count::NUMERIC / v_total_umkm::NUMERIC) * 100)::INTEGER;
+  ELSE
+    v_ready_pct := 0;
+  END IF;
+
+  SELECT COUNT(DISTINCT umkm_id)::INTEGER
+  INTO v_approved_dossiers
+  FROM kur_audit_proposals
+  WHERE status = 'APPROVED';
+
+  SELECT COUNT(*)::INTEGER
+  INTO v_consented_bank
+  FROM umkm_profiles
+  WHERE bank_consent = TRUE;
+
+  WITH evals AS (
+    SELECT
+      p.id,
+      p.district,
+      (SELECT e.readiness_score FROM fn_evaluate_kur_readiness(p.id) e) AS score
+    FROM umkm_profiles p
+  ),
+  grouped AS (
+    SELECT
+      district,
+      COUNT(*)::INTEGER AS umkm_count,
+      COALESCE(ROUND(AVG(score))::INTEGER, 0) AS avg_score,
+      COUNT(*) FILTER (WHERE score >= 65)::INTEGER AS ready_count
+    FROM evals
+    GROUP BY district
+    ORDER BY avg_score DESC, district ASC
+  )
+  SELECT COALESCE(jsonb_agg(to_jsonb(grouped)), '[]'::jsonb)
+  INTO v_by_district
+  FROM grouped;
+
+  WITH months AS (
+    SELECT
+      TO_CHAR(DATE_TRUNC('month', tx_date), 'YYYY-MM') AS month_key,
+      TO_CHAR(DATE_TRUNC('month', tx_date), 'Mon YYYY') AS month_label,
+      DATE_TRUNC('month', tx_date) AS month_start,
+      COUNT(DISTINCT umkm_id)::INTEGER AS active_umkm_count,
+      COUNT(*)::INTEGER AS tx_count,
+      COALESCE(SUM(CASE WHEN tx_type = 'INCOME' THEN amount ELSE 0 END), 0) AS total_income
+    FROM transactions
+    GROUP BY DATE_TRUNC('month', tx_date)
+    ORDER BY month_start DESC
+    LIMIT 6
+  ),
+  ordered AS (
+    SELECT month_key, month_label, active_umkm_count, tx_count, total_income
+    FROM months
+    ORDER BY month_start ASC
+  )
+  SELECT COALESCE(jsonb_agg(to_jsonb(ordered)), '[]'::jsonb)
+  INTO v_monthly_active
+  FROM ordered;
+
+  RETURN jsonb_build_object(
+    'total_umkm', v_total_umkm,
+    'avg_score', v_avg_score,
+    'ready_count', v_ready_count,
+    'ready_percent', v_ready_pct,
+    'approved_dossier_count', v_approved_dossiers,
+    'consented_bank_count', v_consented_bank,
+    'by_district', v_by_district,
+    'monthly_active', v_monthly_active
+  );
 END;
 $$;

@@ -1,17 +1,17 @@
-# PRD — SiagaKur (Pembukuan & Kesiapan KUR UMKM)
+# PRD: SiagaKur (Ekosistem Pembukuan, Audit HITL & Kesiapan KUR UMKM)
 
-> Blueprint proyek **SiagaKur** untuk kompetisi **PADECO 2026** (periode karya baru: 17–23 Desember 2026).
+> Blueprint proyek **SiagaKur** untuk kompetisi **PADECO 2026** (periode karya baru: 17-23 Desember 2026).
 
 ---
 
 ## 1. Ringkasan Produk
 
-**SiagaKur** adalah aplikasi web pembukuan cepat dan audit kesiapan Kredit Usaha Rakyat (KUR) untuk pelaku UMKM. Pengguna cukup mencatat transaksi menggunakan bahasa sehari-hari (mis. `"Jual katering 1.2jt"`, `"Ambil 200rb buat pulsa pribadi"`). Sistem memisahkan transaksi usaha dari pengeluaran pribadi (*prive*), menghitung kelayakan KUR secara deterministik di PostgreSQL, dan menjalankan agen AI dengan gerbang **Human-in-the-Loop (HITL)** sebelum menerbitkan ringkasan laporan siap-bank (*KUR Dossier*).
+**SiagaKur** adalah platform web pembukuan bahasa alami, evaluasi kelayakan Kredit Usaha Rakyat (KUR) berbasis SQL deterministik, dan verifikasi **Human-in-the-Loop (HITL)** yang menghubungkan 4 pemangku kepentingan ekosistem KUR UMKM secara aman dan berorientasi privasi:
 
-### Masalah yang Diselesaikan
-1. Pembukuan UMKM sering berantakan dan mencampur keuangan usaha dengan keperluan pribadi (*prive*).
-2. Pelaku UMKM kesulitan mengukur kelayakan KUR (skor kesiapan, DSR, plafon & tenor realistis) sebelum datang ke bank.
-3. Penggunaan AI generatif secara mentah berisiko salah hitung (*hallucination*) pada angka finansial.
+1. **Pemilik UMKM (`UMKM_OWNER`):** Mencatat transaksi harian dengan bahasa sehari-hari, memisahkan beban usaha dari pengeluaran pribadi (*prive*), mengecek laporan laba rugi & ambang PPh Final UMKM (PP 55/2022), menjalankan audit agen yang berhenti di gerbang persetujuan manusia (`PENDING_HUMAN -> APPROVED`), dan memegang kendali penuh atas izin berbagi berkas ke bank (`bank_consent`).
+2. **Pembina UMKM / Dinas (`PEMBINA_UMKM`):** Memantau persebaran skor kesiapan KUR secara agregat per kecamatan/wilayah (tanpa mengintip transaksi mentah individu), memprioritaskan pendampingan UMKM binaan, dan memonitor aktivitas harian ekosistem.
+3. **Mitra Bank Penyalur KUR (`BANK_ANALYST`):** Meninjau **Dossier KUR Siap-Bank** hanya dari UMKM yang telah memberi izin eksplisit (`bank_consent = TRUE`) serta mencatat status verifikasi penyaluran (`MENUNGGU_REVIEW`, `DISETUJUI_BANK`, `PERLU_REVISI`, `DITOLAK_BANK`).
+4. **Administrator Sistem (`SUPER_ADMIN`):** Mengelola peran pengguna (non-super-admin) dan mengawasi observabilitas nyata dari database PostgreSQL, telemetri pemanggilan `GROQ` vs `RULE_FALLBACK`, serta log error server.
 
 ---
 
@@ -19,111 +19,59 @@
 
 | Layer | Teknologi | Struktur Direktori |
 | :--- | :--- | :--- |
-| **Frontend** | React + Vite + Tailwind CSS | `client/` |
-| **Backend** | Node.js + Express + `pg` + `dotenv` + `cors` | `server/src/{routes,services,agent,lib}/` |
-| **Database** | PostgreSQL lokal (`siagakur_db`), produksi di Neon/Render | `server/db/schema.sql`, `server/db/seed.sql` |
+| **Frontend** | React 19 + Vite 6 + Tailwind CSS v4 + GSAP + Motion + Rough Notation | `client/src/{components,pages,context,api,lib,utils}/` |
+| **Backend** | Node.js (ESM, built-in `node:crypto` scrypt + HMAC-SHA256 JWT) + Express 4 + `pg` + `dotenv` + `cors` | `server/src/{routes,services,agent,lib}/` |
+| **Database** | PostgreSQL lokal (`siagakur_db`), produksi di Neon PostgreSQL | `server/db/{schema.sql,seed.sql,setup.js}` |
 | **AI & Fallback** | Groq API (`llama-3.3-70b-versatile`) + Rule-Based Fallback | `server/src/agent/{groqClient,ruleFallback,kurOrchestrator}.js` |
 
-### Prinsip Pemisahan Tanggung Jawab (Core Architecture Rule)
-- **PostgreSQL Stored Functions (Deterministik):** Menangani **100%** perhitungan angka—omzet, beban operasional, total *prive*, laba bersih, rasio pencampuran dana pribadi, simulasi angsuran KUR (anuitas bunga efektif 6%/tahun), *Debt Service Ratio* (DSR %), Skor Kesiapan KUR (`0–100`), serta rekomendasi plafon & tenor.
-- **Groq API (Bahasa Alami Saja):** Hanya dipakai untuk:
-  1. Parsing teks natural transaksi menjadi JSON terstruktur.
-  2. Menyusun narasi evaluasi & catatan rekomendasi dari hasil kalkulasi SQL.
-  - **Dilarang keras** mengandalkan LLM untuk menghitung angka keuangan atau skor KUR.
-- **Rule-Based Fallback:** Setiap panggilan Groq wajib memiliki timeout ketat (`GROQ_TIMEOUT_MS`, default `5000ms`). Jika Groq gagal, timeout, atau `GROQ_API_KEY` kosong, sistem otomatis jatuh ke `ruleFallback.js` dan menandai respons dengan `source: "RULE_FALLBACK"` (vs `"GROQ"`).
+### Prinsip Pemisahan Tanggung Jawab (Zero Financial Hallucination)
+- **PostgreSQL Stored Functions (100% Deterministik):** Menangani seluruh perhitungan finansial, pemisahan *prive*, angsuran anuitas KUR (default 6%/tahun), *Debt Service Ratio* (DSR %), Skor Kesiapan KUR (`0-100`) beserta rincian 4 komponen skor, estimasi PPh Final UMKM 0,5% (ambang bebas Rp 500 juta/tahun untuk WP Orang Pribadi), agregasi kelayakan wilayah Pembina, dan metrik ukuran database.
+- **Groq API + `ruleFallback.js`:** Hanya digunakan untuk parsing teks transaksi natural menjadi JSON dan menyusun narasi evaluasi dari angka hasil SQL, dilindungi `AbortController` (`GROQ_TIMEOUT_MS=5000`), metadata eksplisit `source: "GROQ" | "RULE_FALLBACK"`, serta pencatatan ke `ai_invocation_logs`.
 
 ---
 
 ## 3. Skema Database Inti (`siagakur_db`)
 
-### Tabel Utama
-1. **`umkm_profiles`**: Profil usaha (nama usaha, pemilik, bidang usaha, target plafon KUR, target tenor bulan, bunga tahunan default `6.0%`).
-2. **`transactions`**: Catatan transaksi (`raw_text`, `tx_type` [`INCOME` | `EXPENSE` | `PRIVE`], `category`, `amount`, `tx_date`, `is_flagged`, `flag_reason`, `parse_source` [`GROQ` | `RULE_FALLBACK`], `reviewed_by_human`).
-3. **`kur_audit_proposals`**: Hasil audit agen & gerbang persetujuan (`umkm_id`, `status` [`PENDING_HUMAN` | `APPROVED` | `REJECTED`], `requested_plafon`, `requested_tenor`, `readiness_score`, `dsr_percent`, `monthly_installment`, `recommended_plafon`, `recommended_tenor`, `flagged_count`, `ai_narrative`, `narrative_source`, `approved_at`).
-4. **`agent_audit_logs`**: Jejak langkah agen yang transparan (`proposal_id`, `step_name`, `step_status`, `source`, `latency_ms`, `payload_json`, `created_at`).
+1. **`users`**: Akun multi-peran (`email`, `password_hash`, `full_name`, `role` [`UMKM_OWNER` | `PEMBINA_UMKM` | `BANK_ANALYST` | `SUPER_ADMIN`], `organization_name`).
+2. **`umkm_profiles`**: Profil usaha (`user_id`, `business_name`, `owner_name`, `sector`, `district`, `address`, `phone`, `taxpayer_type` [`ORANG_PRIBADI` | `BADAN_USAHA`], `has_nib`, `has_pirt`, `has_halal`, `bank_consent`, `target_plafon`, `target_tenor`, `annual_interest_rate`).
+3. **`transactions`**: Catatan kas (`umkm_id`, `raw_text`, `tx_type` [`INCOME` | `EXPENSE` | `PRIVE`], `category`, `amount`, `tx_date`, `is_flagged`, `flag_reason`, `parse_source`, `reviewed_by_human`).
+4. **`kur_audit_proposals`** & **`agent_audit_logs`**: Proposal audit agen (`PENDING_HUMAN` | `APPROVED` | `REJECTED`) dan jejak langkah eksekusi transparan.
+5. **`bank_reviews`**: Status verifikasi analis bank atas UMKM yang menyalakan `bank_consent` (`status` [`MENUNGGU_REVIEW` | `DISETUJUI_BANK` | `PERLU_REVISI` | `DITOLAK_BANK`], `reviewed_plafon`, `reviewed_tenor`, `reviewer_note`, `reviewed_by`).
+6. **`user_activity_logs`**, **`ai_invocation_logs`**, & **`system_error_logs`**: Pencatatan aktivitas nyata pengguna lintas peran, telemetri pemanggilan LLM/fallback, dan log error server untuk observabilitas sistem.
 
-### SQL Stored Functions
-1. `fn_calculate_kur_installment(plafon NUMERIC, tenor_months INT, annual_rate NUMERIC DEFAULT 6.0)`
-   - Menghitung angsuran bulanan tetap dengan rumus anuitas standar KUR.
-2. `fn_evaluate_kur_readiness(p_umkm_id INT, p_plafon NUMERIC, p_tenor INT)`
-   - Mengagregasi `transactions` (memisahkan `INCOME`, `EXPENSE`, dan `PRIVE`), menghitung laba bersih bulanan, rasio *prive*, DSR (%), skor kesiapan `0–100` (berdasarkan konsistensi pencatatan, margin usaha, DSR, dan kebersihan dari *prive* yang belum diklarifikasi), serta rekomendasi plafon & tenor aman (target DSR ≤ 35%).
+### Stored Functions PostgreSQL
+- `fn_calculate_kur_installment(p_plafon, p_tenor_months, p_annual_rate)`
+- `fn_evaluate_kur_readiness(p_umkm_id, p_plafon, p_tenor)` (mengembalikan metrik kas, laba, DSR, skor total, rincian 4 sub-skor, rekomendasi plafon/tenor, dan estimasi PPh Final tahunan)
+- `fn_pembina_aggregate_stats()` (statistik agregat ekosistem, rata-rata skor per kecamatan, dan tren UMKM aktif per bulan)
 
-### Seed Data Demo
-- 2 profil UMKM contoh dengan sektor berbeda (**Dapur Katering Ibu Sari** — 15 transaksi termasuk 4 *flagged*, dan **Toko Sembako Berkah Jaya** — 9 transaksi termasuk 2 *flagged*; total 24 transaksi) agar alur deteksi agen dan kenaikan skor pasca-reklasifikasi langsung terlihat saat demo, ditambah fitur pembuatan profil usaha baru oleh pengguna (`POST /api/umkm`).
-
----
-
-## 4. Alur Agen & Human-in-the-Loop (HITL)
-
-```text
-Input Teks Natural
-   -> POST /api/transactions/parse (Groq / Rule Fallback)
-   -> Simpan transaksi ke PostgreSQL
-
-Trigger Audit KUR
-   -> POST /api/agent/audit
-   -> kurOrchestrator.js:
-        1. Jalankan SQL fn_evaluate_kur_readiness() & ambil transaksi flagged/prive
-        2. Minta narasi analisis ke Groq (dengan timeout + ruleFallback)
-        3. Simpan proposal ke kur_audit_proposals dengan status = PENDING_HUMAN
-        4. Catat seluruh langkah ke agent_audit_logs
-        5. BERHENTI (tidak boleh auto-approve)
-
-Intervensi Pemilik Usaha (Human-in-the-Loop)
-   -> Reklasifikasi transaksi meragukan (PATCH /api/transactions/:id)
-   -> Opsional ubah target plafon/tenor
-   -> Klik "Setujui Dossier KUR" -> POST /api/agent/approve/:id
-   -> SQL menghitung ulang skor & DSR terbaru -> Status berubah ke APPROVED
-   -> Ringkasan Dossier Siap-Bank otomatis terbuka
-```
+### 8 Akun Seed Demo (`seed.sql`, password: `siagakur123`)
+- **5 Akun `UMKM_OWNER`:**
+  1. `sari.katering@siagakur.id` : **Dapur Katering Ibu Sari** (Kec. Coblong, 15 transaksi, 4 *flagged*, demo utama HITL)
+  2. `rahmat.sembako@siagakur.id` : **Toko Sembako Berkah Jaya** (Kec. Buahbatu, 9 transaksi, `bank_consent = TRUE`, Dossier `APPROVED` & status Bank `DISETUJUI_BANK`)
+  3. `rina.batik@siagakur.id` : **Galeri Tenun & Batik Priangan** (Kec. Lengkong, 12 transaksi omzet menengah-atas untuk uji laporan laba rugi & ambang PPh Final Rp 500 juta/tahun)
+  4. `reza.kopi@siagakur.id` : **Kedai Kopi & Kudapan Braga** (Kec. Cicendo, 10 transaksi harian aktif dengan item *prive* yang perlu dirapikan)
+  5. `usaha.baru@siagakur.id` : **Warung Harian Mekar Baru** (Kec. Sukajadi, akun baru 3 transaksi kecil untuk uji kondisi awal *Belum Siap*)
+- **1 Akun `PEMBINA_UMKM`:** `pembina@siagakur.id` (Dinas Koperasi & Usaha Kecil)
+- **1 Akun `BANK_ANALYST`:** `analis.bank@siagakur.id` (Unit Analis KUR Mitra Perbankan)
+- **1 Akun `SUPER_ADMIN`:** `admin@siagakur.id` (Administrator Sistem SiagaKur)
 
 ---
 
-## 5. Kontrak Endpoint API Inti
+## 4. Kontrak Endpoint API Modular
 
-| Method | Endpoint | Fungsi |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Cek status server & koneksi database PostgreSQL |
-| `GET` | `/api/umkm` | Daftar seluruh profil usaha UMKM |
-| `POST` | `/api/umkm` | Buat profil usaha UMKM baru |
-| `GET` | `/api/umkm/:id/summary` | Profil UMKM, ringkasan kas/laba/prive, dan simulasi KUR terkini |
-| `GET` | `/api/transactions` | Daftar transaksi beserta status flag & sumber parsing |
-| `POST` | `/api/transactions/parse` | Parse teks natural menjadi draft transaksi (`source`: `GROQ` / `RULE_FALLBACK`) |
-| `POST` | `/api/transactions` | Simpan transaksi hasil parsing ke database |
-| `PATCH` | `/api/transactions/:id` | Reklasifikasi kategori/tipe transaksi oleh pemilik usaha |
-| `POST` | `/api/agent/audit` | Jalankan `kurOrchestrator` -> hasilkan proposal `PENDING_HUMAN` + audit logs |
-| `POST` | `/api/agent/approve/:id` | Persetujuan manusia -> re-evaluasi SQL -> status `APPROVED` -> buka dossier |
+- **Publik & Kesehatan:** `GET /api/health`, `GET /api/public/stats`
+- **Autentikasi:** `POST /api/auth/login`, `POST /api/auth/register`, `GET /api/auth/me`, `GET /api/auth/demo-accounts`
+- **Workspace UMKM & HITL:** `GET /api/umkm`, `POST /api/umkm`, `GET /api/umkm/:id/summary`, `PATCH /api/umkm/:id/settings`, `GET /api/transactions`, `POST /api/transactions/parse`, `POST /api/transactions`, `PATCH /api/transactions/:id`, `POST /api/agent/audit`, `GET /api/agent/proposals`, `POST /api/agent/approve/:id`
+- **Portal Pembina UMKM:** `GET /api/pembina/aggregate`, `GET /api/pembina/priorities`, `GET /api/pembina/activities`
+- **Portal Mitra Bank:** `GET /api/bank/submissions`, `PATCH /api/bank/submissions/:umkmId/review`
+- **Portal Super Admin:** `GET /api/admin/users`, `PATCH /api/admin/users/:id/role`, `GET /api/admin/system`
 
 ---
 
-## 6. Desain Frontend (1 Workspace Utama)
+## 5. Milestone & 4 Berkas Pengumpulan PADECO 2026
 
-Seluruh alur berada dalam **1 workspace utama** yang bersih dan responsif tanpa perpindahan halaman berlebihan, dilengkapi **Profile Context & Switcher Bar** (penanda `Profil Contoh Aktif` / `Profil Usaha Anda`, dropdown pemilih profil, serta modal `+ Profil Usaha Baru`):
-
-1. **Panel Pembukuan Cepat**
-   - Input teks natural + contoh cepat sekali klik yang adaptif per sektor usaha (`"Jual katering 1.2jt"`, `"Jual paket sembako harian 1.5jt"`, `"Ambil 200rb buat pulsa pribadi"`).
-   - Preview hasil parsing secara langsung + indikator badge sumber (`GROQ` vs `RULE_FALLBACK`).
-   - Tabel riwayat transaksi dengan penanda transaksi *prive*/anomali.
-2. **Panel Agent Pipeline & Human-in-the-Loop**
-   - Visualisasi langkah eksekusi agen (dari `agent_audit_logs`).
-   - Daftar transaksi meragukan yang ditandai agen beserta alasan.
-   - Aksi pemilik usaha: **Reklasifikasi**, **Ubah Plafon/Tenor**, dan **Setujui Dossier KUR**.
-3. **Panel Simulasi & Skor KUR**
-   - Gauge/indikator Skor Kesiapan KUR (`0–100`), DSR (`%`), estimasi angsuran bulanan, serta rekomendasi plafon & tenor.
-   - **Dossier Siap-Bank** (ringkasan keuangan, rasio, dan narasi evaluasi) yang terkunci saat `PENDING_HUMAN` dan otomatis terbuka ketika status `APPROVED`.
-
----
-
-## 7. Milestone & Deliverable PADECO 2026
-
-Seluruh pengerjaan kode dilaksanakan pada masa lomba **17–23 Desember 2026**:
-
-- **17 Des 2026:** Inisialisasi kode repo bersih, scaffolding `client/` & `server/`, `schema.sql` + SQL Stored Functions + seed data, `groqClient.js` + `ruleFallback.js` + `kurOrchestrator.js`, integrasi 1 Workspace Utama, serta penyempurnaan multi-profil UMKM.
-- **18–21 Des 2026:** Uji menyeluruh mode `RULE_FALLBACK` & `GROQ`, verifikasi end-to-end HITL (`PENDING_HUMAN -> APPROVED`) pada desktop & mobile, serta finalisasi tampilan dan performa.
-- **22–23 Des 2026:** Migrasi DB ke PostgreSQL cloud (Neon), deploy backend (Render/Railway) & frontend (Vercel), melengkapi tautan di `README.md`, dan merekam **Video Demo (3–5 menit)**.
-
-### 4 Berkas Pengumpulan Wajib PADECO 2026
+Seluruh kode dikembangkan pada masa pengerjaan lomba **17-23 Desember 2026**, dengan 4 berkas pengumpulan:
 1. **Repository GitHub Publik** (`https://github.com/ererew/siagakur`)
-2. **Link Live Deployment** (Vercel + Render/Railway + Neon)
+2. **Link Live Deployment** (Vercel + Render/Railway + Neon PostgreSQL)
 3. **README Cara Pakai** (`README.md`)
-4. **Video Demo (3–5 Menit)**
+4. **Video Demo (3-5 Menit)**

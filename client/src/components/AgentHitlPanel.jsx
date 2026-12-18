@@ -90,7 +90,7 @@ export default function AgentHitlPanel({
   const pipelineStages = [
     {
       id: 'SQL_EVALUATION',
-      label: 'Evaluasi SQL Deterministik',
+      label: 'Evaluasi Arus Kas',
       done: Boolean(latestProposal),
     },
     {
@@ -100,12 +100,12 @@ export default function AgentHitlPanel({
     },
     {
       id: 'NARRATIVE_GENERATION',
-      label: latestProposal ? `Narasi via ${latestProposal.narrative_source}` : 'Narasi Evaluasi',
+      label: 'Ringkasan Evaluasi',
       done: Boolean(latestProposal),
     },
     {
       id: 'PENDING_HUMAN',
-      label: 'Gerbang Persetujuan Pemilik',
+      label: 'Persetujuan Pemilik',
       active: isPendingHuman,
       done: isApproved,
     },
@@ -176,10 +176,10 @@ export default function AgentHitlPanel({
             id="heading-hitl"
             className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]"
           >
-            Audit Agen dan Persetujuan Pemilik (HITL)
+            Audit Kelayakan dan Persetujuan Pemilik
           </h2>
           <p className="mt-1 text-[15px] text-[#5A6475]">
-            Agen menghitung metrik lewat SQL, menandai transaksi meragukan, dan berhenti di PENDING_HUMAN sampai Anda menyetujuinya.
+            Sistem menandai transaksi meragukan dan menunggu konfirmasi Anda sebelum membuka dossier bank.
           </p>
         </div>
 
@@ -235,7 +235,7 @@ export default function AgentHitlPanel({
       {/* Alur Status PENDING_HUMAN -> APPROVED */}
       <div className="mt-6 border-t border-[#0B1220]/8 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-[16px] font-semibold text-[#0B1220]">Alur Status Audit Agen</h3>
+          <h3 className="text-[16px] font-semibold text-[#0B1220]">Tahapan Persetujuan Berkas</h3>
           {latestProposal ? (
             <span
               className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${
@@ -243,11 +243,11 @@ export default function AgentHitlPanel({
                   .badgeClass
               }`}
             >
-              {latestProposal.status}
+              {(PROPOSAL_STATUS_META[latestProposal.status] || PROPOSAL_STATUS_META.PENDING_HUMAN).shortLabel}
             </span>
           ) : (
             <span className="inline-flex h-7 items-center rounded-full bg-[#EEF2F8] px-3 text-[13px] font-medium text-[#5A6475]">
-              BELUM DIAUDIT
+              Belum Diaudit
             </span>
           )}
         </div>
@@ -266,7 +266,7 @@ export default function AgentHitlPanel({
             } else if (stage.active) {
               cardClass = 'border-[#1257E3] bg-[#DCEBFD]/65 text-[#1257E3]';
               discClass = 'bg-[#1257E3] text-[#FFFFFF]';
-              stateText = 'PENDING_HUMAN';
+              stateText = 'Menunggu Anda';
             }
 
             return (
@@ -401,14 +401,14 @@ export default function AgentHitlPanel({
 
         {!latestProposal ? (
           <div className="mt-3 rounded-[14px] bg-[#EEF2F8] p-5 text-[14px] text-[#5A6475]">
-            Belum ada proposal audit. Klik tombol <strong className="text-[#0B1220]">Jalankan Audit KUR</strong> di atas untuk membuat proposal baru pada status <span className="font-semibold text-[#1257E3]">PENDING_HUMAN</span>.
+            Belum ada proposal audit. Klik <strong className="text-[#0B1220]">Jalankan Audit KUR</strong> di atas untuk memulai pemeriksaan berkas.
           </div>
         ) : (
           <div className="mt-3 space-y-5">
             <div className="rounded-[14px] bg-[#EEF2F8] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[13px] font-medium text-[#5A6475]">
-                  Proposal #{latestProposal.id} | Dibuat {formatDateTimeId(latestProposal.created_at)}
+                  Proposal #{latestProposal.id} | {formatDateTimeId(latestProposal.created_at)}
                 </span>
                 <span
                   className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${
@@ -416,13 +416,22 @@ export default function AgentHitlPanel({
                       .badgeClass
                   }`}
                 >
-                  Narasi: {latestProposal.narrative_source}
+                  {(SOURCE_META[latestProposal.narrative_source] || SOURCE_META.RULE_FALLBACK).label}
                 </span>
               </div>
 
               <p className="mt-3 text-[15px] leading-[1.55] text-[#0B1220]">
                 {latestProposal.ai_narrative}
               </p>
+
+              <details className="mt-3 text-[12px] text-[#5A6475]">
+                <summary className="inline-flex items-center font-medium text-[#5A6475] hover:text-[#0B1220]">
+                  Detail Teknis Proposal
+                </summary>
+                <p className="mt-1.5 rounded-[10px] bg-[#FFFFFF] px-3 py-2 text-[#5A6475]">
+                  Status sistem: {latestProposal.status} | Sumber ringkasan: {latestProposal.narrative_source}
+                </p>
+              </details>
 
               {isPendingHuman && (
                 <div className="mt-5 border-t border-[#0B1220]/8 pt-4">
@@ -469,7 +478,7 @@ export default function AgentHitlPanel({
 
                   <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-[13px] text-[#5A6475]">
-                      Persetujuan menghitung ulang skor dan DSR di PostgreSQL lalu membuka Dossier Siap-Bank.
+                      Persetujuan Anda memperbarui skor terbaru dan langsung membuka Dossier Siap-Bank.
                     </p>
                     <button
                       type="button"
@@ -496,16 +505,17 @@ export default function AgentHitlPanel({
               )}
             </div>
 
-            {/* Jejak agent_audit_logs dalam pola Clearday Accordion */}
-            <div>
-              <h4 className="text-[14px] font-medium text-[#5A6475]">
-                Jejak Audit Agen ({auditLogs.length} langkah)
-              </h4>
+            {/* Jejak agent_audit_logs dalam accordion Detail Teknis */}
+            <details className="rounded-[18px] bg-[#EEF2F8] p-3">
+              <summary className="flex min-h-[40px] items-center justify-between px-2 text-[14px] font-medium text-[#0B1220]">
+                <span>Detail Teknis & Jejak Audit ({auditLogs.length} langkah)</span>
+                <span className="text-[12px] text-[#5A6475]">Buka rincian</span>
+              </summary>
 
               {auditLogs.length === 0 ? (
-                <p className="mt-2 text-[13px] text-[#5A6475]">Belum ada log eksekusi agen.</p>
+                <p className="px-2 pb-2 pt-1 text-[13px] text-[#5A6475]">Belum ada log eksekusi.</p>
               ) : (
-                <ol className="mt-2.5 space-y-2 rounded-[20px] bg-[#EEF2F8] p-2">
+                <ol className="mt-2 space-y-2">
                   {auditLogs.map((log, index) => {
                     const sourceMeta = SOURCE_META[log.source] || SOURCE_META.SYSTEM;
                     const isExpanded = expandedLogId === log.id;
@@ -624,7 +634,7 @@ export default function AgentHitlPanel({
                   })}
                 </ol>
               )}
-            </div>
+            </details>
           </div>
         )}
       </div>

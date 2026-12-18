@@ -18,20 +18,31 @@ async function setupDatabase() {
   if (shouldReset) {
     console.log('[SiagaKur DB] Resetting existing tables...');
     await pool.query(
-      'TRUNCATE agent_audit_logs, kur_audit_proposals, transactions, umkm_profiles RESTART IDENTITY CASCADE'
+      `TRUNCATE
+         system_error_logs,
+         ai_invocation_logs,
+         user_activity_logs,
+         bank_reviews,
+         agent_audit_logs,
+         kur_audit_proposals,
+         transactions,
+         umkm_profiles,
+         users
+       RESTART IDENTITY CASCADE`
     );
   }
 
   console.log('[SiagaKur DB] Applying seed data...');
   await pool.query(seedSql);
 
+  const userCount = await pool.query('SELECT COUNT(*)::INT AS count FROM users');
   const profileCount = await pool.query('SELECT COUNT(*)::INT AS count FROM umkm_profiles');
   const txCount = await pool.query('SELECT COUNT(*)::INT AS count FROM transactions');
   const proposalCount = await pool.query('SELECT COUNT(*)::INT AS count FROM kur_audit_proposals');
-  const logCount = await pool.query('SELECT COUNT(*)::INT AS count FROM agent_audit_logs');
+  const reviewCount = await pool.query('SELECT COUNT(*)::INT AS count FROM bank_reviews');
 
   console.log(
-    `[SiagaKur DB] Ready. Profiles: ${profileCount.rows[0].count}, Transactions: ${txCount.rows[0].count}, Proposals: ${proposalCount.rows[0].count}, AuditLogs: ${logCount.rows[0].count}`
+    `[SiagaKur DB] Ready. Users: ${userCount.rows[0].count}, Profiles: ${profileCount.rows[0].count}, Transactions: ${txCount.rows[0].count}, Proposals: ${proposalCount.rows[0].count}, BankReviews: ${reviewCount.rows[0].count}`
   );
 }
 
