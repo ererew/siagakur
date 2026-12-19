@@ -7,6 +7,34 @@ import { ROLE_META } from '../utils/formatters.js';
 const DISTRICTS = ['Coblong', 'Buahbatu', 'Lengkong', 'Cicendo', 'Sukajadi'];
 const TENORS = [12, 18, 24, 36, 48, 60];
 
+const UMKM_SCENARIO_META = {
+  'sari.katering@siagakur.id': {
+    order: 1,
+    badge: 'Mulai Cepat',
+    badgeClass: 'bg-[#1257E3] text-[#FFFFFF]',
+  },
+  'rahmat.sembako@siagakur.id': {
+    order: 2,
+    badge: 'Siap Cetak PDF',
+    badgeClass: 'bg-[#DFF5E4] text-[#176B39]',
+  },
+  'rina.batik@siagakur.id': {
+    order: 3,
+    badge: 'Uji Pajak PPh',
+    badgeClass: 'bg-[#DCEBFD] text-[#0E46BD]',
+  },
+  'reza.kopi@siagakur.id': {
+    order: 4,
+    badge: 'Perlu Tinjauan',
+    badgeClass: 'bg-[#FEF3C7] text-[#853A0A]',
+  },
+  'usaha.baru@siagakur.id': {
+    order: 5,
+    badge: 'Usaha Baru',
+    badgeClass: 'bg-[#EEF2F8] text-[#5A6475]',
+  },
+};
+
 export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
   const { user, login, register } = useAuth();
   const [mode, setMode] = useState(initialMode);
@@ -400,10 +428,19 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
             <div className="mt-5 space-y-2.5">
               {demoAccounts
                 .filter((a) => a.role === 'UMKM_OWNER')
+                .sort((a, b) => {
+                  const orderA = UMKM_SCENARIO_META[a.email]?.order ?? 99;
+                  const orderB = UMKM_SCENARIO_META[b.email]?.order ?? 99;
+                  return orderA - orderB;
+                })
                 .map((acc) => {
                   const isBusy = quickLoadingEmail === acc.email;
                   const isCurrent = user?.email === acc.email;
                   const isDefaultStarter = acc.email === 'sari.katering@siagakur.id';
+                  const scenarioMeta = UMKM_SCENARIO_META[acc.email] || {
+                    badge: 'Profil UMKM',
+                    badgeClass: 'bg-[#EEF2F8] text-[#5A6475]',
+                  };
                   return (
                     <div
                       key={acc.email}
@@ -418,11 +455,11 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                           <p className="text-[14px] font-semibold text-[#0B1220]">
                             {acc.business_name || acc.organization_name || acc.full_name}
                           </p>
-                          {isDefaultStarter && (
-                            <span className="inline-flex h-5 items-center rounded-full bg-[#1257E3] px-2 text-[11px] font-semibold text-[#FFFFFF]">
-                              Mulai Cepat
-                            </span>
-                          )}
+                          <span
+                            className={`inline-flex h-5 items-center rounded-full px-2.5 text-[11px] font-semibold ${scenarioMeta.badgeClass}`}
+                          >
+                            {scenarioMeta.badge}
+                          </span>
                         </div>
                         <p className="mt-0.5 text-[12px] text-[#5A6475]">
                           <span>Email: </span>

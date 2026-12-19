@@ -185,7 +185,7 @@ export async function getCurrentSession(userId) {
 
 const DEMO_ACCOUNT_HINTS = {
   'sari.katering@siagakur.id': 'Profil utama uji coba: 15 transaksi, 4 transaksi pribadi/perlu ditinjau sebelum persetujuan berkas.',
-  'rahmat.sembako@siagakur.id': 'Sudah menyalakan Bank Consent dan disetujui analis bank (DISETUJUI_BANK)',
+  'rahmat.sembako@siagakur.id': 'Sudah menyalakan izin akses bank dan berkas disetujui analis bank.',
   'rina.batik@siagakur.id': 'Omzet tahunan di atas Rp 500 juta untuk uji estimasi PPh Final UMKM 0,5%',
   'reza.kopi@siagakur.id': 'Kedai aktif harian dengan 3 transaksi prive yang perlu pendampingan',
   'usaha.baru@siagakur.id': 'Akun baru daftar dengan 2 transaksi awal (uji tampilan Belum Siap)',
