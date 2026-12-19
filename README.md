@@ -13,7 +13,7 @@ Aplikasi web pembukuan bahasa alami, evaluasi kelayakan **Kredit Usaha Rakyat (K
 | **Nama Proyek** | **SiagaKur** |
 | **Pembuat** | **Muhammad Reyhan Fachrurozi** dan **Dzikra Zaidan** |
 | **Repositori GitHub** | https://github.com/ererew/siagakur |
-| **Link Live Deployment** | `[Isi tautan Vercel produksi setelah deployment selesai]` |
+| **Link Live Deployment** | https://siagakur.vercel.app |
 | **Video Demo (3-5 Menit)** | `[Isi tautan YouTube / Google Drive setelah perekaman selesai]` |
 
 ---
