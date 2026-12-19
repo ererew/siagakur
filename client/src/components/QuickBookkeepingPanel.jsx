@@ -347,9 +347,9 @@ export default function QuickBookkeepingPanel({
                 }}
                 className="mt-2 h-12 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-4 text-[15px] text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
               >
-                <option value="INCOME">Pemasukan (INCOME)</option>
-                <option value="EXPENSE">Beban Usaha (EXPENSE)</option>
-                <option value="PRIVE">Prive Pribadi (PRIVE)</option>
+                <option value="INCOME">Pemasukan Usaha</option>
+                <option value="EXPENSE">Beban Operasional Usaha</option>
+                <option value="PRIVE">Pengeluaran Pribadi (Prive)</option>
               </select>
             </div>
 
@@ -522,7 +522,7 @@ export default function QuickBookkeepingPanel({
                           onClick={onJumpToReview}
                           className="inline-flex min-h-[44px] items-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#1B2740]"
                         >
-                          Tinjau di Panel HITL
+                          Tinjau Persetujuan
                         </button>
                       </div>
                     )}

@@ -40,7 +40,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         const res = await getDemoAccounts();
         if (active) setDemoAccounts(res.accounts || []);
       } catch (err) {
-        if (active) setDemoError(err.message || 'Gagal memuat daftar akun demo.');
+        if (active) setDemoError(err.message || 'Gagal memuat daftar profil UMKM contoh.');
       } finally {
         if (active) setDemoLoading(false);
       }
@@ -99,7 +99,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
       );
       navigateTo(defaultHomeForRole(session.user.role));
     } catch (err) {
-      setError(err.message || 'Gagal masuk menggunakan akun demo.');
+      setError(err.message || 'Gagal masuk ke profil usaha contoh.');
     } finally {
       setQuickLoadingEmail('');
     }

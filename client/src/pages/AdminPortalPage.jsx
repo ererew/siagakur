@@ -6,7 +6,7 @@ import {
 } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
-import { ROLE_META, formatRelativeTimeId } from '../utils/formatters.js';
+import { ROLE_META, SOURCE_META, formatRelativeTimeId } from '../utils/formatters.js';
 
 function getAdminView(pathname) {
   if (pathname === '/admin/pengguna') return 'PENGGUNA';
@@ -16,8 +16,8 @@ function getAdminView(pathname) {
 
 const FEATURE_LABELS = {
   parse_transaction: 'Parser Teks Transaksi Harian',
-  audit_narrative_pending: 'Narasi Evaluasi Awal (PENDING_HUMAN)',
-  audit_narrative_approved: 'Narasi Final Dossier (APPROVED)',
+  audit_narrative_pending: 'Narasi Evaluasi Awal',
+  audit_narrative_approved: 'Narasi Final Dossier',
 };
 
 const PORTAL_SHORTCUTS = [
@@ -121,7 +121,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             to="/masuk"
             className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
           >
-            Masuk dengan Akun Demo Super Admin
+            Masuk Akun
           </AppLink>
         </div>
       </main>
@@ -188,7 +188,9 @@ export default function AdminPortalPage({ pathname, onNotify }) {
               {systemData.metrics.total_users} akun terdaftar ({systemData.metrics.total_umkm} profil UMKM,{' '}
               {systemData.metrics.total_transactions} transaksi), ukuran database{' '}
               <strong>{systemData.metrics.db_size_pretty}</strong>, mode parser aktif:{' '}
-              <strong>{systemData.metrics.ai_active_mode}</strong>, dan{' '}
+              <strong>
+                {(SOURCE_META[systemData.metrics.ai_active_mode] || SOURCE_META.RULE_FALLBACK).label}
+              </strong>, dan{' '}
               <strong>{systemData.recent_errors.length}</strong> error server tercatat.
             </p>
           </div>
@@ -333,7 +335,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                             {FEATURE_LABELS[item.feature_key] || item.feature_key}
                           </span>
                           <span className="tabular-nums text-[#5A6475]">
-                            {item.groq_count} GROQ | {item.fallback_count} Fallback (rata-rata{' '}
+                            {item.groq_count} AI Aktif | {item.fallback_count} Mode Otomatis (rata-rata{' '}
                             {item.avg_latency_ms}ms)
                           </span>
                         </div>

@@ -35,3 +35,6 @@ Thumbs.db
 .vercel
 client/.vercel
 server/.vercel
+
+# Local credential notes (never commit to Git)
+AKUN_DEMO_SIAGAKUR.txt

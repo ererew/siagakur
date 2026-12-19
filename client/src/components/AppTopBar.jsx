@@ -221,7 +221,7 @@ export default function AppTopBar({ pathname, hash }) {
                   to="/masuk"
                   className="clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8]"
                 >
-                  Masuk / Demo 4 Peran
+                  Masuk Akun
                 </AppLink>
                 <AppLink
                   to="/daftar"
@@ -312,7 +312,7 @@ export default function AppTopBar({ pathname, hash }) {
                           to="/masuk"
                           className="flex min-h-[44px] items-center rounded-[12px] px-3 text-[14px] font-medium text-[#1257E3] hover:bg-[#DCEBFD]/60"
                         >
-                          Ganti Akun / Peran Demo
+                          Ganti Akun
                         </AppLink>
                         <button
                           type="button"
@@ -451,7 +451,7 @@ export default function AppTopBar({ pathname, hash }) {
                     onClick={() => setMenuOpen(false)}
                     className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#DCEBFD] px-6 text-[15px] font-medium text-[#1257E3]"
                   >
-                    Ganti Akun / Peran Demo
+                    Ganti Akun
                   </AppLink>
                   <button
                     type="button"

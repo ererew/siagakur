@@ -106,7 +106,7 @@ export default function PembinaPortalPage({ pathname }) {
             to="/masuk"
             className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
           >
-            Masuk dengan Akun Demo Pembina
+            Masuk Akun
           </AppLink>
         </div>
       </main>

@@ -113,7 +113,7 @@ export default function BankPortalPage({ onNotify }) {
             to="/masuk"
             className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
           >
-            Masuk dengan Akun Demo Mitra Bank
+            Masuk Akun
           </AppLink>
         </div>
       </main>
@@ -237,7 +237,7 @@ export default function BankPortalPage({ onNotify }) {
                             <span className="font-semibold tabular-nums text-[#0B1220]">
                               {sub.readiness_score}/100
                             </span>
-                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${gMeta.lightBadgeClass}`}>
+                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium tabular-nums ${gMeta.lightBadgeClass}`}>
                               DSR {formatPercent(sub.dsr_percent)}
                             </span>
                           </div>
@@ -367,7 +367,7 @@ export default function BankPortalPage({ onNotify }) {
                 </p>
                 <p className="mt-1 leading-relaxed text-[#5A6475]">
                   {selected.dossier_narrative ||
-                    'Pemilik usaha telah menyalakan izin akses bank, namun belum menuntaskan persetujuan akhir Dossier HITL.'}
+                    'Pemilik usaha telah menyalakan izin akses bank, namun belum menuntaskan persetujuan akhir Dossier pemilik usaha.'}
                 </p>
               </div>
 

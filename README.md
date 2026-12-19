@@ -13,14 +13,19 @@ Aplikasi web pembukuan bahasa alami, evaluasi kelayakan **Kredit Usaha Rakyat (K
 | **Nama Proyek** | **SiagaKur** |
 | **Pembuat** | **Muhammad Reyhan Fachrurozi** dan **Dzikra Zaidan** |
 | **Repositori GitHub** | https://github.com/ererew/siagakur |
-| **Link Live Deployment** | https://siagakur.vercel.app |
+| **Link Live Deployment (Frontend)** | https://siagakur.vercel.app |
+| **Backend API Live (Health)** | https://siagakur-api.vercel.app/api/health |
+| **Database Produksi** | Neon PostgreSQL (`summer-heart-72607811`, `aws-ap-southeast-1`) |
 | **Video Demo (3-5 Menit)** | `[Isi tautan YouTube / Google Drive setelah perekaman selesai]` |
 
 ---
 
-## Cara Pakai Cepat & 8 Akun Demo (4 Peran)
+## Cara Pakai Cepat & Akun Demo Juri (4 Peran)
 
-Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:5173`), lalu masuk ke halaman **`/masuk`**. Anda dapat menekan tombol **Masuk Cepat (1 Klik)** pada panel akun demo atau login manual menggunakan kata sandi **`siagakur123`** untuk semua akun di bawah ini:
+Buka aplikasi melalui **Link Live Deployment** (`https://siagakur.vercel.app`) atau lokal (`http://localhost:5173`), lalu masuk ke halaman **`/masuk`**.
+
+- **Masuk Mode Cepat UMKM (1 Klik):** Panel **Masuk Mode Cepat UMKM** di `/masuk` **hanya menampilkan 5 akun Pemilik UMKM** (tanpa memajang kata sandi di layar UI) agar tampilan publik tetap berfokus pada alur pemilik usaha.
+- **Login Mitra & Pengelola (Manual):** Untuk menguji portal **Pembina UMKM**, **Mitra Bank KUR**, dan **Super Admin**, silakan masuk secara manual melalui form **Email & Kata Sandi** di `/masuk` menggunakan email pada tabel di bawah dan kata sandi **`siagakur123`** (berlaku untuk seluruh 8 akun pengujian berikut):
 
 | Peran | Email | Usaha / Instansi | Fokus Skenario Pengujian |
 | :--- | :--- | :--- | :--- |
@@ -47,24 +52,26 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
 
 ```text
 +-------------------------------------------------------------------------+
-|        Frontend Clearday Multi-Portal (React 19 + Vite + Tailwind v4)   |
-|  Beranda (/) | Masuk & 8 Akun Demo (/masuk) | Workspace UMKM (/workspace)|
-|  Portal Pembina (/pembina*) | Mitra Bank (/bank) | Super Admin (/admin*)|
+|   Frontend Clearday Multi-Portal (Vercel: https://siagakur.vercel.app)  |
+|   React 19 + Vite + Tailwind v4 + Asisten Siaga + Cetak PDF Dossier KUR |
+|   Beranda (/) | Masuk & Mode Cepat UMKM (/masuk) | Workspace (/workspace)|
+|   Portal Pembina (/pembina*) | Mitra Bank (/bank) | Super Admin (/admin*)|
 +------------------------------------+------------------------------------+
                                      | REST API + Bearer JWT (/api/*)
                                      v
 +-------------------------------------------------------------------------+
-|                  Backend Express Modular + RBAC (server/)               |
-|  routes/ -> services/ -> agent/kurOrchestrator.js -> lib/{db,security}  |
+| Backend Express Modular + RBAC (Vercel: https://siagakur-api.vercel.app)|
+| routes/ -> services/ -> agent/kurOrchestrator.js -> lib/{db,security}   |
 +------------------+-------------------------------------+----------------+
                    |                                     |
                    v                                     v
 +-------------------------------------+  +--------------------------------+
-| PostgreSQL Stored Functions         |  | Groq API (5000ms AbortTimeout) |
-| - fn_calculate_kur_installment      |  | + Rule-Based Fallback          |
-| - fn_evaluate_kur_readiness         |  |   (ruleFallback.js)            |
-| - fn_pembina_aggregate_stats        |  | (Hanya Parse Teks & Narasi +   |
-| (100% Angka, Skor, DSR & PPh Final) |  |  Telemetri ai_invocation_logs) |
+| Neon PostgreSQL (aws-ap-southeast-1)|  | Groq API (5000ms AbortTimeout) |
+| Project: summer-heart-72607811      |  | + Rule-Based Fallback          |
+| - fn_calculate_kur_installment      |  |   (ruleFallback.js)            |
+| - fn_evaluate_kur_readiness         |  | (Hanya Parse Teks, Narasi &    |
+| - fn_pembina_aggregate_stats        |  |  Asisten Siaga + Telemetri AI) |
+| (100% Angka, Skor, DSR & PPh Final) |  |                                |
 +-------------------------------------+  +--------------------------------+
 ```
 
@@ -83,7 +90,12 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
 1. **Input Kas & Deteksi Prive:** Pengguna mencatat transaksi bahasa alami (`POST /api/transactions/parse` -> `POST /api/transactions`). Indikasi *prive* atau transfer ambigu otomatis ditandai `is_flagged = TRUE`.
 2. **Audit Agen Berhenti di `PENDING_HUMAN`:** Tombol **Jalankan Audit KUR** (`POST /api/agent/audit`) mengeksekusi `fn_evaluate_kur_readiness()`, memeriksa anomali, menyusun narasi, mencatat ke `agent_audit_logs`, dan **wajib berhenti di `PENDING_HUMAN`** (tanpa *auto-approve*).
 3. **Verifikasi & Persetujuan Pemilik (`APPROVED`):** Pemilik meninjau/mereklasifikasi transaksi meragukan (`PATCH /api/transactions/:id`), lalu menekan **Setujui Dossier KUR** (`POST /api/agent/approve/:id`) yang memicu kalkulasi ulang SQL dan membuka **Dossier KUR Siap-Bank**.
-4. **Bank Consent & Verifikasi Analis Bank:** Saat pemilik menyalakan saklar **Bank Consent** (`PATCH /api/umkm/:id/settings`), barulah profil kelayakan & Dossier muncul di **Portal Mitra Bank** (`GET /api/bank/submissions`) untuk diberi keputusan verifikasi (`PATCH /api/bank/submissions/:umkmId/review`).
+4. **Cetak PDF Paket Dokumen Pengajuan KUR (A4 Multi-Halaman):** Setelah Dossier terbuka, pemilik usaha dapat mencetak atau menyimpan **Paket Dokumen Pengajuan KUR** (`client/src/components/BankDossierCard.jsx`) yang mencakup:
+   - **ID Ringkasan unik** berformat `SK-KUR-YYYY-XXXX` beserta stempel tanggal cetak.
+   - Pemisahan tegas antara **Status Verifikasi Dokumen** (*Disetujui Pemilik Usaha* beserta waktu persetujuan) dan **Status Kelayakan Kapasitas** (*Layak / Perlu Evaluasi Ulang / Belum Memenuhi Ambang DSR*).
+   - Ringkasan profil, legalitas (`NIB`, `P-IRT`, `Halal`), arus kas terpisah dari *prive*, simulasi angsuran/DSR, serta **Lampiran Tabel Rincian Transaksi Tercatat** multi-halaman dengan header tabel berulang (`thead`).
+   - Blok persetujuan pemilik dan **Catatan Keterbukaan / Disclaimer** eksplisit bahwa dokumen adalah evaluasi mandiri SiagaKur, bukan keputusan kredit resmi bank penyalur KUR maupun pengesahan/sertifikasi resmi OJK.
+5. **Bank Consent & Verifikasi Analis Bank:** Saat pemilik menyalakan saklar **Bank Consent** (`PATCH /api/umkm/:id/settings`), barulah profil kelayakan & Dossier muncul di **Portal Mitra Bank** (`GET /api/bank/submissions`) untuk diberi keputusan verifikasi (`PATCH /api/bank/submissions/:umkmId/review`).
 
 ---
 
@@ -91,7 +103,7 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
 
 - **Frontend (`client/`):** React 19, Vite 6, Tailwind CSS v4, GSAP, Motion, Rough Notation
 - **Backend (`server/`):** Node.js 20+ (ESM, built-in `node:crypto` `scrypt` + HMAC-SHA256 JWT), Express 4, `pg`, `dotenv`, `cors`
-- **Database:** PostgreSQL 18 (lokal `siagakur_db`) / Neon PostgreSQL (produksi)
+- **Database:** PostgreSQL 18 (lokal `siagakur_db`) / Neon PostgreSQL produksi (`summer-heart-72607811`, region `aws-ap-southeast-1`)
 - **AI & Fallback:** Groq Chat Completions API (`llama-3.3-70b-versatile`) + `ruleFallback.js`
 
 ```text
@@ -101,19 +113,23 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
 ├── .env.example                     # Template environment variable backend/root
 ├── server/
 │   ├── package.json
+│   ├── vercel.json                  # Konfigurasi serverless rewrite untuk Vercel Backend API
+│   ├── api/
+│   │   └── index.js                 # Entry point serverless Express untuk Vercel
 │   ├── db/
-│   │   ├── schema.sql               # 9 tabel + Stored Functions deterministik KUR, Pajak & Agregat
+│   │   ├── schema.sql               # 10 tabel (termasuk assistant_messages) + Stored Functions deterministik
 │   │   ├── seed.sql                 # 8 akun (4 peran), 5 profil UMKM, 48 transaksi, proposal & review bank
 │   │   └── setup.js                 # Script setup & reset database (--reset)
 │   ├── scripts/
+│   │   ├── smokeCheck.js            # Uji smoke check produksi/lokal (termasuk mode --readonly)
 │   │   └── testAiModes.js           # Uji otomatis RULE_FALLBACK (kosong & timeout) + GROQ live
 │   └── src/
-│       ├── index.js                 # Entry point HTTP server
-│       ├── app.js                   # Express app, CORS multi-origin, optional/RBAC auth, routes
+│       ├── index.js                 # Entry point HTTP server lokal
+│       ├── app.js                   # Express app, security headers, CORS multi-origin, RBAC, routes
 │       ├── lib/                     # env.js, db.js, security.js (scrypt + JWT), authMiddleware.js, errorHandler.js
 │       ├── agent/                   # groqClient.js, ruleFallback.js, kurOrchestrator.js
 │       ├── services/                # authService, umkmService, transactionService, agentService,
-│       │                            # pembinaService, bankService, adminService, telemetryService
+│       │                            # assistantService, pembinaService, bankService, adminService, telemetryService
 │       └── routes/                  # health, public, auth, umkm, transaction, agent, pembina, bank, admin
 └── client/
     ├── package.json
@@ -127,7 +143,7 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
         ├── lib/router.js            # History API router ringan
         ├── utils/formatters.js      # Format Rupiah, persen, waktu relatif & metadata status
         ├── components/              # AppTopBar, QuickBookkeepingPanel, AgentHitlPanel,
-        │                            # KurSimulationPanel, BankDossierCard, WorkspaceSkeleton
+        │                            # KurSimulationPanel, BankDossierCard, SiagaAssistantWidget, WorkspaceSkeleton
         └── pages/                   # LandingPage, AuthPage, UmkmWorkspacePage,
                                      # PembinaPortalPage, BankPortalPage, AdminPortalPage
 ```
@@ -148,6 +164,7 @@ Buka aplikasi melalui **Link Live Deployment** atau lokal (`http://localhost:517
 | `PATCH` | `/api/umkm/:id/settings` | UMKM / Admin | Simpan profil, legalitas (`NIB`, `P-IRT`, `Halal`), & `bank_consent` |
 | `GET` / `POST` / `PATCH` | `/api/transactions*` | UMKM / Admin / Demo | Parse teks natural (`/parse`), simpan, dan reklasifikasi transaksi |
 | `POST` / `GET` | `/api/agent/*` | UMKM / Admin / Demo | Audit `PENDING_HUMAN` (`/audit`), daftar proposal, & persetujuan (`/approve/:id`) |
+| `GET` / `DELETE` / `POST` | `/api/agent/assistant/messages` & `/api/agent/assistant/ask` | UMKM / Admin | **Asisten Siaga:** muat/hapus riwayat percakapan (`assistant_messages`) & tanya kesiapan KUR berbasis angka SQL |
 | `GET` | `/api/pembina/aggregate` | Pembina / Bank / Admin | Persebaran skor kelayakan per kecamatan & tren UMKM aktif |
 | `GET` | `/api/pembina/priorities` | Pembina / Admin | Prioritas pendampingan UMKM binaan dengan filter kecamatan & status |
 | `GET` | `/api/pembina/activities` | Pembina / Admin | Monitoring aktivitas pengguna lintas peran |
@@ -226,14 +243,14 @@ npm run test:ai --prefix server
 
 ---
 
-## 7. Panduan Deployment Produksi (Neon + Render/Railway + Vercel)
+## 7. Panduan Deployment Produksi (Vercel Full-Stack + Neon PostgreSQL)
 
-Seluruh konfigurasi koneksi produksi (`pg` SSL otomatis untuk Neon/Render/Railway, `CLIENT_ORIGIN` multi-origin, rewrite SPA Vercel di `client/vercel.json`, serta Blueprint `render.yaml`) sudah disiapkan tanpa menyimpan kredensial asli di repositori.
+Deployment produksi aktif SiagaKur berjalan di **Vercel** untuk frontend (`client/` -> `https://siagakur.vercel.app`) dan backend Express Serverless (`server/` -> `https://siagakur-api.vercel.app`) yang terhubung ke **Neon PostgreSQL** (`summer-heart-72607811`, `aws-ap-southeast-1`). Seluruh konfigurasi produksi (`pg` SSL otomatis, security headers, `CLIENT_ORIGIN` multi-origin, `client/vercel.json`, `server/vercel.json`, `server/api/index.js`, serta opsi alternatif `render.yaml`) disiapkan tanpa menyimpan kredensial asli di repositori.
 
 ### 7.1. Migrasi Skema & Seed ke Neon PostgreSQL (PowerShell Windows)
 
-1. Buat proyek baru di [Neon](https://neon.tech/) dan salin connection string `DATABASE_URL` (pastikan berakhiran `?sslmode=require`).
-2. Dari folder root proyek di **PowerShell Windows**, jalankan migrasi skema, Stored Functions, dan seed awal ke database Neon:
+1. Buat proyek di [Neon](https://neon.tech/) (produksi aktif: proyek `summer-heart-72607811`, region `aws-ap-southeast-1`) dan salin connection string `DATABASE_URL` (pastikan berakhiran `?sslmode=require`).
+2. Dari folder root proyek di **PowerShell Windows**, jalankan migrasi 10 tabel, Stored Functions, dan seed awal ke database Neon:
    ```powershell
    $env:DATABASE_URL = "postgresql://<user>:<password>@<host>.neon.tech/<db>?sslmode=require"
    npm run db:setup --prefix server
@@ -241,63 +258,64 @@ Seluruh konfigurasi koneksi produksi (`pg` SSL otomatis untuk Neon/Render/Railwa
    ```
    *(Catatan: Jika ingin mengatur ulang database Neon ke kondisi seed awal yang bersih, ganti `db:setup` dengan `npm run db:reset --prefix server`. Jangan pernah menyimpan URL Neon berisi password ke dalam repositori Git.)*
 
-### 7.2. Deploy Backend `server/` di Render
+### 7.2. Deploy Backend `server/` di Vercel (Produksi Aktif)
 
-Gunakan file [`render.yaml`](./render.yaml) di root repositori (via **New -> Blueprint** di Render) atau buat **Web Service** secara manual dengan pengaturan berikut:
+Backend `server/` berjalan sebagai Vercel Serverless Express API melalui `server/api/index.js` dan rewrite `server/vercel.json`:
 
+- **Live URL Produksi:** `https://siagakur-api.vercel.app` (Health check: `https://siagakur-api.vercel.app/api/health`)
 - **Root Directory:** `server`
-- **Build Command:** `npm install`
-- **Start Command:** `npm start`
-- **Health Check Path:** `/api/health`
+- **Framework Preset:** `Other`
 
-Daftar Environment Variables yang diisi pada dashboard **Render -> Environment**:
+Daftar Environment Variables pada dashboard **Vercel (Backend) -> Settings -> Environment Variables**:
 
 | Variabel | Wajib | Nilai / Format yang Benar | Catatan |
 | :--- | :---: | :--- | :--- |
 | `NODE_ENV` | Wajib | `production` | Mengaktifkan SSL PostgreSQL dan mode produksi |
-| `DATABASE_URL` | Wajib | `postgresql://<user>:<pass>@<host>.neon.tech/<db>?sslmode=require` | Connection string dari Neon |
+| `DATABASE_URL` | Wajib | `postgresql://<user>:<pass>@<host>.neon.tech/<db>?sslmode=require` | Connection string dari Neon PostgreSQL |
 | `CLIENT_ORIGIN` | Wajib | `https://siagakur.vercel.app,http://localhost:5173` | Daftar origin dipisahkan koma, **tanpa trailing slash (`/`)** agar bebas error CORS |
 | `JWT_SECRET` | Wajib | String acak minimal 32 karakter | Jangan gunakan secret default pengembangan |
 | `GROQ_API_KEY` | Opsional | `gsk_...` | Kosongkan jika ingin berjalan pada mode `RULE_FALLBACK` |
-| `GROQ_MODEL` | Opsional | `llama-3.3-70b-versatile` | Default sudah disetel di `render.yaml` |
+| `GROQ_MODEL` | Opsional | `llama-3.3-70b-versatile` | Model parser teks & narasi |
 | `GROQ_TIMEOUT_MS` | Opsional | `5000` | Batas timeout `AbortController` sebelum fallback otomatis |
+
+*(Opsi Alternatif: File [`render.yaml`](./render.yaml) tetap tersedia di root repositori untuk deployment backend di Render Web Service bila billing/instance Render digunakan.)*
 
 ### 7.3. Deploy Frontend `client/` di Vercel
 
-1. Import repositori GitHub di [Vercel](https://vercel.com/).
+1. Import repositori GitHub di [Vercel](https://vercel.com/) (produksi aktif: `https://siagakur.vercel.app`).
 2. Atur konfigurasi proyek berikut:
    - **Root Directory:** `client`
    - **Framework Preset:** `Vite`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
    *(Routing SPA untuk `/workspace`, `/masuk`, `/pembina`, `/bank`, dan `/admin` sudah ditangani oleh `client/vercel.json`.)*
-3. Tambahkan Environment Variable di **Vercel -> Settings -> Environment Variables**:
+3. Tambahkan Environment Variable di **Vercel (Frontend) -> Settings -> Environment Variables**:
 
 | Variabel | Wajib | Nilai / Format yang Benar | Catatan |
 | :--- | :---: | :--- | :--- |
-| `VITE_API_BASE_URL` | Wajib | `https://<domain-render-anda>.onrender.com/api` | Akhiri dengan `/api` tanpa trailing slash (`/`) agar bebas error 404 |
+| `VITE_API_BASE_URL` | Wajib | `https://siagakur-api.vercel.app/api` | Akhiri dengan `/api` tanpa trailing slash (`/`) agar bebas error 404 |
 
-4. Setelah URL produksi Vercel aktif, pastikan URL tersebut (tanpa `/`) sudah terdaftar pada `CLIENT_ORIGIN` di dashboard Render lalu lakukan redeploy/restart backend jika berubah.
+4. Setelah URL produksi Vercel aktif, pastikan URL frontend (tanpa `/`) sudah terdaftar pada `CLIENT_ORIGIN` di dashboard Backend Vercel lalu redeploy bila ada perubahan variabel.
 
 ### 7.4. Verifikasi Pasca-Deploy & Checklist Pengumpulan PADECO 2026
 
-1. **Cek Health Endpoint Backend:** buka `https://<domain-render-anda>.onrender.com/api/health` di browser dan pastikan respons menampilkan `"status": "ok"`, `"db": "connected"`, `db_latency_ms`, dan `ai_status` (`ready` bila `GROQ_API_KEY` aktif, atau `fallback_only` bila kosong).
+1. **Cek Health Endpoint Backend:** buka `https://siagakur-api.vercel.app/api/health` di browser dan pastikan respons menampilkan `"status": "ok"`, `"db": "connected"`, `db_latency_ms`, dan `ai_status` (`ready` bila `GROQ_API_KEY` aktif, atau `fallback_only` bila kosong).
 2. **Jalankan Smoke Check Read-Only (tanpa menulis data ke DB produksi):**
    ```powershell
-   node server/scripts/smokeCheck.js --api=https://<domain-render-anda>.onrender.com/api --readonly
+   node server/scripts/smokeCheck.js --api=https://siagakur-api.vercel.app/api --readonly
    ```
    Pastikan seluruh pengecekan (`GET /health`, `GET /public/stats`, `POST /auth/login`, `GET /umkm`, `GET /umkm/:id/summary`, dan `POST /transactions/parse`) berstatus **`PASS`**.
-3. **Checklist Uji Browser di URL Vercel:**
+3. **Checklist Uji Browser di URL Vercel (`https://siagakur.vercel.app`):**
    - Buka `/`, pastikan statistik ekosistem muncul dan refresh langsung pada `/masuk` maupun `/workspace` tidak menghasilkan 404.
-   - Uji login UMKM, perpindahan profil/simulasi KUR, input transaksi, alur HITL (`PENDING_HUMAN -> APPROVED`), Asisten Siaga, dan tombol **Cetak / Simpan PDF** pada Dossier KUR dengan **0 console error**.
+   - Uji login Mode Cepat UMKM, perpindahan profil/simulasi KUR, input transaksi, alur HITL (`PENDING_HUMAN -> APPROVED`), **Asisten Siaga**, dan tombol **Cetak / Simpan PDF** pada **Paket Dokumen Pengajuan KUR** (`SK-KUR-YYYY-XXXX`) dengan **0 console error**.
 4. **Finalisasi Pengumpulan PADECO 2026:**
-   - Perbarui baris **Link Live Deployment** (URL Vercel aktif) dan **Video Demo (3-5 Menit)** pada tabel **Identitas Tim & Tautan Proyek** di bagian atas `README.md`, lalu push ke branch `main`.
+   - Perbarui baris **Video Demo (3-5 Menit)** pada tabel **Identitas Tim & Tautan Proyek** di bagian atas `README.md`, lalu push ke branch `main`.
 
 ---
 
 ## 8. Panduan Alur Video Demo (3-5 Menit)
 
-1. **Beranda & Cara Kerja (0:00-0:40):** Tunjukkan metrik PostgreSQL langsung di `/`, uji kotak parser transaksi langsung, lalu klik **Masuk & Uji 8 Akun Demo** (`/masuk`).
-2. **Peran 1 - Pemilik UMKM & HITL (0:40-2:15):** Masuk 1-klik sebagai **Dapur Katering Ibu Sari**, catat transaksi baru, jalankan **Audit KUR** (`PENDING_HUMAN` + `agent_audit_logs`), verifikasi transaksi *prive*, klik **Setujui Dossier KUR** (`APPROVED`), tunjukkan tab **Laporan Laba Rugi & Pajak PP 55/2022**, lalu nyalakan **Bank Consent** di tab **Profil & Izin Bank**.
-3. **Peran 2 - Analis Mitra Bank (2:15-3:05):** Ganti akun ke `analis.bank@siagakur.id` (`/bank`), perlihatkan berkas Ibu Sari kini muncul di antrean karena Bank Consent aktif (tanpa transaksi mentah), lalu simpan keputusan **Disetujui Bank**.
-4. **Peran 3 & 4 - Pembina UMKM & Super Admin (3:05-4:15):** Ganti ke `pembina@siagakur.id` (`/pembina` & `/pembina/prioritas`) untuk melihat peta kelayakan kecamatan dan prioritas binaan, lalu tutup di `admin@siagakur.id` (`/admin/pengguna` & `/admin/sistem`) memperlihatkan pengaturan RBAC dan telemetri nyata PostgreSQL + AI Fallback.
+1. **Beranda & Cara Kerja (0:00-0:40):** Tunjukkan metrik PostgreSQL langsung di `/`, uji kotak parser transaksi langsung, lalu klik **Masuk Akun & Coba UMKM** (`/masuk`).
+2. **Peran 1 - Pemilik UMKM & HITL (0:40-2:15):** Masuk 1-klik via **Mode Cepat UMKM** sebagai **Dapur Katering Ibu Sari**, catat transaksi baru, jalankan **Audit KUR** (`PENDING_HUMAN` + `agent_audit_logs`), verifikasi transaksi *prive*, klik **Setujui Dossier KUR** (`APPROVED`), tunjukkan **Paket Dokumen Pengajuan KUR** (cetak PDF) & **Asisten Siaga**, lihat tab **Laporan Laba Rugi & Pajak PP 55/2022**, lalu nyalakan **Bank Consent** di tab **Profil & Izin Bank**.
+3. **Peran 2 - Analis Mitra Bank (2:15-3:05):** Login manual ke `analis.bank@siagakur.id` (`/bank`), perlihatkan berkas Ibu Sari kini muncul di antrean karena Bank Consent aktif (tanpa transaksi mentah), lalu simpan keputusan **Disetujui Bank**.
+4. **Peran 3 & 4 - Pembina UMKM & Super Admin (3:05-4:15):** Login manual ke `pembina@siagakur.id` (`/pembina` & `/pembina/prioritas`) untuk melihat peta kelayakan kecamatan dan prioritas binaan, lalu tutup di `admin@siagakur.id` (`/admin/pengguna` & `/admin/sistem`) memperlihatkan pengaturan RBAC dan telemetri nyata PostgreSQL + AI Fallback.

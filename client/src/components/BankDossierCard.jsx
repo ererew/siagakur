@@ -251,7 +251,7 @@ export default function BankDossierCard({
                     </div>
                     <div className="min-w-0">
                       <p className="font-medium text-[#5A6475]">Profil Usaha</p>
-                      <p className="mt-0.5 truncate font-semibold text-[#0B1220]">
+                      <p className="mt-0.5 font-semibold text-[#0B1220]">
                         {dossier.business_name} (Kec. {districtLabel})
                       </p>
                     </div>
@@ -284,7 +284,7 @@ export default function BankDossierCard({
                         </span>
                       </div>
                       <p className="mt-1.5 text-[12px] text-[#5A6475] tabular-nums">
-                        Verifikasi HITL: {formatDateTimeId(dossier.approved_at)}
+                        Waktu Persetujuan: {formatDateTimeId(dossier.approved_at)}
                       </p>
                     </div>
 
@@ -638,7 +638,7 @@ export default function BankDossierCard({
                       </strong>{' '}
                       dari laba bersih bulanan)
                     </p>
-                    <p className="dossier-muted pt-0.5 text-[8.8pt] italic">
+                    <p className="dossier-muted pt-0.5 text-[8.8pt] italic tabular-nums">
                       Sinyal kepatuhan pajak tambahan (estimasi PPh Final 0,5% PP 55/2022, bukan
                       kewajiban terpisah): {taxSignalText}
                     </p>

@@ -69,7 +69,7 @@ export default function KurSimulationPanel({
             >
               Simulasi dan Skor KUR
             </h2>
-            <p className="mt-1 text-[13px] text-[#EDF4FF]">
+            <p className="mt-1 text-[13px] tabular-nums text-[#EDF4FF]">
               Simulasi cicilan bunga KUR {evaluation?.annual_interest_rate ?? '6.00'}% per tahun
             </p>
           </div>

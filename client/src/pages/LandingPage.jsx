@@ -112,6 +112,7 @@ const UMKM_CAPABILITIES = [
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const heroSectionRef = useRef(null);
   const accentRef = useRef(null);
 
   const [stats, setStats] = useState(null);
@@ -158,6 +159,7 @@ export default function LandingPage() {
     let cancelled = false;
     let annotation = null;
     let resizeTimer = null;
+    let rafId = null;
 
     const mountAnnotation = (shouldAnimate) => {
       if (cancelled || !accentRef.current) return;
@@ -180,21 +182,48 @@ export default function LandingPage() {
         .forEach((svg) => svg.setAttribute('aria-hidden', 'true'));
     };
 
-    const onResize = () => {
+    const scheduleRemount = (shouldAnimate = false) => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => mountAnnotation(false), 120);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      resizeTimer = setTimeout(() => {
+        rafId = requestAnimationFrame(() => mountAnnotation(shouldAnimate));
+      }, 80);
     };
 
+    const onResize = () => scheduleRemount(false);
+
     if (document.fonts?.ready) {
-      document.fonts.ready.then(() => mountAnnotation(true));
+      document.fonts.ready.then(() => {
+        if (!cancelled) {
+          rafId = requestAnimationFrame(() => mountAnnotation(true));
+        }
+      });
     } else {
-      mountAnnotation(true);
+      rafId = requestAnimationFrame(() => mountAnnotation(true));
+    }
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      let initialObserved = false;
+      resizeObserver = new ResizeObserver(() => {
+        if (!initialObserved) {
+          initialObserved = true;
+          return;
+        }
+        scheduleRemount(false);
+      });
+      if (heroSectionRef.current) {
+        resizeObserver.observe(heroSectionRef.current);
+      }
+      resizeObserver.observe(el);
     }
 
     window.addEventListener('resize', onResize);
     return () => {
       cancelled = true;
       clearTimeout(resizeTimer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       annotation?.remove();
     };
@@ -228,7 +257,7 @@ export default function LandingPage() {
   return (
     <main id="main-workspace" className="mx-auto max-w-[1160px] px-5 pb-20 pt-24 md:px-8 md:pt-28">
       {/* Hero Asymmetric Split */}
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <section ref={heroSectionRef} className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="min-w-0 lg:col-span-7">
           <h1 className="text-[32px] font-medium leading-[1.15] tracking-[-0.03em] text-[#0B1220] sm:text-[40px] lg:text-[46px]">
             Pembukuan Harian UMKM Menjadi{' '}
@@ -254,7 +283,7 @@ export default function LandingPage() {
                   to="/masuk"
                   className="inline-flex h-12 items-center justify-center rounded-full border border-[#7C8799] bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0B1220] transition-colors hover:border-[#0B1220] hover:bg-[#EEF2F8]"
                 >
-                  Ganti Peran Demo (4 Peran)
+                  Ganti Akun
                 </AppLink>
               </>
             ) : (

@@ -301,7 +301,7 @@ export default function AgentHitlPanel({
 
         {flaggedTransactions.length === 0 ? (
           <div className="mt-3 rounded-[14px] bg-[#DFF5E4] px-4 py-3 text-[14px] font-medium text-[#176B39]">
-            Seluruh transaksi berstatus flag sudah ditinjau pemilik usaha.
+            Seluruh transaksi yang ditandai sudah ditinjau pemilik usaha.
           </div>
         ) : (
           <ul className="mt-3 space-y-3">
@@ -347,9 +347,9 @@ export default function AgentHitlPanel({
                         }
                         className="mt-1.5 h-11 w-full rounded-[14px] border border-[#7C8799] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#0B1220] hover:border-[#0B1220] focus:border-2 focus:border-[#1257E3]"
                       >
-                        <option value="PRIVE">PRIVE (Pribadi)</option>
-                        <option value="EXPENSE">EXPENSE (Beban Usaha)</option>
-                        <option value="INCOME">INCOME (Pemasukan)</option>
+                        <option value="PRIVE">Pengeluaran Pribadi (Prive)</option>
+                        <option value="EXPENSE">Beban Operasional Usaha</option>
+                        <option value="INCOME">Pemasukan Usaha</option>
                       </select>
                     </div>
 

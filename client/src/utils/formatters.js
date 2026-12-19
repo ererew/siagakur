@@ -219,7 +219,7 @@ export const ACTION_TYPE_LABELS = {
   UPDATE_PROFILE: 'Perbarui Profil Usaha',
   TOGGLE_BANK_CONSENT: 'Ubah Izin Bank',
   CREATE_TRANSACTION: 'Catat Transaksi Kas',
-  VERIFY_TRANSACTION: 'Verifikasi Transaksi HITL',
+  VERIFY_TRANSACTION: 'Verifikasi Transaksi Pemilik',
   RUN_AUDIT: 'Jalankan Audit KUR',
   APPROVE_DOSSIER: 'Setujui Dossier KUR',
   BANK_REVIEW: 'Keputusan Analis Bank',

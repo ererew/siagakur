@@ -184,7 +184,7 @@ export async function getCurrentSession(userId) {
 }
 
 const DEMO_ACCOUNT_HINTS = {
-  'sari.katering@siagakur.id': 'Profil utama demo HITL: 15 transaksi, 4 item prive/anomali menunggu verifikasi',
+  'sari.katering@siagakur.id': 'Profil utama uji coba: 15 transaksi, 4 transaksi pribadi/perlu ditinjau sebelum persetujuan berkas.',
   'rahmat.sembako@siagakur.id': 'Sudah menyalakan Bank Consent dan disetujui analis bank (DISETUJUI_BANK)',
   'rina.batik@siagakur.id': 'Omzet tahunan di atas Rp 500 juta untuk uji estimasi PPh Final UMKM 0,5%',
   'reza.kopi@siagakur.id': 'Kedai aktif harian dengan 3 transaksi prive yang perlu pendampingan',

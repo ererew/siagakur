@@ -72,7 +72,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
   const [activeUmkmId, setActiveUmkmId] = useState(() =>
     userProfiles && userProfiles.length > 0 ? Number(userProfiles[0].id) : 1
   );
-  const [health, setHealth] = useState({ status: 'checking', db: 'unknown', groq_configured: false });
+  const [health, setHealth] = useState(null);
   const [summary, setSummary] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [simPlafon, setSimPlafon] = useState(25000000);
@@ -179,7 +179,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      onNotify?.('Silakan masuk terlebih dahulu atau pilih salah satu dari 8 akun demo 4 peran.');
+      onNotify?.('Silakan masuk terlebih dahulu untuk mengakses workspace UMKM.');
       navigateTo('/masuk', { replace: true });
     }
   }, [authLoading, user, onNotify]);
@@ -193,7 +193,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       try {
         await loadWorkspace(activeUmkmId, null, null);
       } catch (err) {
-        if (active) setError(err.message || 'Gagal memuat workspace UMKM.');
+        if (active) {
+          setHealth((prev) => prev || { status: 'error', db: 'disconnected', groq_configured: false });
+          setError(err.message || 'Gagal memuat workspace UMKM.');
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -478,6 +481,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
   const profile = summary?.profile;
   const evaluation = summary?.evaluation;
+  const isApiChecking = !health || health.status === 'checking';
   const isApiOk = health?.status === 'ok' && health?.db === 'connected';
   const aiMode = health?.groq_configured ? 'GROQ' : 'RULE_FALLBACK';
   const isSeedProfile = Boolean(profile && SEED_BUSINESS_NAMES.has(profile.business_name));
@@ -541,13 +545,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
             Masuk menggunakan akun Pemilik UMKM (atau Super Admin) untuk mencatat pembukuan,
-            menjalankan audit HITL, dan mengelola izin akses bank.
+            meninjau persetujuan berkas, dan mengelola izin akses bank.
           </p>
           <AppLink
             to="/masuk"
             className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
           >
-            Masuk / Pilih Akun Demo 4 Peran
+            Masuk Akun
           </AppLink>
         </div>
       </main>
@@ -574,14 +578,28 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${
-                isApiOk ? 'bg-[#DFF5E4] text-[#176B39]' : 'bg-[#FDE7E5] text-[#C5221F]'
+                isApiChecking
+                  ? 'bg-[#EEF2F8] text-[#5A6475]'
+                  : isApiOk
+                    ? 'bg-[#DFF5E4] text-[#176B39]'
+                    : 'bg-[#FDE7E5] text-[#C5221F]'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full ${isApiOk ? 'bg-[#176B39]' : 'bg-[#C5221F]'}`}
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isApiChecking
+                    ? 'bg-[#5A6475]'
+                    : isApiOk
+                      ? 'bg-[#176B39]'
+                      : 'bg-[#C5221F]'
+                }`}
               />
-              {isApiOk ? 'Sistem Terhubung' : 'Koneksi Terputus'}
+              {isApiChecking
+                ? 'Menghubungkan...'
+                : isApiOk
+                  ? 'Sistem Terhubung'
+                  : 'Koneksi Terputus'}
             </span>
 
             <span
@@ -620,7 +638,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               </span>
             )}
           </div>
-          <p className="mt-1 text-[13px] text-[#5A6475]">
+          <p className="mt-1 text-[13px] tabular-nums text-[#5A6475]">
             {profile
               ? `${profile.owner_name} | ${profile.sector} | Kec. ${profile.district} | Target KUR ${formatIdr(profile.target_plafon)} (${profile.target_tenor} bln)`
               : 'Pilih profil usaha atau tambahkan usaha baru.'}
@@ -687,7 +705,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 <span className="text-[24px] font-semibold text-[#5A6475]">-</span>
               )}
             </dd>
-            <dd className="mt-1.5 text-[13px] text-[#5A6475]">{item.note}</dd>
+            <dd className="mt-1.5 text-[13px] tabular-nums text-[#5A6475]">{item.note}</dd>
           </div>
         ))}
       </dl>
@@ -698,7 +716,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         className="no-print mt-6 flex flex-wrap gap-2 border-b border-[#0B1220]/10 pb-4"
       >
         {[
-          { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, HITL & Simulasi KUR' },
+          { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
           { to: '/workspace/laporan', id: 'LAPORAN', label: 'Laporan Laba Rugi & Estimasi Pajak' },
           { to: '/workspace/profil', id: 'PROFIL', label: 'Profil Usaha, Legalitas & Izin Bank' },
         ].map((tab) => {
@@ -756,7 +774,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0B1220]">
                   Langkah Prioritas Peningkatan Skor KUR
                 </h2>
-                <span className="inline-flex h-6 items-center rounded-full bg-[#EEF2F8] px-2.5 text-[12px] font-medium text-[#5A6475]">
+                <span className="inline-flex h-6 items-center rounded-full bg-[#EEF2F8] px-2.5 text-[12px] font-medium tabular-nums text-[#5A6475]">
                   Skor Saat Ini: {evaluation.readiness_score}/100
                 </span>
               </div>
@@ -794,7 +812,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </div>
               ) : (
                 <div className="mt-4 rounded-[14px] bg-[#DFF5E4] p-4 text-[13px] font-medium text-[#176B39]">
-                  Seluruh indikator pembukuan, persetujuan HITL, legalitas, dan izin bank sudah lengkap.
+                  Seluruh indikator pembukuan, persetujuan pemilik, legalitas, dan izin bank sudah lengkap.
                 </div>
               )}
             </div>
@@ -919,13 +937,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       ) : activeTab === 'LAPORAN' ? (
         /* TAB 2: LAPORAN LABA RUGI & ESTIMASI PPH FINAL UMKM */
         <section className="mt-6 space-y-6 print:mt-0">
-          <div className="print-avoid-break rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
+          <div className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#0B1220]/10 pb-5">
               <div>
                 <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#0B1220]">
                   Laporan Laba Rugi & Estimasi Pajak UMKM
                 </h2>
-                <p className="mt-1 text-[14px] text-[#5A6475]">
+                <p className="mt-1 text-[14px] tabular-nums text-[#5A6475]">
                   {profile.business_name} | Pemilik: {profile.owner_name} | Periode tercatat:{' '}
                   {evaluation.months_recorded} bulan ({evaluation.total_transactions} transaksi)
                 </p>
@@ -944,7 +962,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 <h3 className="text-[15px] font-semibold text-[#0B1220]">
                   Ringkasan Laba Rugi Operasional
                 </h3>
-                <dl className="divide-y divide-[#0B1220]/8 rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8">
+                <dl className="print-avoid-break divide-y divide-[#0B1220]/8 rounded-[16px] bg-[#FCFCFE] p-4 ring-1 ring-[#0B1220]/8">
                   <div className="flex items-center justify-between py-2.5 text-[14px]">
                     <dt className="text-[#5A6475]">Total Pendapatan / Omzet Usaha</dt>
                     <dd className="font-semibold tabular-nums text-[#0B1220]">
@@ -997,7 +1015,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                               {meta.label}
                             </span>
                             <span className="font-medium text-[#0B1220]">{cat.category}</span>
-                            <span className="text-[#5A6475]">({cat.tx_count}x)</span>
+                            <span className="tabular-nums text-[#5A6475]">({cat.tx_count}x)</span>
                           </div>
                           <span className="font-semibold tabular-nums text-[#0B1220]">
                             {formatIdr(cat.total_amount)}
@@ -1013,7 +1031,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
               {/* PPh Final UMKM 0.5% Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-[20px] bg-[#EEF2F8] p-5 sm:p-6">
+                <div className="print-avoid-break rounded-[20px] bg-[#EEF2F8] p-5 sm:p-6">
                   <span
                     className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${
                       Number(evaluation.estimated_pph_final) > 0
