@@ -12,7 +12,8 @@
     "start": "node src/index.js",
     "db:setup": "node db/setup.js",
     "db:reset": "node db/setup.js --reset",
-    "test:ai": "node scripts/testAiModes.js"
+    "test:ai": "node scripts/testAiModes.js",
+    "smoke": "node scripts/smokeCheck.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

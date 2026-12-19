@@ -1,4 +1,13 @@
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+function normalizeApiBaseUrl(raw) {
+  const cleaned = String(raw || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return '/api';
+  if (/^https?:\/\//i.test(cleaned) && !cleaned.endsWith('/api')) {
+    return `${cleaned}/api`;
+  }
+  return cleaned;
+}
+
+const BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 const TOKEN_STORAGE_KEY = 'siagakur_auth_token';
 
 export function getAuthToken() {

@@ -22,16 +22,22 @@ function parseOrigins(rawOrigins) {
 }
 
 const clientOrigins = parseOrigins(process.env.CLIENT_ORIGIN);
+const nodeEnv = process.env.NODE_ENV || 'development';
+const rawJwtSecret = (process.env.JWT_SECRET || '').trim();
+
+if (nodeEnv === 'production' && !rawJwtSecret) {
+  console.warn(
+    '[SiagaKur] Warning: JWT_SECRET is using the development fallback in production.'
+  );
+}
 
 export const env = {
   port: Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 5000,
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   clientOrigin: clientOrigins[0],
   clientOrigins,
   databaseUrl: process.env.DATABASE_URL || '',
-  jwtSecret:
-    (process.env.JWT_SECRET || '').trim() ||
-    'siagakur_padeco2026_local_dev_hmac_secret_key',
+  jwtSecret: rawJwtSecret || 'siagakur_padeco2026_local_dev_hmac_secret_key',
   groqApiKey: PLACEHOLDER_KEYS.has(rawGroqKey) ? '' : rawGroqKey,
   groqModel: (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim(),
   groqTimeoutMs: Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 5000,

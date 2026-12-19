@@ -8,11 +8,42 @@ import {
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const ALLOWED_TX_TYPES = new Set(['INCOME', 'EXPENSE', 'PRIVE']);
+const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 30000;
+const MAX_RATE_LIMIT_COOLDOWN_MS = 60000;
+
+let rateLimitedUntilMs = 0;
+
+export function getGroqRuntimeStatus() {
+  if (!env.groqApiKey) {
+    return {
+      ai_status: 'fallback_only',
+      cooldown_remaining_ms: 0,
+    };
+  }
+  const remaining = Math.max(0, rateLimitedUntilMs - Date.now());
+  return {
+    ai_status: remaining > 0 ? 'cooldown' : 'ready',
+    cooldown_remaining_ms: remaining,
+  };
+}
+
+function stripJsonCodeFence(text) {
+  const trimmed = String(text || '').trim();
+  const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  return fenced ? fenced[1].trim() : trimmed;
+}
 
 async function callGroqChat({ messages, jsonMode = false }) {
   if (!env.groqApiKey) {
     const err = new Error('GROQ_API_KEY_EMPTY');
     err.code = 'GROQ_API_KEY_EMPTY';
+    throw err;
+  }
+
+  if (Date.now() < rateLimitedUntilMs) {
+    const err = new Error('GROQ_RATE_LIMIT_COOLDOWN');
+    err.code = 'GROQ_RATE_LIMITED';
+    err.latencyMs = 0;
     throw err;
   }
 
@@ -39,8 +70,21 @@ async function callGroqChat({ messages, jsonMode = false }) {
     const latencyMs = Date.now() - startedAt;
 
     if (!response.ok) {
-      const err = new Error(`GROQ_HTTP_${response.status}`);
-      err.code = `GROQ_HTTP_${response.status}`;
+      let code = `GROQ_HTTP_${response.status}`;
+      if (response.status === 429) {
+        code = 'GROQ_RATE_LIMITED';
+        const retryAfterSec = Number.parseFloat(response.headers?.get?.('retry-after') || '');
+        const cooldownMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0
+          ? Math.min(MAX_RATE_LIMIT_COOLDOWN_MS, Math.round(retryAfterSec * 1000))
+          : DEFAULT_RATE_LIMIT_COOLDOWN_MS;
+        rateLimitedUntilMs = Date.now() + cooldownMs;
+      } else if (response.status === 401 || response.status === 403) {
+        code = 'GROQ_AUTH_ERROR';
+      } else if (response.status >= 500) {
+        code = 'GROQ_SERVER_ERROR';
+      }
+      const err = new Error(code);
+      err.code = code;
       err.latencyMs = latencyMs;
       throw err;
     }
@@ -61,6 +105,10 @@ async function callGroqChat({ messages, jsonMode = false }) {
       timeoutErr.code = 'GROQ_TIMEOUT';
       timeoutErr.latencyMs = Date.now() - startedAt;
       throw timeoutErr;
+    }
+    if (!err.code) {
+      err.code = 'GROQ_NETWORK_ERROR';
+      err.latencyMs = Date.now() - startedAt;
     }
     throw err;
   } finally {
@@ -121,7 +169,7 @@ export async function parseTransactionWithAI(rawText) {
       ],
     });
 
-    const parsedJson = JSON.parse(content);
+    const parsedJson = JSON.parse(stripJsonCodeFence(content));
     const validated = validateParsedTransaction(parsedJson, cleanedText);
     if (!validated) {
       const fallback = parseTransactionFallback(cleanedText, 'GROQ_INVALID_SCHEMA');
@@ -226,6 +274,14 @@ export async function answerUmkmQuestionWithAI({
 }) {
   const startedAt = Date.now();
   const suggestedActions = deriveAssistantActions(question, context);
+
+  if (!env.groqApiKey) {
+    const fallback = answerUmkmQuestionFallback(question, context, 'GROQ_API_KEY_EMPTY');
+    return {
+      ...fallback,
+      latency_ms: Date.now() - startedAt,
+    };
+  }
 
   try {
     const recentHistory = history

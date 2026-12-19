@@ -510,7 +510,7 @@ export default function QuickBookkeepingPanel({
                       <span>
                         {tx.category} | {formatDateId(tx.tx_date)}
                       </span>
-                      <span>{tx.parse_source}</span>
+                      <span>{(SOURCE_META[tx.parse_source] || SOURCE_META.RULE_FALLBACK).label}</span>
                     </div>
                     {needsReview && (
                       <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#0B1220]/8 pt-3">
@@ -565,7 +565,8 @@ export default function QuickBookkeepingPanel({
                         <td className="min-w-0 px-3.5 py-3">
                           <p className="font-medium text-[#0B1220]">{tx.raw_text}</p>
                           <p className="mt-0.5 text-[12px] text-[#5A6475]">
-                            {formatDateId(tx.tx_date)} | Parse: {tx.parse_source}
+                            {formatDateId(tx.tx_date)} |{' '}
+                            {(SOURCE_META[tx.parse_source] || SOURCE_META.RULE_FALLBACK).label}
                           </p>
                         </td>
                         <td className="px-3 py-3">

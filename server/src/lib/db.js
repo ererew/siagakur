@@ -9,11 +9,21 @@ if (!env.databaseUrl) {
 
 const useSsl =
   env.nodeEnv === 'production' ||
-  (env.databaseUrl && env.databaseUrl.includes('sslmode=require'));
+  Boolean(
+    env.databaseUrl &&
+      /(sslmode=require|\.neon\.tech|\.render\.com|\.railway\.app)/i.test(env.databaseUrl)
+  );
 
 export const pool = new Pool({
   connectionString: env.databaseUrl,
   ssl: useSsl ? { rejectUnauthorized: false } : false,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+});
+
+pool.on('error', (err) => {
+  console.error('[SiagaKur DB] Idle client error:', err.message);
 });
 
 export async function query(text, params = []) {
