@@ -228,13 +228,70 @@ npm run test:ai --prefix server
 
 ## 7. Panduan Deployment Produksi (Neon + Render/Railway + Vercel)
 
-1. **Database Neon PostgreSQL:** Buat proyek di [Neon](https://neon.tech/), salin `DATABASE_URL` (`?sslmode=require`), lalu jalankan `npm run db:setup --prefix server` dengan `DATABASE_URL` Neon tersebut.
-2. **Backend Render / Railway (`Root Directory: server`):**
-   - Build Command: `npm install` | Start Command: `npm start`
-   - Environment Variables: `NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGIN=https://<domain-vercel-anda>,http://localhost:5173`, `GROQ_API_KEY` (opsional), `GROQ_MODEL=llama-3.3-70b-versatile`, `GROQ_TIMEOUT_MS=5000`.
-3. **Frontend Vercel (`Root Directory: client`):**
-   - Framework Preset: `Vite` | Build Command: `npm run build` | Output Directory: `dist` (routing SPA sudah ditangani otomatis oleh `client/vercel.json`).
-   - Environment Variable: `VITE_API_BASE_URL=https://<domain-backend-anda>/api`.
+Seluruh konfigurasi koneksi produksi (`pg` SSL otomatis untuk Neon/Render/Railway, `CLIENT_ORIGIN` multi-origin, rewrite SPA Vercel di `client/vercel.json`, serta Blueprint `render.yaml`) sudah disiapkan tanpa menyimpan kredensial asli di repositori.
+
+### 7.1. Migrasi Skema & Seed ke Neon PostgreSQL (PowerShell Windows)
+
+1. Buat proyek baru di [Neon](https://neon.tech/) dan salin connection string `DATABASE_URL` (pastikan berakhiran `?sslmode=require`).
+2. Dari folder root proyek di **PowerShell Windows**, jalankan migrasi skema, Stored Functions, dan seed awal ke database Neon:
+   ```powershell
+   $env:DATABASE_URL = "postgresql://<user>:<password>@<host>.neon.tech/<db>?sslmode=require"
+   npm run db:setup --prefix server
+   Remove-Item Env:DATABASE_URL
+   ```
+   *(Catatan: Jika ingin mengatur ulang database Neon ke kondisi seed awal yang bersih, ganti `db:setup` dengan `npm run db:reset --prefix server`. Jangan pernah menyimpan URL Neon berisi password ke dalam repositori Git.)*
+
+### 7.2. Deploy Backend `server/` di Render
+
+Gunakan file [`render.yaml`](./render.yaml) di root repositori (via **New -> Blueprint** di Render) atau buat **Web Service** secara manual dengan pengaturan berikut:
+
+- **Root Directory:** `server`
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+
+Daftar Environment Variables yang diisi pada dashboard **Render -> Environment**:
+
+| Variabel | Wajib | Nilai / Format yang Benar | Catatan |
+| :--- | :---: | :--- | :--- |
+| `NODE_ENV` | Wajib | `production` | Mengaktifkan SSL PostgreSQL dan mode produksi |
+| `DATABASE_URL` | Wajib | `postgresql://<user>:<pass>@<host>.neon.tech/<db>?sslmode=require` | Connection string dari Neon |
+| `CLIENT_ORIGIN` | Wajib | `https://siagakur.vercel.app,http://localhost:5173` | Daftar origin dipisahkan koma, **tanpa trailing slash (`/`)** agar bebas error CORS |
+| `JWT_SECRET` | Wajib | String acak minimal 32 karakter | Jangan gunakan secret default pengembangan |
+| `GROQ_API_KEY` | Opsional | `gsk_...` | Kosongkan jika ingin berjalan pada mode `RULE_FALLBACK` |
+| `GROQ_MODEL` | Opsional | `llama-3.3-70b-versatile` | Default sudah disetel di `render.yaml` |
+| `GROQ_TIMEOUT_MS` | Opsional | `5000` | Batas timeout `AbortController` sebelum fallback otomatis |
+
+### 7.3. Deploy Frontend `client/` di Vercel
+
+1. Import repositori GitHub di [Vercel](https://vercel.com/).
+2. Atur konfigurasi proyek berikut:
+   - **Root Directory:** `client`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   *(Routing SPA untuk `/workspace`, `/masuk`, `/pembina`, `/bank`, dan `/admin` sudah ditangani oleh `client/vercel.json`.)*
+3. Tambahkan Environment Variable di **Vercel -> Settings -> Environment Variables**:
+
+| Variabel | Wajib | Nilai / Format yang Benar | Catatan |
+| :--- | :---: | :--- | :--- |
+| `VITE_API_BASE_URL` | Wajib | `https://<domain-render-anda>.onrender.com/api` | Akhiri dengan `/api` tanpa trailing slash (`/`) agar bebas error 404 |
+
+4. Setelah URL produksi Vercel aktif, pastikan URL tersebut (tanpa `/`) sudah terdaftar pada `CLIENT_ORIGIN` di dashboard Render lalu lakukan redeploy/restart backend jika berubah.
+
+### 7.4. Verifikasi Pasca-Deploy & Checklist Pengumpulan PADECO 2026
+
+1. **Cek Health Endpoint Backend:** buka `https://<domain-render-anda>.onrender.com/api/health` di browser dan pastikan respons menampilkan `"status": "ok"`, `"db": "connected"`, `db_latency_ms`, dan `ai_status` (`ready` bila `GROQ_API_KEY` aktif, atau `fallback_only` bila kosong).
+2. **Jalankan Smoke Check Read-Only (tanpa menulis data ke DB produksi):**
+   ```powershell
+   node server/scripts/smokeCheck.js --api=https://<domain-render-anda>.onrender.com/api --readonly
+   ```
+   Pastikan seluruh pengecekan (`GET /health`, `GET /public/stats`, `POST /auth/login`, `GET /umkm`, `GET /umkm/:id/summary`, dan `POST /transactions/parse`) berstatus **`PASS`**.
+3. **Checklist Uji Browser di URL Vercel:**
+   - Buka `/`, pastikan statistik ekosistem muncul dan refresh langsung pada `/masuk` maupun `/workspace` tidak menghasilkan 404.
+   - Uji login UMKM, perpindahan profil/simulasi KUR, input transaksi, alur HITL (`PENDING_HUMAN -> APPROVED`), Asisten Siaga, dan tombol **Cetak / Simpan PDF** pada Dossier KUR dengan **0 console error**.
+4. **Finalisasi Pengumpulan PADECO 2026:**
+   - Perbarui baris **Link Live Deployment** (URL Vercel aktif) dan **Video Demo (3-5 Menit)** pada tabel **Identitas Tim & Tautan Proyek** di bagian atas `README.md`, lalu push ke branch `main`.
 
 ---
 
