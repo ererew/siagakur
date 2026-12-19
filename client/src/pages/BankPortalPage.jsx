@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { getBankSubmissions, reviewBankSubmission } from '../api/client.js';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
 import {
@@ -197,12 +198,12 @@ export default function BankPortalPage({ onNotify }) {
           </dl>
 
           {(data?.submissions || []).length === 0 ? (
-            <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-8 text-center text-[14px] text-[#5A6475]">
-              Belum ada UMKM yang mengaktifkan Bank Consent. Pemilik UMKM dapat menyalakannya dari
+            <ScrollFadeUp className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-8 text-center text-[14px] text-[#5A6475]">
+              Belum ada UMKM yang mengaktifkan izin akses bank. Pemilik UMKM dapat menyalakannya dari
               menu Profil Usaha, Legalitas & Izin Bank.
-            </div>
+            </ScrollFadeUp>
           ) : (
-            <div className="overflow-x-auto rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF]">
+            <ScrollFadeUp delay={0.06} className="overflow-x-auto rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF]">
               <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-[#0B1220]/8 bg-[#EEF2F8]/60 text-[12px] font-semibold uppercase tracking-wide text-[#5A6475]">
@@ -267,7 +268,7 @@ export default function BankPortalPage({ onNotify }) {
                   })}
                 </tbody>
               </table>
-            </div>
+            </ScrollFadeUp>
           )}
         </div>
       )}

@@ -301,6 +301,11 @@
     display: none !important;
   }
 
+  [data-scroll-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .print-only {
     display: block !important;
   }

@@ -5,6 +5,7 @@ import {
   getPembinaAggregate,
   getPembinaPriorities,
 } from '../api/client.js';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
 import {
@@ -200,7 +201,7 @@ export default function PembinaPortalPage({ pathname }) {
           Memuat ringkasan wilayah...
         </div>
       ) : view === 'AGREGAT' && aggregate ? (
-        <div className="mt-6 space-y-6">
+        <ScrollFadeUp className="mt-6 space-y-6">
           <div className="rounded-[20px] border border-[#1257E3]/20 bg-[#DCEBFD]/45 p-5">
             <p className="text-[12px] font-semibold uppercase tracking-wide text-[#1257E3]">
               Ringkasan Wilayah
@@ -322,7 +323,7 @@ export default function PembinaPortalPage({ pathname }) {
               )}
             </section>
           </div>
-        </div>
+        </ScrollFadeUp>
       ) : view === 'PRIORITAS' ? (
         /* TAB 2: PRIORITAS PENDAMPINGAN UMKM */
         <div className="mt-6 space-y-6">

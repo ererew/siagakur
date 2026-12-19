@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { annotate } from 'rough-notation';
 import { getPublicStats, parseTransaction } from '../api/client.js';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
 import {
@@ -445,102 +446,106 @@ export default function LandingPage() {
 
       {/* Interactive 4-Step How SiagaKur Works */}
       <section id="cara-kerja" className="mt-20 border-t border-[#0B1220]/8 pt-14">
-        <div className="max-w-2xl">
+        <ScrollFadeUp className="max-w-2xl">
           <h2 className="text-[26px] font-medium tracking-[-0.02em] text-[#0B1220] sm:text-[32px]">
             Cara Kerja SiagaKur dalam 4 Tahap Terverifikasi
           </h2>
           <p className="mt-2 text-[15px] text-[#5A6475]">
             Klik setiap tahapan untuk memeriksa bagaimana data mengalir dari buku kas UMKM hingga meja analis KUR perbankan.
           </p>
-        </div>
+        </ScrollFadeUp>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div role="tablist" aria-label="Tahapan cara kerja SiagaKur" className="flex flex-col gap-3 lg:col-span-5">
-            {WORKFLOW_STEPS.map((step, idx) => {
-              const selected = idx === activeStepIdx;
-              return (
-                <button
-                  key={step.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveStepIdx(idx)}
-                  className={`flex min-h-[72px] w-full items-start gap-3.5 rounded-[18px] border p-4 text-left transition-all ${
-                    selected
-                      ? 'border-[#1257E3] bg-[#DCEBFD]/55 shadow-sm'
-                      : 'border-[#0B1220]/8 bg-[#FFFFFF] hover:border-[#0B1220]/20 hover:bg-[#EEF2F8]/60'
-                  }`}
-                >
-                  <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-[13px] font-semibold tabular-nums ${
+          <ScrollFadeUp delay={0.06} className="lg:col-span-5">
+            <div role="tablist" aria-label="Tahapan cara kerja SiagaKur" className="flex flex-col gap-3">
+              {WORKFLOW_STEPS.map((step, idx) => {
+                const selected = idx === activeStepIdx;
+                return (
+                  <button
+                    key={step.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveStepIdx(idx)}
+                    className={`flex min-h-[72px] w-full items-start gap-3.5 rounded-[18px] border p-4 text-left transition-all ${
                       selected
-                        ? 'bg-[#1257E3] text-[#FFFFFF]'
-                        : 'bg-[#EEF2F8] text-[#0B1220]'
+                        ? 'border-[#1257E3] bg-[#DCEBFD]/55 shadow-sm'
+                        : 'border-[#0B1220]/8 bg-[#FFFFFF] hover:border-[#0B1220]/20 hover:bg-[#EEF2F8]/60'
                     }`}
                   >
-                    {step.num}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-[#0B1220]">
-                      {step.title}
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-[13px] font-semibold tabular-nums ${
+                        selected
+                          ? 'bg-[#1257E3] text-[#FFFFFF]'
+                          : 'bg-[#EEF2F8] text-[#0B1220]'
+                      }`}
+                    >
+                      {step.num}
                     </span>
-                    <span className="mt-0.5 block text-[13px] text-[#5A6475]">
-                      {step.summary}
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold text-[#0B1220]">
+                        {step.title}
+                      </span>
+                      <span className="mt-0.5 block text-[13px] text-[#5A6475]">
+                        {step.summary}
+                      </span>
                     </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="tabpanel"
-            className="rounded-[24px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7"
-          >
-            <span className="inline-flex h-7 items-center rounded-full bg-[#DCEBFD] px-3 text-[12px] font-semibold text-[#1257E3]">
-              Tahap {activeStep.num}
-            </span>
-            <h3 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0B1220] sm:text-[25px]">
-              {activeStep.title}
-            </h3>
-            <p className="mt-3 text-[15px] leading-[1.65] text-[#5A6475]">
-              {activeStep.detail}
-            </p>
-
-            <ul className="mt-5 space-y-2.5">
-              {activeStep.points.map((pt) => (
-                <li
-                  key={pt}
-                  className="flex items-start gap-2.5 rounded-[14px] bg-[#FCFCFE] px-4 py-3 text-[14px] text-[#0B1220] ring-1 ring-[#0B1220]/6"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DFF5E4] text-[#176B39]"
-                  >
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3">
-                      <path d="M3.5 8.5l3 3 6-6.5" />
-                    </svg>
-                  </span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6">
-              <AppLink
-                to={user ? activeStep.ctaTo : '/masuk'}
-                className="clearday-btn-primary inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
-              >
-                {user ? activeStep.ctaLabel : 'Masuk untuk Mencoba Tahap Ini'}
-              </AppLink>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </ScrollFadeUp>
+
+          <ScrollFadeUp delay={0.12} className="lg:col-span-7">
+            <div
+              role="tabpanel"
+              className="rounded-[24px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6 sm:p-8"
+            >
+              <span className="inline-flex h-7 items-center rounded-full bg-[#DCEBFD] px-3 text-[12px] font-semibold text-[#1257E3]">
+                Tahap {activeStep.num}
+              </span>
+              <h3 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0B1220] sm:text-[25px]">
+                {activeStep.title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-[1.65] text-[#5A6475]">
+                {activeStep.detail}
+              </p>
+
+              <ul className="mt-5 space-y-2.5">
+                {activeStep.points.map((pt) => (
+                  <li
+                    key={pt}
+                    className="flex items-start gap-2.5 rounded-[14px] bg-[#FCFCFE] px-4 py-3 text-[14px] text-[#0B1220] ring-1 ring-[#0B1220]/6"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DFF5E4] text-[#176B39]"
+                    >
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3">
+                        <path d="M3.5 8.5l3 3 6-6.5" />
+                      </svg>
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6">
+                <AppLink
+                  to={user ? activeStep.ctaTo : '/masuk'}
+                  className="clearday-btn-primary inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
+                >
+                  {user ? activeStep.ctaLabel : 'Masuk untuk Mencoba Tahap Ini'}
+                </AppLink>
+              </div>
+            </div>
+          </ScrollFadeUp>
         </div>
       </section>
 
       {/* UMKM Workspace Capabilities Overview */}
       <section className="mt-20 border-t border-[#0B1220]/8 pt-14">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <ScrollFadeUp className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <h2 className="text-[26px] font-medium tracking-[-0.02em] text-[#0B1220] sm:text-[32px]">
               Semua yang Dibutuhkan UMKM untuk Siap KUR
@@ -555,44 +560,45 @@ export default function LandingPage() {
           >
             Masuk ke Workspace
           </AppLink>
-        </div>
+        </ScrollFadeUp>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {UMKM_CAPABILITIES.map((card) => (
-            <article
-              key={card.id}
-              className={`flex flex-col justify-between rounded-[20px] border p-6 ${
-                card.recommended
-                  ? 'border-[#1257E3]/30 bg-[#FFFFFF] shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
-                  : 'border-[#0B1220]/8 bg-[#FFFFFF]'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#0B1220]">
-                    {card.title}
-                  </h3>
-                  {card.recommended && (
-                    <span className="inline-flex h-6 items-center rounded-full bg-[#DCEBFD] px-2.5 text-[11px] font-semibold text-[#1257E3]">
-                      Mulai Cepat
-                    </span>
-                  )}
+          {UMKM_CAPABILITIES.map((card, idx) => (
+            <ScrollFadeUp key={card.id} delay={idx * 0.06} className="h-full">
+              <article
+                className={`flex h-full flex-col justify-between rounded-[20px] border p-6 ${
+                  card.recommended
+                    ? 'border-[#1257E3]/30 bg-[#FFFFFF] shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
+                    : 'border-[#0B1220]/8 bg-[#FFFFFF]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#0B1220]">
+                      {card.title}
+                    </h3>
+                    {card.recommended && (
+                      <span className="inline-flex h-6 items-center rounded-full bg-[#DCEBFD] px-2.5 text-[11px] font-semibold text-[#1257E3]">
+                        Mulai Cepat
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-[#5A6475]">{card.focus}</p>
                 </div>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#5A6475]">{card.focus}</p>
-              </div>
-              <div className="mt-5">
-                <AppLink
-                  to={card.to}
-                  className={
-                    card.recommended
-                      ? 'clearday-btn-primary inline-flex min-h-[42px] items-center rounded-full px-5 text-[13px] font-medium'
-                      : 'inline-flex min-h-[42px] items-center rounded-full bg-[#EEF2F8] px-5 text-[13px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]'
-                  }
-                >
-                  {card.ctaLabel}
-                </AppLink>
-              </div>
-            </article>
+                <div className="mt-5">
+                  <AppLink
+                    to={card.to}
+                    className={
+                      card.recommended
+                        ? 'clearday-btn-primary inline-flex min-h-[42px] items-center rounded-full px-5 text-[13px] font-medium'
+                        : 'inline-flex min-h-[42px] items-center rounded-full bg-[#EEF2F8] px-5 text-[13px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]'
+                    }
+                  >
+                    {card.ctaLabel}
+                  </AppLink>
+                </div>
+              </article>
+            </ScrollFadeUp>
           ))}
         </div>
       </section>

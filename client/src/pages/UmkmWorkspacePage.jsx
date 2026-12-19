@@ -18,6 +18,7 @@ import AgentHitlPanel from '../components/AgentHitlPanel.jsx';
 import BankDossierCard from '../components/BankDossierCard.jsx';
 import KurSimulationPanel from '../components/KurSimulationPanel.jsx';
 import QuickBookkeepingPanel from '../components/QuickBookkeepingPanel.jsx';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import SiagaAssistantWidget from '../components/SiagaAssistantWidget.jsx';
 import WorkspaceSkeleton from '../components/WorkspaceSkeleton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -768,7 +769,8 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       ) : activeTab === 'WORKSPACE' ? (
         <div className="mt-6 space-y-6 print:mt-0 print:space-y-0">
           {/* Priority Action Recommendations & Monthly Cashflow Trend */}
-          <section className="no-print grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <ScrollFadeUp className="no-print">
+            <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0B1220]">
@@ -874,6 +876,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               )}
             </div>
           </section>
+          </ScrollFadeUp>
 
           {/* Main 2-Column Workspace */}
           <div
@@ -895,7 +898,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 />
               </div>
 
-              <div>
+              <ScrollFadeUp delay={0.06}>
                 <AgentHitlPanel
                   flaggedTransactions={summary.flagged_transactions}
                   latestProposal={summary.latest_proposal}
@@ -908,7 +911,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   onReclassifyTransaction={handleReclassifyTransaction}
                   onApproveProposal={handleApproveProposal}
                 />
-              </div>
+              </ScrollFadeUp>
             </div>
 
             <div className="print-dossier-col grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:sticky lg:top-24 lg:col-span-5 lg:grid-cols-1">
@@ -922,7 +925,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 />
               </div>
 
-              <div className="print-dossier-wrap">
+              <ScrollFadeUp delay={0.08} className="print-dossier-wrap">
                 <BankDossierCard
                   dossier={summary.dossier}
                   latestProposal={summary.latest_proposal}
@@ -930,13 +933,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   evaluation={summary.evaluation}
                   transactions={transactions}
                 />
-              </div>
+              </ScrollFadeUp>
             </div>
           </div>
         </div>
       ) : activeTab === 'LAPORAN' ? (
         /* TAB 2: LAPORAN LABA RUGI & ESTIMASI PPH FINAL UMKM */
-        <section className="mt-6 space-y-6 print:mt-0">
+        <ScrollFadeUp className="mt-6 space-y-6 print:mt-0">
+          <section className="space-y-6">
           <div className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#0B1220]/10 pb-5">
               <div>
@@ -1089,10 +1093,12 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </ScrollFadeUp>
       ) : (
         /* TAB 3: PROFIL USAHA, LEGALITAS & BANK CONSENT */
-        <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <ScrollFadeUp className="mt-6">
+        <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <form
             onSubmit={handleSaveSettings}
             className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-7"
@@ -1386,6 +1392,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
             </div>
           </div>
         </section>
+        </ScrollFadeUp>
       )}
 
       {/* Modal Buat Profil Usaha Baru */}

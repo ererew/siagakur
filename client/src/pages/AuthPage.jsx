@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getDemoAccounts } from '../api/client.js';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { navigateTo } from '../lib/router.js';
 import { ROLE_META } from '../utils/formatters.js';
@@ -163,9 +164,10 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {/* Form Login / Register */}
+        <ScrollFadeUp className="lg:col-span-5">
         <section
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
-          className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-5"
+          className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
         >
           <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#EEF2F8] p-1">
             <button
@@ -397,11 +399,13 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
             </form>
           )}
         </section>
+        </ScrollFadeUp>
 
         {/* Mode Cepat Khusus UMKM */}
+        <ScrollFadeUp delay={0.08} className="lg:col-span-7">
         <section
           aria-label="Masuk mode cepat khusus UMKM"
-          className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-7"
+          className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -502,6 +506,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
             </div>
           )}
         </section>
+        </ScrollFadeUp>
       </div>
     </main>
   );

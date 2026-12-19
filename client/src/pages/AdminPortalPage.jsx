@@ -4,6 +4,7 @@ import {
   getAdminUsers,
   updateAdminUserRole,
 } from '../api/client.js';
+import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
 import { ROLE_META, SOURCE_META, formatRelativeTimeId } from '../utils/formatters.js';
@@ -196,20 +197,21 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PORTAL_SHORTCUTS.map((card) => (
-              <AppLink
-                key={card.to}
-                to={card.to}
-                className="wayfarer-lift-card flex flex-col justify-between rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6"
-              >
-                <div>
-                  <h2 className="text-[18px] font-semibold text-[#0B1220]">{card.title}</h2>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[#5A6475]">{card.desc}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center text-[13px] font-semibold text-[#1257E3]">
-                  Buka Modul
-                </span>
-              </AppLink>
+            {PORTAL_SHORTCUTS.map((card, idx) => (
+              <ScrollFadeUp key={card.to} delay={idx * 0.05} className="h-full">
+                <AppLink
+                  to={card.to}
+                  className="wayfarer-lift-card flex h-full flex-col justify-between rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6"
+                >
+                  <div>
+                    <h2 className="text-[18px] font-semibold text-[#0B1220]">{card.title}</h2>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#5A6475]">{card.desc}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center text-[13px] font-semibold text-[#1257E3]">
+                    Buka Modul
+                  </span>
+                </AppLink>
+              </ScrollFadeUp>
             ))}
           </div>
         </div>
