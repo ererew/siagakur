@@ -434,7 +434,7 @@ export default function AppTopBar({ pathname, hash }) {
                     onClick={() => setMenuOpen(false)}
                     className="clearday-btn-primary inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-[15px] font-medium"
                   >
-                    Masuk / Akun Demo 4 Peran
+                    Masuk Akun
                   </AppLink>
                   <AppLink
                     to="/daftar"

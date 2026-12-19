@@ -75,34 +75,38 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-const ROLE_CARDS = [
+const UMKM_CAPABILITIES = [
   {
-    role: 'UMKM_OWNER',
-    title: 'Pemilik UMKM',
+    id: 'bookkeeping',
+    title: 'Pembukuan Kas Harian Cepat',
     recommended: true,
-    focus: 'Catat kas harian, tinjau transaksi pribadi, hitung simulasi KUR, dan kelola izin berbagi ke bank.',
-    ctaLabel: 'Buka Portal UMKM',
+    focus: 'Catat pemasukan, beban usaha, dan pengeluaran pribadi dari kalimat sehari-hari tanpa rumus rumit.',
+    ctaLabel: 'Mulai Catat Kas',
+    to: '/masuk',
   },
   {
-    role: 'PEMBINA_UMKM',
-    title: 'Pembina UMKM / Dinas',
+    id: 'hitl',
+    title: 'Verifikasi Prive & Persetujuan Pemilik',
     recommended: false,
-    focus: 'Pantau persebaran kelayakan wilayah, prioritas UMKM binaan, dan aktivitas harian ekosistem.',
-    ctaLabel: 'Buka Portal Pembina',
+    focus: 'Tinjau transaksi pribadi yang ditandai sistem dan berikan persetujuan Anda sebelum berkas pengajuan diterbitkan.',
+    ctaLabel: 'Coba Workspace UMKM',
+    to: '/masuk',
   },
   {
-    role: 'BANK_ANALYST',
-    title: 'Analis KUR Mitra Bank',
+    id: 'dossier',
+    title: 'Simulasi Plafon & Paket Dokumen KUR',
     recommended: false,
-    focus: 'Tinjau Dossier KUR dari UMKM yang memberi izin akses dan catat keputusan verifikasi.',
-    ctaLabel: 'Buka Portal Bank',
+    focus: 'Uji skenario plafon, tenor, dan rasio angsuran aman (DSR), lalu cetak Paket Dokumen Pengajuan KUR dalam format PDF.',
+    ctaLabel: 'Lihat Simulasi KUR',
+    to: '/masuk',
   },
   {
-    role: 'SUPER_ADMIN',
-    title: 'Administrator Sistem',
+    id: 'tax',
+    title: 'Laporan Laba Rugi & Asisten Siaga',
     recommended: false,
-    focus: 'Kelola peran pengguna serta pantau kesehatan layanan, statistik parser, dan log sistem.',
-    ctaLabel: 'Buka Portal Admin',
+    focus: 'Pantau laba bersih bulanan, estimasi PPh Final UMKM 0,5%, dan tanyakan rincian kesiapan usaha kapan saja.',
+    ctaLabel: 'Daftar Usaha UMKM Baru',
+    to: '/daftar',
   },
 ];
 
@@ -259,7 +263,7 @@ export default function LandingPage() {
                   to="/masuk"
                   className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium"
                 >
-                  Masuk Akun (8 Akun Demo 4 Peran)
+                  Masuk Akun & Coba UMKM
                 </AppLink>
                 <AppLink
                   to="/daftar"
@@ -505,29 +509,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4 Connected Roles Overview */}
+      {/* UMKM Workspace Capabilities Overview */}
       <section className="mt-20 border-t border-[#0B1220]/8 pt-14">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <h2 className="text-[26px] font-medium tracking-[-0.02em] text-[#0B1220] sm:text-[32px]">
-              Pilih Portal Sesuai Peran Anda
+              Semua yang Dibutuhkan UMKM untuk Siap KUR
             </h2>
             <p className="mt-2 text-[15px] text-[#5A6475]">
-              Masuk untuk mencoba salah satu dari 4 portal dengan 8 akun uji coba yang sudah siap pakai.
+              Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR.
             </p>
           </div>
           <AppLink
             to="/masuk"
             className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0B1220] px-5 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#1B2740]"
           >
-            Lihat Semua Akun Uji Coba
+            Masuk ke Workspace
           </AppLink>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {ROLE_CARDS.map((card) => (
+          {UMKM_CAPABILITIES.map((card) => (
             <article
-              key={card.role}
+              key={card.id}
               className={`flex flex-col justify-between rounded-[20px] border p-6 ${
                 card.recommended
                   ? 'border-[#1257E3]/30 bg-[#FFFFFF] shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
@@ -549,7 +553,7 @@ export default function LandingPage() {
               </div>
               <div className="mt-5">
                 <AppLink
-                  to="/masuk"
+                  to={card.to}
                   className={
                     card.recommended
                       ? 'clearday-btn-primary inline-flex min-h-[42px] items-center rounded-full px-5 text-[13px] font-medium'

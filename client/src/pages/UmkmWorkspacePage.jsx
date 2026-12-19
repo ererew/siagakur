@@ -18,6 +18,7 @@ import AgentHitlPanel from '../components/AgentHitlPanel.jsx';
 import BankDossierCard from '../components/BankDossierCard.jsx';
 import KurSimulationPanel from '../components/KurSimulationPanel.jsx';
 import QuickBookkeepingPanel from '../components/QuickBookkeepingPanel.jsx';
+import SiagaAssistantWidget from '../components/SiagaAssistantWidget.jsx';
 import WorkspaceSkeleton from '../components/WorkspaceSkeleton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AppLink, navigateTo } from '../lib/router.js';
@@ -1560,6 +1561,15 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {activeUmkmId && (
+        <SiagaAssistantWidget
+          umkmId={activeUmkmId}
+          businessName={profile?.business_name || ''}
+          simPlafon={simPlafon}
+          simTenor={simTenor}
+        />
+      )}
     </main>
   );
 }

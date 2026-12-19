@@ -112,7 +112,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           {mode === 'REGISTER' ? 'Daftar Akun UMKM Baru' : 'Masuk ke SiagaKur'}
         </h1>
         <p className="mt-2 text-[15px] text-[#5A6475]">
-          Masuk dengan akun Anda atau pilih salah satu akun uji coba di samping untuk langsung membuka portal.
+          Masuk dengan akun Anda di form berikut, atau gunakan mode cepat UMKM di samping untuk langsung mencoba workspace.
         </p>
       </div>
 
@@ -370,130 +370,98 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           )}
         </section>
 
-        {/* 1-Click 8 Demo Accounts Panel */}
+        {/* Mode Cepat Khusus UMKM */}
         <section
-          aria-label="Daftar 8 akun demo 4 peran"
+          aria-label="Masuk mode cepat khusus UMKM"
           className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-[#0B1220]">
-                Akun Uji Coba Siap Pakai (4 Peran)
+                Masuk Mode Cepat UMKM
               </h2>
               <p className="mt-1 text-[13px] text-[#5A6475]">
-                Klik <strong>Buka Portal</strong> untuk langsung masuk, atau klik <strong>Isi Form</strong> bila ingin mencoba login manual.
+                Pilih salah satu profil usaha contoh di bawah untuk langsung mencoba pembukuan, simulasi KUR, dan Asisten Siaga.
               </p>
             </div>
           </div>
 
           {demoLoading ? (
-            <p className="mt-6 text-[14px] text-[#5A6475]">Memuat daftar akun demo dari database...</p>
+            <p className="mt-6 text-[14px] text-[#5A6475]">Memuat daftar profil UMKM contoh...</p>
           ) : demoError ? (
             <p role="alert" className="mt-6 rounded-[14px] bg-[#FDE7E5] p-4 text-[13px] font-medium text-[#C5221F]">
               {demoError}
             </p>
-          ) : demoAccounts.length === 0 ? (
+          ) : demoAccounts.filter((a) => a.role === 'UMKM_OWNER').length === 0 ? (
             <p className="mt-6 rounded-[14px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
-              Belum ada akun demo di database. Jalankan npm run db:reset --prefix server terlebih dahulu.
+              Belum ada profil UMKM contoh di database. Jalankan seed database terlebih dahulu.
             </p>
           ) : (
-            <div className="mt-5 space-y-5">
-              {[
-                {
-                  role: 'UMKM_OWNER',
-                  heading: '1. Pemilik UMKM (5 Skenario Usaha)',
-                  subtitle: 'Workspace pembukuan, audit HITL, laporan PPh Final & Bank Consent',
-                },
-                {
-                  role: 'PEMBINA_UMKM',
-                  heading: '2. Pembina UMKM / Dinas Koperasi',
-                  subtitle: 'Persebaran kelayakan per kecamatan, prioritas binaan & monitoring aktivitas',
-                },
-                {
-                  role: 'BANK_ANALYST',
-                  heading: '3. Mitra Bank Penyalur KUR',
-                  subtitle: 'Review Dossier KUR khusus UMKM yang menyalakan Bank Consent',
-                },
-                {
-                  role: 'SUPER_ADMIN',
-                  heading: '4. Super Admin Sistem',
-                  subtitle: 'Akses lintas portal, kelola peran pengguna & observabilitas sistem',
-                },
-              ].map((group) => {
-                const groupAccounts = demoAccounts.filter((a) => a.role === group.role);
-                if (groupAccounts.length === 0) return null;
-                return (
-                  <div key={group.role} className="space-y-2.5">
-                    <div className="border-b border-[#0B1220]/8 pb-1.5">
-                      <h3 className="text-[14px] font-semibold text-[#0B1220]">{group.heading}</h3>
-                      <p className="text-[12px] text-[#5A6475]">{group.subtitle}</p>
-                    </div>
-                    {groupAccounts.map((acc) => {
-                      const isBusy = quickLoadingEmail === acc.email;
-                      const isCurrent = user?.email === acc.email;
-                      const isDefaultStarter = acc.email === 'sari.katering@siagakur.id';
-                      return (
-                        <div
-                          key={acc.email}
-                          className={`flex flex-col justify-between gap-3 rounded-[16px] border p-3.5 sm:flex-row sm:items-center ${
-                            isCurrent || isDefaultStarter
-                              ? 'border-[#1257E3]/35 bg-[#DCEBFD]/25'
-                              : 'border-[#0B1220]/8 bg-[#FCFCFE]'
-                          }`}
-                        >
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-[14px] font-semibold text-[#0B1220]">
-                                {acc.business_name || acc.organization_name || acc.full_name}
-                              </p>
-                              {isDefaultStarter && (
-                                <span className="inline-flex h-5 items-center rounded-full bg-[#1257E3] px-2 text-[11px] font-semibold text-[#FFFFFF]">
-                                  Mulai Cepat
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-0.5 text-[12px] text-[#0B1220]">
-                              <span className="font-medium text-[#5A6475]">Email:</span>{' '}
-                              <code className="font-semibold text-[#1257E3]">{acc.email}</code>
-                              {' | '}
-                              <span className="font-medium text-[#5A6475]">Password:</span>{' '}
-                              <code className="rounded bg-[#EEF2F8] px-1.5 py-0.5 font-semibold text-[#0B1220]">
-                                siagakur123
-                              </code>
-                            </p>
-                            <p className="mt-1 text-[12px] text-[#5A6475]">{acc.demo_hint}</p>
-                          </div>
-
-                          <div className="flex shrink-0 flex-wrap items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setMode('LOGIN');
-                                setEmail(acc.email);
-                                setPassword('siagakur123');
-                                setError('');
-                                navigateTo('/masuk', { replace: true });
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                              }}
-                              className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#EEF2F8] px-3.5 text-[12px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]"
-                            >
-                              Isi Form
-                            </button>
-                            <button
-                              type="button"
-                              disabled={Boolean(quickLoadingEmail)}
-                              onClick={() => handleQuickDemoLogin(acc.email)}
-                              className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1257E3] disabled:opacity-50"
-                            >
-                              {isBusy ? 'Membuka...' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
-                            </button>
-                          </div>
+            <div className="mt-5 space-y-2.5">
+              {demoAccounts
+                .filter((a) => a.role === 'UMKM_OWNER')
+                .map((acc) => {
+                  const isBusy = quickLoadingEmail === acc.email;
+                  const isCurrent = user?.email === acc.email;
+                  const isDefaultStarter = acc.email === 'sari.katering@siagakur.id';
+                  return (
+                    <div
+                      key={acc.email}
+                      className={`flex flex-col justify-between gap-3 rounded-[16px] border p-3.5 sm:flex-row sm:items-center ${
+                        isCurrent || isDefaultStarter
+                          ? 'border-[#1257E3]/35 bg-[#DCEBFD]/25'
+                          : 'border-[#0B1220]/8 bg-[#FCFCFE]'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-[14px] font-semibold text-[#0B1220]">
+                            {acc.business_name || acc.organization_name || acc.full_name}
+                          </p>
+                          {isDefaultStarter && (
+                            <span className="inline-flex h-5 items-center rounded-full bg-[#1257E3] px-2 text-[11px] font-semibold text-[#FFFFFF]">
+                              Mulai Cepat
+                            </span>
+                          )}
                         </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
+                        <p className="mt-0.5 text-[12px] text-[#5A6475]">
+                          <span>Email: </span>
+                          <span className="font-medium text-[#0B1220]">{acc.email}</span>
+                        </p>
+                        <p className="mt-1 text-[12px] text-[#5A6475]">{acc.demo_hint}</p>
+                      </div>
+
+                      <div className="flex shrink-0 flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMode('LOGIN');
+                            setEmail(acc.email);
+                            setPassword('siagakur123');
+                            setError('');
+                            navigateTo('/masuk', { replace: true });
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#EEF2F8] px-3.5 text-[12px] font-medium text-[#0B1220] transition-colors hover:bg-[#DCEBFD] hover:text-[#1257E3]"
+                        >
+                          Isi Form
+                        </button>
+                        <button
+                          type="button"
+                          disabled={Boolean(quickLoadingEmail)}
+                          onClick={() => handleQuickDemoLogin(acc.email)}
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1257E3] disabled:opacity-50"
+                        >
+                          {isBusy ? 'Membuka...' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+
+              <p className="pt-2 text-[12px] text-[#5A6475]">
+                Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form di samping.
+              </p>
             </div>
           )}
         </section>

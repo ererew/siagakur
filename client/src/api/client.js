@@ -194,3 +194,20 @@ export function updateAdminUserRole(userId, role) {
 export function getAdminSystemMetrics() {
   return apiRequest('/admin/system');
 }
+
+export function getAssistantMessages(umkmId) {
+  return apiRequest(`/agent/assistant/messages?umkm_id=${encodeURIComponent(umkmId)}`);
+}
+
+export function askAssistant(payload) {
+  return apiRequest('/agent/assistant/ask', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function clearAssistantMessages(umkmId) {
+  return apiRequest(`/agent/assistant/messages?umkm_id=${encodeURIComponent(umkmId)}`, {
+    method: 'DELETE',
+  });
+}

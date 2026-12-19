@@ -19,6 +19,7 @@ async function setupDatabase() {
     console.log('[SiagaKur DB] Resetting existing tables...');
     await pool.query(
       `TRUNCATE
+         assistant_messages,
          system_error_logs,
          ai_invocation_logs,
          user_activity_logs,

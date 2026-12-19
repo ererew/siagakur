@@ -136,6 +136,20 @@ CREATE TABLE IF NOT EXISTS system_error_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS assistant_messages (
+  id SERIAL PRIMARY KEY,
+  umkm_id INTEGER NOT NULL REFERENCES umkm_profiles(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  role VARCHAR(20) NOT NULL CHECK (role IN ('user', 'assistant')),
+  content TEXT NOT NULL,
+  source VARCHAR(20) NOT NULL DEFAULT 'USER' CHECK (source IN ('USER', 'GROQ', 'RULE_FALLBACK')),
+  suggested_actions JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_assistant_messages_umkm
+  ON assistant_messages (umkm_id, created_at DESC, id DESC);
+
 CREATE INDEX IF NOT EXISTS idx_umkm_profiles_user
   ON umkm_profiles (user_id);
 
