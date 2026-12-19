@@ -101,7 +101,7 @@ export default function PembinaPortalPage({ pathname }) {
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
             Halaman ini hanya dapat diakses menggunakan akun Pembina UMKM (atau Mitra Bank untuk
-            statistik agregat wilayah) dan Super Admin.
+            statistik kelayakan wilayah) dan Super Admin.
           </p>
           <AppLink
             to="/masuk"
@@ -132,7 +132,7 @@ export default function PembinaPortalPage({ pathname }) {
             {view === 'PRIORITAS'
               ? 'Prioritas Pendampingan UMKM Binaan'
               : view === 'AKTIVITAS'
-                ? 'Monitoring Aktivitas Ekosistem'
+                ? 'Pemantauan Aktivitas Pengguna'
                 : 'Persebaran Kelayakan KUR Wilayah'}
           </h1>
           <p className="mt-1.5 text-[15px] text-[#5A6475]">
@@ -176,7 +176,7 @@ export default function PembinaPortalPage({ pathname }) {
                     : 'bg-[#EEF2F8] text-[#0B1220] hover:bg-[#DCEBFD]'
                 }`}
               >
-                Monitoring Aktivitas
+                Pemantauan Aktivitas
               </AppLink>
             </>
           )}

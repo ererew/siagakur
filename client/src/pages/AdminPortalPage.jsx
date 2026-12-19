@@ -16,16 +16,17 @@ function getAdminView(pathname) {
 }
 
 const FEATURE_LABELS = {
-  parse_transaction: 'Parser Teks Transaksi Harian',
-  audit_narrative_pending: 'Narasi Evaluasi Awal',
-  audit_narrative_approved: 'Narasi Final Dossier',
+  parse_transaction: 'Pencatatan Transaksi Harian',
+  audit_narrative_pending: 'Ringkasan Evaluasi Awal',
+  audit_narrative_approved: 'Ringkasan Final Dossier',
+  assistant_qa: 'Tanya Jawab Asisten Siaga',
 };
 
 const PORTAL_SHORTCUTS = [
   {
     to: '/pembina/aktivitas',
-    title: 'Monitoring Aktivitas',
-    desc: 'Pantau log aktivitas harian pengguna lintas peran secara real-time.',
+    title: 'Pemantauan Aktivitas',
+    desc: 'Pantau riwayat aktivitas harian pengguna di seluruh portal.',
   },
   {
     to: '/pembina/prioritas',
@@ -34,13 +35,13 @@ const PORTAL_SHORTCUTS = [
   },
   {
     to: '/pembina',
-    title: 'Persebaran Agregat Wilayah',
+    title: 'Ringkasan Wilayah',
     desc: 'Statistik kelayakan KUR per kecamatan dan tren keaktifan bulanan.',
   },
   {
     to: '/bank',
     title: 'Portal Verifikasi Mitra Bank',
-    desc: 'Tinjau pengajuan Dossier KUR dari UMKM yang menyalakan Bank Consent.',
+    desc: 'Tinjau pengajuan berkas KUR dari UMKM yang telah memberi izin akses.',
   },
   {
     to: '/admin/pengguna',
@@ -49,8 +50,8 @@ const PORTAL_SHORTCUTS = [
   },
   {
     to: '/admin/sistem',
-    title: 'Observabilitas Sistem',
-    desc: 'Ukuran database PostgreSQL, telemetri GROQ vs Fallback, dan error log.',
+    title: 'Kesehatan Sistem',
+    desc: 'Ukuran basis data, penggunaan layanan AI, dan catatan gangguan.',
   },
 ];
 
@@ -115,7 +116,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             Portal Khusus Super Admin SiagaKur
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
-            Halaman pengelolaan peran pengguna dan observabilitas sistem hanya dapat dibuka dengan
+            Halaman pengelolaan peran pengguna dan kesehatan sistem hanya dapat dibuka dengan
             akun Administrator Sistem.
           </p>
           <AppLink
@@ -137,13 +138,13 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             {view === 'PENGGUNA'
               ? 'Kelola Pengguna & Hak Akses'
               : view === 'SISTEM'
-                ? 'Observabilitas Sistem & Telemetri AI'
+                ? 'Kesehatan Sistem & Layanan AI'
                 : 'Portal Super Admin SiagaKur'}
           </h1>
           <p className="mt-1.5 text-[15px] text-[#5A6475]">
             {view === 'PENGGUNA'
-              ? 'Atur peran akun pengguna; peran Super Admin hanya dapat diubah dari database.'
-              : 'Ringkasan kesehatan layanan, pemakaian parser, dan log sistem terbaru.'}
+              ? 'Atur peran akun pengguna; peran Super Admin dikunci untuk keamanan sistem.'
+              : 'Ringkasan kesehatan layanan, penggunaan mode AI, dan catatan gangguan terbaru.'}
           </p>
         </div>
 
@@ -151,7 +152,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           {[
             { to: '/admin', id: 'IKHTISAR', label: 'Ikhtisar Portal' },
             { to: '/admin/pengguna', id: 'PENGGUNA', label: 'Kelola Pengguna' },
-            { to: '/admin/sistem', id: 'SISTEM', label: 'Sistem & Telemetri' },
+            { to: '/admin/sistem', id: 'SISTEM', label: 'Kesehatan Sistem' },
           ].map((tab) => (
             <AppLink
               key={tab.id}
@@ -177,7 +178,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
 
       {loading ? (
         <div className="mt-8 rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-8 text-[14px] text-[#5A6475]">
-          Memuat data administrasi dari PostgreSQL...
+          Memuat data administrasi...
         </div>
       ) : view === 'IKHTISAR' && systemData ? (
         <div className="mt-6 space-y-6">
@@ -185,14 +186,14 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             <p className="text-[12px] font-semibold uppercase tracking-wide text-[#1257E3]">
               Status Sistem Terkini
             </p>
-            <p className="mt-1 text-[14px] text-[#0B1220]">
+            <p className="mt-1 text-[14px] tabular-nums text-[#0B1220]">
               {systemData.metrics.total_users} akun terdaftar ({systemData.metrics.total_umkm} profil UMKM,{' '}
-              {systemData.metrics.total_transactions} transaksi), ukuran database{' '}
-              <strong>{systemData.metrics.db_size_pretty}</strong>, mode parser aktif:{' '}
+              {systemData.metrics.total_transactions} transaksi), ukuran basis data{' '}
+              <strong>{systemData.metrics.db_size_pretty}</strong>, mode pencatatan aktif:{' '}
               <strong>
                 {(SOURCE_META[systemData.metrics.ai_active_mode] || SOURCE_META.RULE_FALLBACK).label}
               </strong>, dan{' '}
-              <strong>{systemData.recent_errors.length}</strong> error server tercatat.
+              <strong>{systemData.recent_errors.length}</strong> gangguan server tercatat.
             </p>
           </div>
 
@@ -291,13 +292,13 @@ export default function AdminPortalPage({ pathname, onNotify }) {
               </dd>
             </div>
             <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
-              <dt className="text-[13px] font-medium text-[#5A6475]">Ukuran Database</dt>
+              <dt className="text-[13px] font-medium text-[#5A6475]">Ukuran Basis Data</dt>
               <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1257E3]">
                 {systemData.metrics.db_size_pretty}
               </dd>
             </div>
             <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
-              <dt className="text-[13px] font-medium text-[#5A6475]">Status PostgreSQL</dt>
+              <dt className="text-[13px] font-medium text-[#5A6475]">Status Basis Data</dt>
               <dd className="mt-2 inline-flex items-center gap-2 text-[22px] font-semibold text-[#176B39]">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#176B39]" />
                 <span>Sehat</span>
@@ -322,7 +323,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
 
               {systemData.ai_usage_7d.length === 0 ? (
                 <p className="mt-5 rounded-[14px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
-                  Belum ada log pemanggilan parser/narasi dalam 7 hari terakhir.
+                  Belum ada catatan penggunaan layanan AI dalam 7 hari terakhir.
                 </p>
               ) : (
                 <div className="mt-5 space-y-4">
@@ -346,14 +347,14 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                             <div
                               className="h-full bg-[#176B39]"
                               style={{ width: `${groqPct}%` }}
-                              title={`GROQ: ${groqPct}%`}
+                              title={`AI Aktif: ${groqPct}%`}
                             />
                           )}
                           {fbPct > 0 && (
                             <div
                               className="h-full bg-[#1257E3]"
                               style={{ width: `${fbPct}%` }}
-                              title={`RULE_FALLBACK: ${fbPct}%`}
+                              title={`Mode Otomatis: ${fbPct}%`}
                             />
                           )}
                         </div>
@@ -367,15 +368,15 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             {/* Server Error Logs */}
             <section className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6 lg:col-span-5">
               <h2 className="text-[18px] font-semibold text-[#0B1220]">
-                Log Error Server Terbaru
+                Catatan Gangguan Server
               </h2>
               <p className="mt-1 text-[13px] text-[#5A6475]">
-                Hanya mencatat exception HTTP 500 nyata pada backend.
+                Mencatat gangguan teknis yang terjadi pada layanan server.
               </p>
 
               {systemData.recent_errors.length === 0 ? (
                 <div className="mt-5 rounded-[16px] bg-[#DFF5E4]/65 p-4 text-[13px] font-medium text-[#176B39]">
-                  0 error tercatat. Seluruh permintaan API berjalan normal tanpa kegagalan server.
+                  Tidak ada gangguan tercatat. Seluruh layanan berjalan normal.
                 </div>
               ) : (
                 <div className="mt-4 divide-y divide-[#0B1220]/8">
@@ -392,15 +393,15 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             </section>
           </div>
 
-          {/* RBAC Reference Table */}
+          {/* Access Control Summary */}
           <section className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[18px] font-semibold text-[#0B1220]">
-                  Matriks Hak Akses Rute (RBAC)
+                  Ringkasan Hak Akses Halaman
                 </h2>
                 <p className="mt-1 text-[13px] text-[#5A6475]">
-                  Referensi pembatasan akses endpoint dan halaman pada ekosistem SiagaKur.
+                  Daftar halaman yang dapat diakses oleh masing-masing peran pengguna.
                 </p>
               </div>
               <AppLink

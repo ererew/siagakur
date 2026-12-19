@@ -108,7 +108,7 @@ export default function BankPortalPage({ onNotify }) {
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#5A6475]">
             Masuk menggunakan akun Analis Bank atau Super Admin untuk meninjau berkas Dossier KUR
-            dari UMKM yang telah memberikan izin akses (Bank Consent).
+            dari UMKM yang telah memberikan izin akses bank.
           </p>
           <AppLink
             to="/masuk"
@@ -145,7 +145,7 @@ export default function BankPortalPage({ onNotify }) {
           to="/pembina"
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#EEF2F8] px-5 text-[14px] font-medium text-[#0B1220] hover:bg-[#DCEBFD] hover:text-[#1257E3]"
         >
-          Lihat Statistik Agregat Wilayah
+          Lihat Statistik Wilayah
         </AppLink>
       </div>
 
@@ -172,7 +172,7 @@ export default function BankPortalPage({ onNotify }) {
 
           <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
-              <dt className="text-[13px] font-medium text-[#5A6475]">Menunggu Review</dt>
+              <dt className="text-[13px] font-medium text-[#5A6475]">Menunggu Peninjauan</dt>
               <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1257E3]">
                 {counts.waiting_count}
               </dd>
@@ -190,7 +190,7 @@ export default function BankPortalPage({ onNotify }) {
               </dd>
             </div>
             <div className="rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5">
-              <dt className="text-[13px] font-medium text-[#5A6475]">Total Mengizinkan Consent</dt>
+              <dt className="text-[13px] font-medium text-[#5A6475]">Total Memberi Izin Akses</dt>
               <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0B1220]">
                 {counts.consented_total}
               </dd>
@@ -298,7 +298,7 @@ export default function BankPortalPage({ onNotify }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-semibold text-[#176B39]">
-                    Bank Consent Terverifikasi
+                    Izin Akses Bank Aktif
                   </span>
                   <h2 id="bank-review-modal-title" className="mt-2 text-[22px] font-semibold text-[#0B1220]">
                     Dossier KUR: {selected.business_name}

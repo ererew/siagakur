@@ -84,37 +84,37 @@ export async function updateUserRoleByAdmin(targetUserId, nextRole, adminUser) {
 const PERMISSION_MATRIX = [
   {
     route: '/workspace',
-    description: 'Workspace Pembukuan Cepat, Audit HITL, Simulasi KUR, Pajak & Bank Consent',
+    description: 'Ruang kerja UMKM untuk pembukuan kas, verifikasi berkas, simulasi KUR, pajak, dan izin bank',
     roles: ['UMKM_OWNER', 'SUPER_ADMIN'],
   },
   {
     route: '/pembina',
-    description: 'Persebaran Kelayakan KUR Agregat per Kecamatan & Tren Bulanan',
+    description: 'Ringkasan kelayakan KUR per kecamatan dan tren keaktifan bulanan',
     roles: ['PEMBINA_UMKM', 'BANK_ANALYST', 'SUPER_ADMIN'],
   },
   {
     route: '/pembina/prioritas',
-    description: 'Daftar Prioritas Pendampingan UMKM Binaan',
+    description: 'Daftar prioritas pendampingan UMKM binaan',
     roles: ['PEMBINA_UMKM', 'SUPER_ADMIN'],
   },
   {
     route: '/pembina/aktivitas',
-    description: 'Monitoring Aktivitas Harian Pengguna Lintas Peran',
+    description: 'Pemantauan aktivitas harian pengguna di seluruh portal',
     roles: ['PEMBINA_UMKM', 'SUPER_ADMIN'],
   },
   {
     route: '/bank',
-    description: 'Verifikasi Dossier KUR UMKM yang Mengizinkan Bank Consent',
+    description: 'Peninjauan berkas pengajuan KUR dari UMKM yang memberi izin akses',
     roles: ['BANK_ANALYST', 'SUPER_ADMIN'],
   },
   {
     route: '/admin/pengguna',
-    description: 'Manajemen Akun & Pengaturan Peran Pengguna Non-Super-Admin',
+    description: 'Pengelolaan akun dan pengaturan peran pengguna',
     roles: ['SUPER_ADMIN'],
   },
   {
     route: '/admin/sistem',
-    description: 'Observabilitas Database PostgreSQL, Telemetri AI/Fallback & Error Log',
+    description: 'Pemantauan kesehatan sistem, penggunaan layanan AI, dan catatan gangguan',
     roles: ['SUPER_ADMIN'],
   },
 ];
