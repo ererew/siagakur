@@ -59,8 +59,8 @@ export default function KurSimulationPanel({
       aria-labelledby="heading-simulasi"
       className="no-print space-y-6"
     >
-      {/* Satu Featured Sky Card di dashboard sesuai sistem Clearday */}
-      <div className="clearday-featured-sky rounded-[20px] p-6 sm:p-8">
+      {/* Dark Topographic Contour Simulation Card (desain.md) */}
+      <div className="clearday-featured-sky rounded-[20px] border border-[#C8A282]/35 p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2
@@ -69,7 +69,7 @@ export default function KurSimulationPanel({
             >
               Simulasi dan Skor KUR
             </h2>
-            <p className="mt-1 text-[13px] tabular-nums text-[#EDF4FF]">
+            <p className="mt-1 text-[13px] tabular-nums text-[#E6D5C3]">
               Simulasi cicilan bunga KUR {evaluation?.annual_interest_rate ?? '6.00'}% per tahun
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function KurSimulationPanel({
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[14px] font-medium text-[#EDF4FF]">Skor Kesiapan</p>
+            <p className="text-[14px] font-medium text-[#E6D5C3]">Skor Kesiapan</p>
             <p className="mt-1 inline-flex items-baseline overflow-hidden text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#FFFFFF] tabular-nums sm:text-[40px]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -108,7 +108,7 @@ export default function KurSimulationPanel({
           </div>
 
           <div className="text-right">
-            <p className="text-[14px] font-medium text-[#EDF4FF]">Rasio Cicilan (DSR)</p>
+            <p className="text-[14px] font-medium text-[#E6D5C3]">Rasio Cicilan (DSR)</p>
             <p className="mt-1 inline-flex overflow-hidden text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums sm:text-[30px]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span

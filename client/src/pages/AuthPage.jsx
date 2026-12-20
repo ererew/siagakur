@@ -151,7 +151,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 .getElementById('mode-cepat-umkm')
                 ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1257E3]/25 bg-[#DCEBFD]/70 px-4 text-[13px] font-medium text-[#1257E3] transition-colors hover:bg-[#1257E3] hover:text-[#FFFFFF]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C8A282]/50 bg-[#FFF1E6] px-4 text-[13px] font-medium text-[#D94E04] transition-colors hover:bg-[#D94E04] hover:text-[#FFFFFF]"
           >
             <span>Langsung Coba Profil Contoh</span>
             <svg
@@ -194,7 +194,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
           className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
         >
-          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#EEF2F8] p-1">
+          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F3F1ED] p-1">
             <button
               type="button"
               onClick={() => {
@@ -203,8 +203,8 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               }}
               className={`min-h-[42px] rounded-full text-[14px] font-medium transition-colors ${
                 mode === 'LOGIN'
-                  ? 'bg-[#FFFFFF] text-[#0B1220] shadow-xs'
-                  : 'text-[#5A6475] hover:text-[#0B1220]'
+                  ? 'bg-[#D94E04] text-[#FFFFFF] shadow-xs'
+                  : 'text-[#57534E] hover:text-[#18181B]'
               }`}
             >
               Masuk Akun
@@ -217,8 +217,8 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               }}
               className={`min-h-[42px] rounded-full text-[14px] font-medium transition-colors ${
                 mode === 'REGISTER'
-                  ? 'bg-[#FFFFFF] text-[#0B1220] shadow-xs'
-                  : 'text-[#5A6475] hover:text-[#0B1220]'
+                  ? 'bg-[#D94E04] text-[#FFFFFF] shadow-xs'
+                  : 'text-[#57534E] hover:text-[#18181B]'
               }`}
             >
               Daftar UMKM
@@ -476,8 +476,8 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                       key={acc.email}
                       className={`flex flex-col justify-between gap-3 rounded-[16px] border p-3.5 sm:flex-row sm:items-center ${
                         isCurrent || isDefaultStarter
-                          ? 'border-[#1257E3]/35 bg-[#DCEBFD]/25'
-                          : 'border-[#0B1220]/8 bg-[#FCFCFE]'
+                          ? 'border-[#C8A282]/70 bg-[#FFF1E6]/55'
+                          : 'border-[#E7E5E4] bg-[#FAF8F5]'
                       }`}
                     >
                       <div className="min-w-0">
@@ -517,7 +517,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                           type="button"
                           disabled={Boolean(quickLoadingEmail)}
                           onClick={() => handleQuickDemoLogin(acc.email)}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0B1220] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1257E3] disabled:opacity-50"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#231812] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#D94E04] disabled:opacity-50"
                         >
                           {isBusy ? 'Membuka...' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
                         </button>

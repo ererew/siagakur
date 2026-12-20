@@ -222,7 +222,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
       annotation = annotate(accentRef.current, {
         type: 'underline',
-        color: '#1257E3',
+        color: '#D94E04',
         strokeWidth: 1.75,
         iterations: 1,
         padding: [0, 0, 2, 0],
@@ -516,7 +516,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       label: 'Rata-rata Laba Bersih / Bulan',
       value: evaluation?.monthly_net_profit,
       note: 'Basis perhitungan rasio cicilan (DSR)',
-      toneClass: 'text-[#1257E3]',
+      toneClass: 'text-[#D94E04]',
     },
   ];
 
@@ -564,13 +564,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       {/* Header & SQL Status */}
       <div id="top-dashboard" className="no-print flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0B1220] md:text-[36px]">
+          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#18181B] md:text-[36px]">
             Pembukuan dan Simulasi{' '}
-            <span ref={accentRef} className="inline-block whitespace-nowrap text-[#1257E3]">
+            <span ref={accentRef} className="inline-block whitespace-nowrap text-[#D94E04]">
               KUR UMKM
             </span>
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#5A6475]">
+          <p className="mt-1.5 text-[15px] text-[#57534E]">
             Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda.
           </p>
         </div>
@@ -711,10 +711,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         ))}
       </dl>
 
-      {/* Sub-Portal Tabs */}
+      {/* Sub-Portal Tabs (Segmented Pill Style) */}
       <nav
         aria-label="Sub-menu workspace UMKM"
-        className="no-print mt-6 flex flex-wrap gap-2 border-b border-[#0B1220]/10 pb-4"
+        className="no-print mt-6 flex flex-wrap gap-2 border-b border-[#E7E5E4] pb-4"
       >
         {[
           { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
@@ -729,8 +729,8 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               aria-current={active ? 'page' : undefined}
               className={`inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium transition-colors ${
                 active
-                  ? 'bg-[#1257E3] text-[#FFFFFF]'
-                  : 'bg-[#EEF2F8] text-[#0B1220] hover:bg-[#DCEBFD] hover:text-[#1257E3]'
+                  ? 'bg-[#D94E04] text-[#FFFFFF] shadow-xs'
+                  : 'bg-[#F3F1ED] text-[#18181B] hover:bg-[#FFF1E6] hover:text-[#D94E04]'
               }`}
             >
               {tab.label}

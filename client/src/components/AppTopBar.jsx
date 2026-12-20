@@ -8,6 +8,7 @@ function getNavItemsForRole(user) {
   if (!user) {
     return [
       { to: '/', label: 'Beranda' },
+      { to: '/#fitur', label: 'Fitur' },
       { to: '/#cara-kerja', label: 'Cara Kerja' },
     ];
   }
@@ -45,12 +46,21 @@ function getNavItemsForRole(user) {
   ];
 }
 
-function isLinkActive(itemTo, pathname, hash) {
-  if (itemTo === '/#cara-kerja') {
-    return pathname === '/' && hash === '#cara-kerja';
-  }
-  if (itemTo === '/') {
-    return pathname === '/' && hash !== '#cara-kerja';
+function isLinkActive(itemTo, pathname, hash, activeLandingSection) {
+  if (pathname === '/') {
+    if (itemTo === '/#fitur') {
+      return activeLandingSection === 'fitur' || hash === '#fitur';
+    }
+    if (itemTo === '/#cara-kerja') {
+      return activeLandingSection === 'cara-kerja' || hash === '#cara-kerja';
+    }
+    if (itemTo === '/') {
+      return (
+        activeLandingSection === 'beranda' &&
+        hash !== '#fitur' &&
+        hash !== '#cara-kerja'
+      );
+    }
   }
   return pathname === itemTo;
 }
@@ -60,6 +70,7 @@ export default function AppTopBar({ pathname, hash }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeLandingSection, setActiveLandingSection] = useState('beranda');
   const menuBtnRef = useRef(null);
   const closeBtnRef = useRef(null);
   const accountWrapRef = useRef(null);
@@ -82,11 +93,24 @@ export default function AppTopBar({ pathname, hash }) {
     : 'S';
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+      if (pathname !== '/') return;
+      const caraKerjaEl = document.getElementById('cara-kerja');
+      const fiturEl = document.getElementById('fitur');
+      const offset = window.scrollY + 140;
+      if (caraKerjaEl && offset >= caraKerjaEl.offsetTop) {
+        setActiveLandingSection('cara-kerja');
+      } else if (fiturEl && offset >= fiturEl.offsetTop) {
+        setActiveLandingSection('fitur');
+      } else {
+        setActiveLandingSection('beranda');
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -150,7 +174,7 @@ export default function AppTopBar({ pathname, hash }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollRailScale }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[#1257E3]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[#E85D04]"
       />
 
       <a
@@ -190,14 +214,14 @@ export default function AppTopBar({ pathname, hash }) {
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => {
-              const active = isLinkActive(item.to, pathname, hash);
+              const active = isLinkActive(item.to, pathname, hash, activeLandingSection);
               return (
                 <AppLink
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
                   className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[14px] font-medium transition-colors duration-200 ${
-                    active ? 'text-[#1257E3]' : 'clearday-nav-underline text-[#0B1220] hover:bg-[#EEF2F8]/70'
+                    active ? 'text-[#D94E04]' : 'clearday-nav-underline text-[#18181B] hover:bg-[#F3F1ED]'
                   }`}
                 >
                   {active && (
@@ -205,7 +229,7 @@ export default function AppTopBar({ pathname, hash }) {
                       layoutId="app-topbar-active"
                       aria-hidden="true"
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#DCEBFD]/85"
+                      className="absolute inset-0 rounded-full bg-[#FFF1E6]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -219,23 +243,17 @@ export default function AppTopBar({ pathname, hash }) {
               <>
                 <AppLink
                   to="/masuk"
-                  className="clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8]"
+                  className="clearday-ease inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium text-[#18181B] transition-colors hover:bg-[#F3F1ED]"
                 >
                   Masuk Akun
                 </AppLink>
                 <AppLink
                   to="/daftar"
-                  className="clearday-cta-wipe min-h-[44px] rounded-full px-5 text-[14px] font-medium"
+                  className="warm-cta-pill min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
                 >
-                  <span className="clearday-cta-wipe-base">
-                    <span>Daftar UMKM</span>
-                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
-                    </svg>
-                  </span>
-                  <span aria-hidden="true" className="clearday-cta-wipe-invert">
-                    <span>Daftar UMKM</span>
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                  <span>Daftar UMKM</span>
+                  <span aria-hidden="true" className="warm-cta-pill-icon">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
                       <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
                     </svg>
                   </span>
@@ -249,11 +267,11 @@ export default function AppTopBar({ pathname, hash }) {
                   aria-expanded={accountOpen}
                   aria-haspopup="menu"
                   onClick={() => setAccountOpen((prev) => !prev)}
-                  className="clearday-ease inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#0B1220]/10 bg-[#FFFFFF] py-1 pl-1.5 pr-3.5 text-[14px] font-medium text-[#0B1220] transition-colors hover:bg-[#EEF2F8]"
+                  className="clearday-ease inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#E7E5E4] bg-[#FFFFFF] py-1 pl-1.5 pr-3.5 text-[14px] font-medium text-[#18181B] transition-colors hover:bg-[#F3F1ED]"
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1257E3] text-[13px] font-semibold text-[#FFFFFF]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#D94E04] text-[13px] font-semibold text-[#FFFFFF]"
                   >
                     {userInitial}
                   </span>
