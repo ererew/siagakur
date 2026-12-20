@@ -197,7 +197,7 @@ export default function AppTopBar({ pathname, hash }) {
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
                   className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[14px] font-medium transition-colors duration-200 ${
-                    active ? 'text-[#1257E3]' : 'text-[#0B1220] hover:bg-[#EEF2F8]/70'
+                    active ? 'text-[#1257E3]' : 'clearday-nav-underline text-[#0B1220] hover:bg-[#EEF2F8]/70'
                   }`}
                 >
                   {active && (

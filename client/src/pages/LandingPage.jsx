@@ -193,14 +193,19 @@ export default function LandingPage() {
 
     const onResize = () => scheduleRemount(false);
 
+    let heroRiseTimer = null;
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (!cancelled) {
-          rafId = requestAnimationFrame(() => mountAnnotation(true));
+          heroRiseTimer = setTimeout(() => {
+            rafId = requestAnimationFrame(() => mountAnnotation(true));
+          }, 700);
         }
       });
     } else {
-      rafId = requestAnimationFrame(() => mountAnnotation(true));
+      heroRiseTimer = setTimeout(() => {
+        rafId = requestAnimationFrame(() => mountAnnotation(true));
+      }, 700);
     }
 
     let resizeObserver = null;
@@ -223,6 +228,7 @@ export default function LandingPage() {
     return () => {
       cancelled = true;
       clearTimeout(resizeTimer);
+      clearTimeout(heroRiseTimer);
       if (rafId !== null) cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
@@ -249,7 +255,14 @@ export default function LandingPage() {
     }
   }
 
+  function handleSpotlightMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--x', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--y', `${event.clientY - rect.top}px`);
+  }
+
   const activeStep = WORKFLOW_STEPS[activeStepIdx] || WORKFLOW_STEPS[0];
+  const timelineScale = (activeStepIdx + 1) / WORKFLOW_STEPS.length;
   const txMeta = parseResult ? TX_TYPE_META[parseResult.tx_type] || TX_TYPE_META.EXPENSE : null;
   const srcMeta = parseResult
     ? SOURCE_META[parseResult.source] || SOURCE_META.RULE_FALLBACK
@@ -261,17 +274,31 @@ export default function LandingPage() {
       <section ref={heroSectionRef} className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="min-w-0 lg:col-span-7">
           <h1 className="text-[32px] font-medium leading-[1.15] tracking-[-0.03em] text-[#0B1220] sm:text-[40px] lg:text-[46px]">
-            Pembukuan Harian UMKM Menjadi{' '}
-            <span ref={accentRef} className="text-[#1257E3]">
-              Dossier KUR Siap-Bank
+            <span className="block overflow-hidden">
+              <span className="clearday-hero-rise" style={{ animationDelay: '60ms' }}>
+                Pembukuan Harian UMKM Menjadi
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1.5">
+              <span className="clearday-hero-rise" style={{ animationDelay: '150ms' }}>
+                <span ref={accentRef} className="text-[#1257E3]">
+                  Dossier KUR Siap-Bank
+                </span>
+              </span>
             </span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-[#5A6475] sm:text-[17px]">
+          <p
+            className="clearday-hero-fade mt-4 max-w-xl text-[16px] leading-[1.6] text-[#5A6475] sm:text-[17px]"
+            style={{ animationDelay: '240ms' }}
+          >
             Rapikan kas harian usaha, ukur kesiapan KUR, dan bagikan berkas resmi ke bank atas izin Anda.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div
+            className="clearday-hero-fade mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+            style={{ animationDelay: '320ms' }}
+          >
             {user ? (
               <>
                 <AppLink
@@ -457,42 +484,64 @@ export default function LandingPage() {
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <ScrollFadeUp delay={0.06} className="lg:col-span-5">
-            <div role="tablist" aria-label="Tahapan cara kerja SiagaKur" className="flex flex-col gap-3">
-              {WORKFLOW_STEPS.map((step, idx) => {
-                const selected = idx === activeStepIdx;
-                return (
-                  <button
-                    key={step.num}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveStepIdx(idx)}
-                    className={`flex min-h-[72px] w-full items-start gap-3.5 rounded-[18px] border p-4 text-left transition-all ${
-                      selected
-                        ? 'border-[#1257E3] bg-[#DCEBFD]/55 shadow-sm'
-                        : 'border-[#0B1220]/8 bg-[#FFFFFF] hover:border-[#0B1220]/20 hover:bg-[#EEF2F8]/60'
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-[13px] font-semibold tabular-nums ${
-                        selected
-                          ? 'bg-[#1257E3] text-[#FFFFFF]'
-                          : 'bg-[#EEF2F8] text-[#0B1220]'
-                      }`}
-                    >
-                      {step.num}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-[#0B1220]">
-                        {step.title}
-                      </span>
-                      <span className="mt-0.5 block text-[13px] text-[#5A6475]">
-                        {step.summary}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="relative pl-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-4 left-[5px] top-4 w-[2px] rounded-full bg-[#0B1220]/10"
+              >
+                <div
+                  className="h-full w-full origin-top rounded-full bg-[#1257E3] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ transform: `scaleY(${timelineScale})` }}
+                />
+              </div>
+
+              <div role="tablist" aria-label="Tahapan cara kerja SiagaKur" className="flex flex-col gap-3">
+                {WORKFLOW_STEPS.map((step, idx) => {
+                  const selected = idx === activeStepIdx;
+                  const reached = idx <= activeStepIdx;
+                  return (
+                    <div key={step.num} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute -left-7 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 transition-colors duration-300 ${
+                          reached
+                            ? 'border-[#1257E3] bg-[#1257E3]'
+                            : 'border-[#0B1220]/25 bg-[#FCFCFE]'
+                        }`}
+                      />
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => setActiveStepIdx(idx)}
+                        className={`flex min-h-[72px] w-full items-start gap-3.5 rounded-[18px] border p-4 text-left transition-all ${
+                          selected
+                            ? 'border-[#1257E3] bg-[#DCEBFD]/55 shadow-sm'
+                            : 'border-[#0B1220]/8 bg-[#FFFFFF] hover:border-[#0B1220]/20 hover:bg-[#EEF2F8]/60'
+                        }`}
+                      >
+                        <span
+                          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] text-[13px] font-semibold tabular-nums ${
+                            selected
+                              ? 'bg-[#1257E3] text-[#FFFFFF]'
+                              : 'bg-[#EEF2F8] text-[#0B1220]'
+                          }`}
+                        >
+                          {step.num}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[15px] font-semibold text-[#0B1220]">
+                            {step.title}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] text-[#5A6475]">
+                            {step.summary}
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </ScrollFadeUp>
 
@@ -566,7 +615,8 @@ export default function LandingPage() {
           {UMKM_CAPABILITIES.map((card, idx) => (
             <ScrollFadeUp key={card.id} delay={idx * 0.06} className="h-full">
               <article
-                className={`flex h-full flex-col justify-between rounded-[20px] border p-6 ${
+                onMouseMove={handleSpotlightMove}
+                className={`clearday-spotlight-card flex h-full flex-col justify-between rounded-[20px] border p-6 ${
                   card.recommended
                     ? 'border-[#1257E3]/30 bg-[#FFFFFF] shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
                     : 'border-[#0B1220]/8 bg-[#FFFFFF]'
