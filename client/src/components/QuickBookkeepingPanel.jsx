@@ -116,9 +116,9 @@ export default function QuickBookkeepingPanel({
     return transactions;
   }, [transactions, activeFilter]);
 
-  async function handleParseSubmit(event) {
-    event.preventDefault();
-    const cleaned = rawText.trim();
+  async function handleParseSubmit(event, customText = null) {
+    if (event) event.preventDefault();
+    const cleaned = String(customText ?? rawText).trim();
     if (!cleaned) {
       setParseError('Tuliskan catatan transaksi terlebih dahulu sebelum dianalisis.');
       return;
@@ -246,11 +246,13 @@ export default function QuickBookkeepingPanel({
             <button
               key={sample}
               type="button"
+              disabled={parsing}
               onClick={() => {
                 setRawText(sample);
                 setParseError('');
+                handleParseSubmit(null, sample);
               }}
-              className="clearday-ease inline-flex min-h-[44px] items-center rounded-full bg-[#EEF2F8] px-4 py-2 text-left text-[13px] font-medium text-[#0B1220] transition-colors duration-150 hover:bg-[#FFFFFF] hover:ring-1 hover:ring-[#0B1220]/16"
+              className="clearday-ease inline-flex min-h-[44px] items-center rounded-full bg-[#EEF2F8] px-4 py-2 text-left text-[13px] font-medium text-[#0B1220] transition-colors duration-150 hover:bg-[#FFFFFF] hover:ring-1 hover:ring-[#0B1220]/16 disabled:opacity-60"
             >
               {sample}
             </button>

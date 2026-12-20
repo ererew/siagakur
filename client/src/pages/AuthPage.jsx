@@ -141,8 +141,33 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           {mode === 'REGISTER' ? 'Daftar Akun UMKM Baru' : 'Masuk ke SiagaKur'}
         </h1>
         <p className="mt-2 text-[15px] text-[#5A6475]">
-          Masuk dengan akun Anda di form berikut, atau gunakan mode cepat UMKM di samping untuk langsung mencoba workspace.
+          Masuk dengan akun Anda pada form berikut, atau gunakan mode cepat UMKM pada daftar profil contoh untuk langsung mencoba workspace.
         </p>
+        <div className="mt-4 lg:hidden">
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById('mode-cepat-umkm')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1257E3]/25 bg-[#DCEBFD]/70 px-4 text-[13px] font-medium text-[#1257E3] transition-colors hover:bg-[#1257E3] hover:text-[#FFFFFF]"
+          >
+            <span>Langsung Coba Profil Contoh</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5"
+            >
+              <path d="M8 3.5v9M4.5 9l3.5 3.5L11.5 9" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {user && (
@@ -404,8 +429,9 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         {/* Mode Cepat Khusus UMKM */}
         <ScrollFadeUp delay={0.08} className="lg:col-span-7">
         <section
+          id="mode-cepat-umkm"
           aria-label="Masuk mode cepat khusus UMKM"
-          className="rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
+          className="scroll-mt-24 rounded-[24px] border border-[#0B1220]/10 bg-[#FFFFFF] p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -501,7 +527,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 })}
 
               <p className="pt-2 text-[12px] text-[#5A6475]">
-                Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form di samping.
+                Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form masuk yang tersedia.
               </p>
             </div>
           )}

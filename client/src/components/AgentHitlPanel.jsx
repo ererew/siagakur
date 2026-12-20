@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { AppLink } from '../lib/router.js';
 import {
   AUDIT_STEP_LABELS,
   PROPOSAL_STATUS_META,
@@ -499,8 +500,29 @@ export default function AgentHitlPanel({
               )}
 
               {isApproved && (
-                <div className="mt-4 rounded-[10px] bg-[#DFF5E4] px-3.5 py-2.5 text-[13px] font-medium text-[#176B39]">
-                  Disetujui pemilik usaha pada {formatDateTimeId(latestProposal.approved_at)}. Dossier Siap-Bank telah dibuka.
+                <div className="mt-4 space-y-3 rounded-[14px] bg-[#DFF5E4] p-3.5 text-[13px] font-medium text-[#176B39]">
+                  <p>
+                    Disetujui pemilik usaha pada {formatDateTimeId(latestProposal.approved_at)}. Dossier Siap-Bank telah dibuka.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        document
+                          .getElementById('bank-dossier-section')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#176B39] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#12552D]"
+                    >
+                      Lihat &amp; Cetak Dossier PDF
+                    </button>
+                    <AppLink
+                      to="/workspace/profil"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#176B39]/25 bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#176B39] transition-colors hover:bg-[#FCFCFE]"
+                    >
+                      Atur Izin Akses Bank
+                    </AppLink>
+                  </div>
                 </div>
               )}
             </div>

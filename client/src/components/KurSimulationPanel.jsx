@@ -108,7 +108,7 @@ export default function KurSimulationPanel({
           </div>
 
           <div className="text-right">
-            <p className="text-[14px] font-medium text-[#EDF4FF]">DSR</p>
+            <p className="text-[14px] font-medium text-[#EDF4FF]">Rasio Cicilan (DSR)</p>
             <p className="mt-1 inline-flex overflow-hidden text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#FFFFFF] tabular-nums sm:text-[30px]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span

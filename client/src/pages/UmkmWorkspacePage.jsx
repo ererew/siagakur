@@ -43,7 +43,7 @@ const SEED_BUSINESS_NAMES = new Set([
 ]);
 
 const DISTRICTS = ['Coblong', 'Buahbatu', 'Lengkong', 'Cicendo', 'Sukajadi'];
-const TENOR_OPTIONS = [6, 12, 18, 24, 36, 48, 60];
+const TENOR_OPTIONS = [12, 18, 24, 36, 48, 60];
 
 function CleardayFigure({ value, toneClass = 'text-[#0B1220]' }) {
   const parts = formatIdrParts(value);
@@ -497,11 +497,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
     {
       label: 'Beban Operasional Usaha',
       value: evaluation?.total_expense,
-      note: 'Terpisah dari prive pribadi',
+      note: 'Terpisah dari pengeluaran pribadi',
       toneClass: 'text-[#0B1220]',
     },
     {
-      label: 'Total Prive Teridentifikasi',
+      label: 'Pengeluaran Pribadi (Prive)',
       value: evaluation?.total_prive,
       note:
         evaluation && Number(evaluation.unreviewed_flagged_count) > 0
@@ -515,7 +515,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
     {
       label: 'Rata-rata Laba Bersih / Bulan',
       value: evaluation?.monthly_net_profit,
-      note: 'Basis kalkulasi DSR KUR',
+      note: 'Basis perhitungan rasio cicilan (DSR)',
       toneClass: 'text-[#1257E3]',
     },
   ];
@@ -1351,7 +1351,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
               {!profile.bank_consent ? (
                 <div className="mt-4 rounded-[16px] bg-[#EEF2F8] p-4 text-[13px] text-[#5A6475]">
-                  Izin berbagi berkas (Bank Consent) saat ini <strong>Nonaktif</strong>. Usaha Anda
+                  Izin berbagi berkas ke mitra bank saat ini <strong>Nonaktif</strong>. Usaha Anda
                   tidak ditampilkan di daftar pengajuan Portal Mitra Bank.
                 </div>
               ) : summary.bank_review ? (
@@ -1386,7 +1386,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </div>
               ) : (
                 <div className="mt-4 rounded-[16px] bg-[#DCEBFD]/50 p-4 text-[13px] text-[#1257E3]">
-                  Bank Consent aktif. Menunggu peninjauan dari analis KUR mitra perbankan.
+                  Izin akses mitra bank aktif. Menunggu peninjauan dari analis KUR mitra perbankan.
                 </div>
               )}
             </div>
