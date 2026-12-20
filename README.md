@@ -310,12 +310,3 @@ Daftar Environment Variables pada dashboard **Vercel (Backend) -> Settings -> En
    - Uji login Mode Cepat UMKM, perpindahan profil/simulasi KUR, input transaksi, alur HITL (`PENDING_HUMAN -> APPROVED`), **Asisten Siaga**, dan tombol **Cetak / Simpan PDF** pada **Paket Dokumen Pengajuan KUR** (`SK-KUR-YYYY-XXXX`) dengan **0 console error**.
 4. **Finalisasi Pengumpulan PADECO 2026:**
    - Perbarui baris **Video Demo (3-5 Menit)** pada tabel **Identitas Tim & Tautan Proyek** di bagian atas `README.md`, lalu push ke branch `main`.
-
----
-
-## 8. Panduan Alur Video Demo (3-5 Menit)
-
-1. **Beranda & Cara Kerja (0:00-0:40):** Tunjukkan metrik PostgreSQL langsung di `/`, uji kotak parser transaksi langsung, lalu klik **Masuk Akun & Coba UMKM** (`/masuk`).
-2. **Peran 1 - Pemilik UMKM & HITL (0:40-2:15):** Masuk 1-klik via **Mode Cepat UMKM** sebagai **Dapur Katering Ibu Sari**, catat transaksi baru, jalankan **Audit KUR** (`PENDING_HUMAN` + `agent_audit_logs`), verifikasi transaksi *prive*, klik **Setujui Dossier KUR** (`APPROVED`), tunjukkan **Paket Dokumen Pengajuan KUR** (cetak PDF) & **Asisten Siaga**, lihat tab **Laporan Laba Rugi & Pajak PP 55/2022**, lalu nyalakan **Bank Consent** di tab **Profil & Izin Bank**.
-3. **Peran 2 - Analis Mitra Bank (2:15-3:05):** Login manual ke `analis.bank@siagakur.id` (`/bank`), perlihatkan berkas Ibu Sari kini muncul di antrean karena Bank Consent aktif (tanpa transaksi mentah), lalu simpan keputusan **Disetujui Bank**.
-4. **Peran 3 & 4 - Pembina UMKM & Super Admin (3:05-4:15):** Login manual ke `pembina@siagakur.id` (`/pembina` & `/pembina/prioritas`) untuk melihat peta kelayakan kecamatan dan prioritas binaan, lalu tutup di `admin@siagakur.id` (`/admin/pengguna` & `/admin/sistem`) memperlihatkan pengaturan RBAC dan telemetri nyata PostgreSQL + AI Fallback.
