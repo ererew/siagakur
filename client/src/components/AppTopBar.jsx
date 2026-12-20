@@ -225,9 +225,20 @@ export default function AppTopBar({ pathname, hash }) {
                 </AppLink>
                 <AppLink
                   to="/daftar"
-                  className="clearday-btn-primary inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium"
+                  className="clearday-cta-wipe min-h-[44px] rounded-full px-5 text-[14px] font-medium"
                 >
-                  Daftar UMKM
+                  <span className="clearday-cta-wipe-base">
+                    <span>Daftar UMKM</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
+                  <span aria-hidden="true" className="clearday-cta-wipe-invert">
+                    <span>Daftar UMKM</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
                 </AppLink>
               </>
             ) : (

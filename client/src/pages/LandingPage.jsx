@@ -303,9 +303,20 @@ export default function LandingPage() {
               <>
                 <AppLink
                   to={defaultHomeForRole(user.role)}
-                  className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                  className="clearday-cta-wipe h-12 rounded-full px-6 text-[15px] font-medium"
                 >
-                  Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}
+                  <span className="clearday-cta-wipe-base">
+                    <span>Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
+                  <span aria-hidden="true" className="clearday-cta-wipe-invert">
+                    <span>Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
                 </AppLink>
                 <AppLink
                   to="/masuk"
@@ -318,9 +329,20 @@ export default function LandingPage() {
               <>
                 <AppLink
                   to="/masuk"
-                  className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                  className="clearday-cta-wipe h-12 rounded-full px-6 text-[15px] font-medium"
                 >
-                  Masuk Akun & Coba UMKM
+                  <span className="clearday-cta-wipe-base">
+                    <span>Masuk Akun & Coba UMKM</span>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
+                  <span aria-hidden="true" className="clearday-cta-wipe-invert">
+                    <span>Masuk Akun & Coba UMKM</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
                 </AppLink>
                 <AppLink
                   to="/daftar"
@@ -618,7 +640,7 @@ export default function LandingPage() {
                 onMouseMove={handleSpotlightMove}
                 className={`clearday-spotlight-card flex h-full flex-col justify-between rounded-[20px] border p-6 ${
                   card.recommended
-                    ? 'border-[#1257E3]/30 bg-[#FFFFFF] shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
+                    ? 'clearday-sheen-surface border-[#1257E3]/30 shadow-[0_14px_32px_-20px_rgba(18,87,227,0.22)]'
                     : 'border-[#0B1220]/8 bg-[#FFFFFF]'
                 }`}
               >

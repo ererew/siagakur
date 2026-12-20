@@ -347,6 +347,70 @@
   }
 }
 
+.clearday-cta-wipe {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1.5px solid #1257e3;
+  background-color: #1257e3;
+  color: #ffffff;
+  transition:
+    box-shadow 0.26s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.clearday-cta-wipe:active {
+  transform: scale(0.985);
+}
+
+.clearday-cta-wipe-base {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clearday-cta-wipe-invert {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #1257e3;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .clearday-cta-wipe:hover .clearday-cta-wipe-invert,
+  .clearday-cta-wipe:focus-visible .clearday-cta-wipe-invert {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .clearday-cta-wipe:hover {
+    box-shadow: 0 14px 28px -12px rgba(18, 87, 227, 0.42);
+  }
+}
+
+.clearday-sheen-surface {
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(
+      59deg,
+      rgba(255, 255, 255, 0.55) 0,
+      rgba(255, 255, 255, 0) 8px 54px,
+      rgba(255, 255, 255, 0.35) 68px
+    ),
+    linear-gradient(135deg, #ffffff 0%, #f3f7ff 58%, #e4efff 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .clearday-shimmer,
   .clearday-fade-in,
@@ -358,6 +422,10 @@
 
   .clearday-spotlight-card:hover {
     transform: none !important;
+  }
+
+  .clearday-cta-wipe-invert {
+    transition: none !important;
   }
 }
 
