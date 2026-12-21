@@ -135,6 +135,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
   }
 
   return (
+    <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
     <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
       <div className="max-w-2xl">
         <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] md:text-[42px]">
@@ -192,7 +193,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         <ScrollFadeUp className="lg:col-span-5">
         <section
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
-          className="nera-card-lg p-6 sm:p-7"
+          className="siaga-glossy-card rounded-[20px] p-6 sm:p-7"
         >
           <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]">
             <button
@@ -431,7 +432,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         <section
           id="mode-cepat-umkm"
           aria-label="Masuk mode cepat khusus UMKM"
-          className="nera-card-lg scroll-mt-24 p-6 sm:p-7"
+          className="siaga-glossy-card scroll-mt-24 rounded-[20px] p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -535,5 +536,6 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         </ScrollFadeUp>
       </div>
     </main>
+    </div>
   );
 }

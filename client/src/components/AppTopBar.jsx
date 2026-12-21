@@ -170,7 +170,7 @@ export default function AppTopBar({ pathname, hash }) {
   }
 
   return (
-    <header className="no-print sticky top-0 z-40 w-full border-b border-[#DCE4F0]/80 bg-[#FFFFFF]/95 backdrop-blur-md transition-shadow duration-200">
+    <header className="siaga-glossy-nav no-print sticky top-0 z-40 w-full transition-shadow duration-200">
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollRailScale }}
@@ -227,7 +227,7 @@ export default function AppTopBar({ pathname, hash }) {
                       layoutId="app-topbar-active"
                       aria-hidden="true"
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#E8F1FF]"
+                      className="siaga-glossy-pill absolute inset-0 rounded-full"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -241,13 +241,13 @@ export default function AppTopBar({ pathname, hash }) {
               <>
                 <AppLink
                   to="/masuk"
-                  className="nera-btn-primary min-h-[44px] px-5 text-[14px]"
+                  className="siaga-glossy-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-semibold text-[#1249B8] transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/45 active:scale-[0.97]"
                 >
                   Masuk Akun
                 </AppLink>
                 <AppLink
                   to="/daftar"
-                  className="warm-cta-pill min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
+                  className="warm-cta-pill siaga-glossy-btn min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
                 >
                   <span>Daftar UMKM</span>
                   <span aria-hidden="true" className="warm-cta-pill-icon">
@@ -301,7 +301,7 @@ export default function AppTopBar({ pathname, hash }) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.18 }}
-                      className="clearday-float-shadow absolute right-0 mt-2 w-72 rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-3"
+                      className="siaga-glossy-card clearday-float-shadow absolute right-0 mt-2 w-72 rounded-[20px] p-3"
                     >
                       <div className="border-b border-[#DCE4F0] px-3 pb-3 pt-1">
                         <p className="truncate text-[14px] font-bold text-[#0F172A]">

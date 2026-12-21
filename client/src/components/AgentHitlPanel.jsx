@@ -169,7 +169,7 @@ export default function AgentHitlPanel({
     <section
       id="panel-hitl"
       aria-labelledby="heading-hitl"
-      className="no-print clearday-ease rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#DCE4F0] sm:p-8"
+      className="no-print siaga-glossy-card rounded-[20px] p-5 sm:p-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">

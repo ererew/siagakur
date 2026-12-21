@@ -385,7 +385,7 @@ export default function LandingPage() {
 
             {/* Live Interactive Parser Preview Card (Elevated White Surface) */}
             <div className="min-w-0 lg:col-span-5">
-              <div className="rounded-[20px] border border-[#0F172A]/12 bg-[#FFFFFF] p-5 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-6">
+              <div className="siaga-glossy-card rounded-[20px] p-5 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#0F172A]">
                     Coba Catat Transaksi Cepat
@@ -502,7 +502,7 @@ export default function LandingPage() {
                 <InteractiveTiltCard
                   as="article"
                   maxTilt={4}
-                  className="nera-card flex h-full flex-col justify-between bg-[#FFFFFF] p-6 shadow-[0_12px_26px_0_rgba(15,23,42,0.1)]"
+                  className="siaga-glossy-card flex h-full flex-col justify-between rounded-[16px] p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -553,10 +553,10 @@ export default function LandingPage() {
                 <InteractiveTiltCard
                   as="article"
                   maxTilt={3.5}
-                  className={`flex h-full flex-col justify-between rounded-[20px] border p-6 sm:p-7 ${
+                  className={`siaga-glossy-card flex h-full flex-col justify-between rounded-[20px] p-6 sm:p-7 ${
                     card.recommended
-                      ? 'clearday-sheen-surface border-[#2563EB]/30 shadow-[0_14px_32px_-20px_rgba(37,99,235,0.22)]'
-                      : 'border-[#DCE4F0] bg-[#FFFFFF]'
+                      ? 'clearday-sheen-surface border border-[#2563EB]/35 shadow-[0_14px_32px_-20px_rgba(37,99,235,0.22)]'
+                      : ''
                   }`}
                 >
                   <div>
@@ -595,7 +595,7 @@ export default function LandingPage() {
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp>
-            <InteractiveTiltCard tilt={false} className="nera-card-lg p-6 sm:p-10">
+            <InteractiveTiltCard tilt={false} className="siaga-glossy-card rounded-[20px] p-6 sm:p-10">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div
                   role="tablist"
@@ -768,7 +768,7 @@ export default function LandingPage() {
             </ScrollFadeUp>
 
             <ScrollFadeUp delay={0.12} className="lg:col-span-7">
-              <div role="tabpanel" className="nera-card-lg p-6 sm:p-9">
+              <div role="tabpanel" className="siaga-glossy-card rounded-[20px] p-6 sm:p-9">
                 <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   Tahap {activeStep.num}
                 </span>
@@ -819,7 +819,7 @@ export default function LandingPage() {
       <section className="bg-[#FFFFFF] py-14 md:py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp>
-            <div className="nera-dark-cta-band relative overflow-hidden rounded-[28px] border border-[#2563EB]/25 p-7 shadow-[0_24px_60px_-24px_rgba(11,19,40,0.45)] sm:p-10 lg:p-12">
+            <div className="nera-dark-cta-band siaga-glossy-navy relative overflow-hidden rounded-[28px] border border-[#2563EB]/30 p-7 shadow-[0_24px_60px_-24px_rgba(11,19,40,0.45)] sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                 <div className="lg:col-span-7">
                   <h2 className="text-[30px] font-bold leading-[1.08] tracking-[-0.03em] text-[#FFFFFF] sm:text-[42px]">

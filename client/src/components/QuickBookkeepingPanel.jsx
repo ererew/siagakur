@@ -193,7 +193,7 @@ export default function QuickBookkeepingPanel({
     <section
       id="panel-pembukuan"
       aria-labelledby="heading-pembukuan"
-      className="no-print clearday-ease rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#DCE4F0] sm:p-8"
+      className="no-print siaga-glossy-card rounded-[20px] p-5 sm:p-8"
     >
       <div>
         <h2

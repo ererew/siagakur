@@ -175,7 +175,7 @@ export default function SiagaAssistantWidget({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="clearday-float-shadow fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#0F172A] pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.97] sm:bottom-6 sm:right-6"
+          className="clearday-float-shadow siaga-glossy-btn fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] sm:bottom-6 sm:right-6"
         >
           <span
             aria-hidden="true"
@@ -208,7 +208,7 @@ export default function SiagaAssistantWidget({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="clearday-float-shadow fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(78vh,600px)] flex-col overflow-hidden rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
+            className="clearday-float-shadow fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(78vh,600px)] flex-col overflow-hidden rounded-[20px] border border-[#FFFFFF]/80 bg-[#FFFFFF]/92 ring-1 ring-[#93C5FD]/40 backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
           >
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5">
