@@ -12,7 +12,7 @@ const UMKM_SCENARIO_META = {
   'sari.katering@siagakur.id': {
     order: 1,
     badge: 'Mulai Cepat',
-    badgeClass: 'bg-[#2F240E] text-[#FFFFFF]',
+    badgeClass: 'bg-[#0F172A] text-[#FFFFFF]',
   },
   'rahmat.sembako@siagakur.id': {
     order: 2,
@@ -22,7 +22,7 @@ const UMKM_SCENARIO_META = {
   'rina.batik@siagakur.id': {
     order: 3,
     badge: 'Uji Pajak PPh',
-    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
+    badgeClass: 'bg-[#E8F1FF] text-[#1249B8]',
   },
   'reza.kopi@siagakur.id': {
     order: 4,
@@ -32,7 +32,7 @@ const UMKM_SCENARIO_META = {
   'usaha.baru@siagakur.id': {
     order: 5,
     badge: 'Usaha Baru',
-    badgeClass: 'bg-[#F5F3EF] text-[#605549]',
+    badgeClass: 'bg-[#F4F7FC] text-[#475569]',
   },
 };
 
@@ -137,10 +137,10 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
   return (
     <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
       <div className="max-w-2xl">
-        <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#291F18] md:text-[42px]">
+        <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] md:text-[42px]">
           {mode === 'REGISTER' ? 'Daftar Akun UMKM Baru' : 'Masuk ke SiagaKur'}
         </h1>
-        <p className="mt-2.5 text-[16px] leading-[1.6] text-[#605549]">
+        <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
           Masuk dengan akun Anda pada form berikut, atau gunakan mode cepat UMKM pada daftar profil contoh untuk langsung mencoba workspace.
         </p>
         <div className="mt-4 lg:hidden">
@@ -171,7 +171,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
       </div>
 
       {user && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#FF6A00]/25 bg-[#FFF2E6] px-4 py-3 text-[14px] text-[#291F18]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#2563EB]/25 bg-[#E8F1FF] px-4 py-3 text-[14px] text-[#0F172A]">
           <span>
             Anda saat ini masuk sebagai{' '}
             <strong>{user.organization_name || user.full_name}</strong> ({user.email}). Memilih
@@ -180,7 +180,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           <button
             type="button"
             onClick={() => navigateTo(defaultHomeForRole(user.role))}
-            className="inline-flex min-h-[40px] items-center rounded-full bg-[#2F240E] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#B54500]"
+            className="inline-flex min-h-[40px] items-center rounded-full bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
           >
             Kembali ke Portal Aktif
           </button>
@@ -194,7 +194,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
           className="nera-card-lg p-6 sm:p-7"
         >
-          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F5F3EF] p-1 ring-1 ring-[#E0DCD6]">
+          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]">
             <button
               type="button"
               onClick={() => {
@@ -203,8 +203,8 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               }}
               className={`min-h-[42px] rounded-full text-[14px] font-bold transition-colors ${
                 mode === 'LOGIN'
-                  ? 'bg-[#2F240E] text-[#FFFFFF] shadow-xs'
-                  : 'text-[#605549] hover:text-[#291F18]'
+                  ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
+                  : 'text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Masuk Akun
@@ -217,8 +217,8 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               }}
               className={`min-h-[42px] rounded-full text-[14px] font-bold transition-colors ${
                 mode === 'REGISTER'
-                  ? 'bg-[#2F240E] text-[#FFFFFF] shadow-xs'
-                  : 'text-[#605549] hover:text-[#291F18]'
+                  ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
+                  : 'text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Daftar UMKM
@@ -237,7 +237,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           {mode === 'LOGIN' ? (
             <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
               <div>
-                <label htmlFor="auth-email" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="auth-email" className="text-[13px] font-medium text-[#0F172A]">
                   Alamat Email
                 </label>
                 <input
@@ -248,12 +248,12 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@siagakur.id"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
               <div>
-                <label htmlFor="auth-password" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="auth-password" className="text-[13px] font-medium text-[#0F172A]">
                   Kata Sandi
                 </label>
                 <input
@@ -264,7 +264,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan kata sandi"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
@@ -279,7 +279,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           ) : (
             <form onSubmit={handleRegisterSubmit} className="mt-5 space-y-4">
               <div>
-                <label htmlFor="reg-business" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="reg-business" className="text-[13px] font-medium text-[#0F172A]">
                   Nama Usaha UMKM
                 </label>
                 <input
@@ -290,13 +290,13 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="Contoh: Roastery Kopi Priangan"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="reg-owner" className="text-[13px] font-medium text-[#291F18]">
+                  <label htmlFor="reg-owner" className="text-[13px] font-medium text-[#0F172A]">
                     Nama Pemilik
                   </label>
                   <input
@@ -307,18 +307,18 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Nama lengkap pemilik"
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="reg-district" className="text-[13px] font-medium text-[#291F18]">
+                  <label htmlFor="reg-district" className="text-[13px] font-medium text-[#0F172A]">
                     Kecamatan Usaha
                   </label>
                   <select
                     id="reg-district"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                   >
                     {DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -330,7 +330,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               </div>
 
               <div>
-                <label htmlFor="reg-sector" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="reg-sector" className="text-[13px] font-medium text-[#0F172A]">
                   Sektor Usaha
                 </label>
                 <input
@@ -341,13 +341,13 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={sector}
                   onChange={(e) => setSector(e.target.value)}
                   placeholder="Contoh: Kuliner, Ritel Sembako, Kriya"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="reg-plafon" className="text-[13px] font-medium text-[#291F18]">
+                  <label htmlFor="reg-plafon" className="text-[13px] font-medium text-[#0F172A]">
                     Target Plafon KUR (Rp)
                   </label>
                   <input
@@ -359,18 +359,18 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                     required
                     value={targetPlafon}
                     onChange={(e) => setTargetPlafon(e.target.value)}
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="reg-tenor" className="text-[13px] font-medium text-[#291F18]">
+                  <label htmlFor="reg-tenor" className="text-[13px] font-medium text-[#0F172A]">
                     Tenor (Bulan)
                   </label>
                   <select
                     id="reg-tenor"
                     value={targetTenor}
                     onChange={(e) => setTargetTenor(e.target.value)}
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                   >
                     {TENORS.map((m) => (
                       <option key={m} value={String(m)}>
@@ -382,7 +382,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               </div>
 
               <div>
-                <label htmlFor="reg-email" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="reg-email" className="text-[13px] font-medium text-[#0F172A]">
                   Email Akun
                 </label>
                 <input
@@ -393,12 +393,12 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="pemilik@usaha.id"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
               <div>
-                <label htmlFor="reg-password" className="text-[13px] font-medium text-[#291F18]">
+                <label htmlFor="reg-password" className="text-[13px] font-medium text-[#0F172A]">
                   Kata Sandi Baru (min. 6 karakter)
                 </label>
                 <input
@@ -410,7 +410,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimal 6 karakter"
-                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[16px] text-[#291F18] focus:border-2 focus:border-[#FF6A00]"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
                 />
               </div>
 
@@ -435,23 +435,23 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#291F18]">
+              <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#0F172A]">
                 Masuk Mode Cepat UMKM
               </h2>
-              <p className="mt-1 text-[14px] text-[#605549]">
+              <p className="mt-1 text-[14px] text-[#475569]">
                 Pilih salah satu profil usaha contoh di bawah untuk langsung mencoba pembukuan, simulasi KUR, dan Asisten Siaga.
               </p>
             </div>
           </div>
 
           {demoLoading ? (
-            <p className="mt-6 text-[14px] text-[#605549]">Memuat daftar profil UMKM contoh...</p>
+            <p className="mt-6 text-[14px] text-[#475569]">Memuat daftar profil UMKM contoh...</p>
           ) : demoError ? (
             <p role="alert" className="mt-6 rounded-[14px] bg-[#FDE7E5] p-4 text-[13px] font-medium text-[#C5221F]">
               {demoError}
             </p>
           ) : demoAccounts.filter((a) => a.role === 'UMKM_OWNER').length === 0 ? (
-            <p className="mt-6 rounded-[14px] bg-[#F5F3EF] p-4 text-[13px] text-[#605549]">
+            <p className="mt-6 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] text-[#475569]">
               Belum ada profil UMKM contoh di database. Jalankan seed database terlebih dahulu.
             </p>
           ) : (
@@ -469,20 +469,20 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   const isDefaultStarter = acc.email === 'sari.katering@siagakur.id';
                   const scenarioMeta = UMKM_SCENARIO_META[acc.email] || {
                     badge: 'Profil UMKM',
-                    badgeClass: 'bg-[#F5F3EF] text-[#605549]',
+                    badgeClass: 'bg-[#F4F7FC] text-[#475569]',
                   };
                   return (
                     <div
                       key={acc.email}
                       className={`flex flex-col justify-between gap-3 rounded-[14px] border p-4 sm:flex-row sm:items-center ${
                         isCurrent || isDefaultStarter
-                          ? 'border-[#FF6A00]/35 bg-[#FFF2E6]'
-                          : 'border-[#E0DCD6] bg-[#F5F3EF]'
+                          ? 'border-[#2563EB]/35 bg-[#E8F1FF]'
+                          : 'border-[#DCE4F0] bg-[#F4F7FC]'
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-[15px] font-bold text-[#291F18]">
+                          <p className="text-[15px] font-bold text-[#0F172A]">
                             {acc.business_name || acc.organization_name || acc.full_name}
                           </p>
                           <span
@@ -491,11 +491,11 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                             {scenarioMeta.badge}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[12px] text-[#605549]">
+                        <p className="mt-0.5 text-[12px] text-[#475569]">
                           <span>Email: </span>
-                          <span className="font-semibold text-[#291F18]">{acc.email}</span>
+                          <span className="font-semibold text-[#0F172A]">{acc.email}</span>
                         </p>
-                        <p className="mt-1 text-[12px] text-[#605549]">{acc.demo_hint}</p>
+                        <p className="mt-1 text-[12px] text-[#475569]">{acc.demo_hint}</p>
                       </div>
 
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -509,7 +509,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                             navigateTo('/masuk', { replace: true });
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#E0DCD6] bg-[#FFFFFF] px-3.5 text-[12px] font-semibold text-[#291F18] transition-colors hover:border-[#FF6A00]/45 hover:bg-[#FFF2E6] hover:text-[#8A3808]"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#DCE4F0] bg-[#FFFFFF] px-3.5 text-[12px] font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB]/45 hover:bg-[#E8F1FF] hover:text-[#1249B8]"
                         >
                           Isi Form
                         </button>
@@ -517,7 +517,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                           type="button"
                           disabled={Boolean(quickLoadingEmail)}
                           onClick={() => handleQuickDemoLogin(acc.email)}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#2F240E] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-all hover:-translate-y-0.5 hover:bg-[#B54500] active:scale-[0.97] disabled:opacity-50"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.97] disabled:opacity-50"
                         >
                           {isBusy ? 'Membuka...' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
                         </button>
@@ -526,7 +526,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   );
                 })}
 
-              <p className="pt-2 text-[12px] text-[#605549]">
+              <p className="pt-2 text-[12px] text-[#475569]">
                 Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form masuk yang tersedia.
               </p>
             </div>

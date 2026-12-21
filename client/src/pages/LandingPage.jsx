@@ -131,7 +131,7 @@ function SiagaMascotBadge({ size = 'sm' }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-[#FFAD5D] via-[#FF6A00] to-[#B54500] text-[#FFFFFF] shadow-sm ${dim}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#1D4ED8] text-[#FFFFFF] shadow-sm ${dim}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -235,7 +235,7 @@ export default function LandingPage() {
   const segmentData = SEGMENT_CONTENT[activeSegment];
 
   return (
-    <main id="main-workspace" className="bg-[#FFFFFF] text-[#2F240E]">
+    <main id="main-workspace" className="bg-[#FFFFFF] text-[#0F172A]">
       {/* Band 1: White Canvas + Oversized Sunlight Hero Container */}
       <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-6 sm:px-6 md:px-8 md:pt-8">
         <section className="nera-hero-surface p-6 sm:p-10 lg:p-14">
@@ -253,14 +253,14 @@ export default function LandingPage() {
                   </span>
                 </span>
                 <span className="block overflow-hidden pb-1.5">
-                  <span className="clearday-hero-rise text-[#FFF7ED]" style={{ animationDelay: '150ms' }}>
+                  <span className="clearday-hero-rise text-[#EFF6FF]" style={{ animationDelay: '150ms' }}>
                     KUR Lebih Siap.
                   </span>
                 </span>
               </h1>
 
               <p
-                className="clearday-hero-fade mt-5 max-w-xl text-[16px] leading-[1.6] text-[#FFFAF5] sm:text-[18px]"
+                className="clearday-hero-fade mt-5 max-w-xl text-[16px] leading-[1.6] text-[#F8FAFC] sm:text-[18px]"
                 style={{ animationDelay: '240ms' }}
               >
                 Catat kas harian usaha dengan bahasa sehari-hari, pantau rasio cicilan aman, dan
@@ -278,7 +278,7 @@ export default function LandingPage() {
                       className="nera-btn-hero-white min-h-[48px] py-1.5 pl-6 pr-2 text-[15px]"
                     >
                       <span>Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#FF6A00]">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -296,7 +296,7 @@ export default function LandingPage() {
                       className="nera-btn-hero-white min-h-[48px] py-1.5 pl-6 pr-2 text-[15px]"
                     >
                       <span>Masuk &amp; Coba UMKM</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#FF6A00]">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -313,28 +313,28 @@ export default function LandingPage() {
               {/* Measured Live Counters */}
               <div className="mt-9 border-t border-[#FFFFFF]/30 pt-5">
                 {statsLoading ? (
-                  <p className="text-[13px] text-[#FFF2E6]">Memuat ringkasan data...</p>
+                  <p className="text-[13px] text-[#E8F1FF]">Memuat ringkasan data...</p>
                 ) : statsError ? (
-                  <p className="text-[13px] text-[#FFF2E6]">{statsError}</p>
+                  <p className="text-[13px] text-[#E8F1FF]">{statsError}</p>
                 ) : stats ? (
                   <dl className="grid grid-cols-3 gap-4 sm:max-w-lg">
                     <div>
-                      <dt className="text-[12px] font-medium text-[#FFF2E6]">UMKM Terdaftar</dt>
+                      <dt className="text-[12px] font-medium text-[#E8F1FF]">UMKM Terdaftar</dt>
                       <dd className="mt-1 text-[28px] font-bold tracking-[-0.03em] tabular-nums text-[#FFFFFF] sm:text-[34px]">
                         {stats.total_umkm}
                       </dd>
                     </div>
                     <div className="border-l border-[#FFFFFF]/30 pl-4">
-                      <dt className="text-[12px] font-medium text-[#FFF2E6]">Dossier Disetujui</dt>
+                      <dt className="text-[12px] font-medium text-[#E8F1FF]">Dossier Disetujui</dt>
                       <dd className="mt-1 text-[28px] font-bold tracking-[-0.03em] tabular-nums text-[#FFFFFF] sm:text-[34px]">
                         {stats.approved_dossier_count}
                       </dd>
                     </div>
                     <div className="border-l border-[#FFFFFF]/30 pl-4">
-                      <dt className="text-[12px] font-medium text-[#FFF2E6]">Rata-rata Skor</dt>
+                      <dt className="text-[12px] font-medium text-[#E8F1FF]">Rata-rata Skor</dt>
                       <dd className="mt-1 text-[28px] font-bold tracking-[-0.03em] tabular-nums text-[#FFFFFF] sm:text-[34px]">
                         {stats.avg_score}
-                        <span className="text-[15px] font-medium text-[#FFF2E6]">/100</span>
+                        <span className="text-[15px] font-medium text-[#E8F1FF]">/100</span>
                       </dd>
                     </div>
                   </dl>
@@ -344,9 +344,9 @@ export default function LandingPage() {
 
             {/* Live Interactive Parser Preview Card (Elevated White Surface) */}
             <div className="min-w-0 lg:col-span-5">
-              <div className="rounded-[20px] border border-[#3C2800]/12 bg-[#FFFFFF] p-5 text-[#2F240E] shadow-[0_24px_80px_0_rgba(36,27,23,0.24)] sm:p-6">
+              <div className="rounded-[20px] border border-[#0F172A]/12 bg-[#FFFFFF] p-5 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#291F18]">
+                  <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#0F172A]">
                     Coba Catat Transaksi Cepat
                   </h2>
                   {srcMeta && (
@@ -355,13 +355,13 @@ export default function LandingPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[14px] text-[#605549]">
+                <p className="mt-1 text-[14px] text-[#475569]">
                   Ketik catatan kas harian untuk melihat pemisahan kas usaha dan pengeluaran pribadi.
                 </p>
 
                 <form onSubmit={handleTestParse} className="mt-4 space-y-3">
                   <div>
-                    <label htmlFor="landing-sample-input" className="text-[12px] font-semibold text-[#291F18]">
+                    <label htmlFor="landing-sample-input" className="text-[12px] font-semibold text-[#0F172A]">
                       Kalimat Transaksi
                     </label>
                     <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
@@ -371,7 +371,7 @@ export default function LandingPage() {
                         value={sampleText}
                         onChange={(e) => setSampleText(e.target.value)}
                         placeholder="Contoh: Jual katering 1.2jt"
-                        className="h-11 w-full min-w-0 flex-1 rounded-[8px] border border-[#E0DCD6] bg-[#F5F3EF] px-3.5 text-[16px] text-[#291F18] placeholder:text-[#6F6761] focus:border-[#FF6A00] focus:bg-[#FFFFFF]"
+                        className="h-11 w-full min-w-0 flex-1 rounded-[8px] border border-[#DCE4F0] bg-[#F4F7FC] px-3.5 text-[16px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-[#FFFFFF]"
                       />
                       <button
                         type="submit"
@@ -393,7 +393,7 @@ export default function LandingPage() {
                           setSampleText(item);
                           handleTestParse(null, item);
                         }}
-                        className="inline-flex min-h-[38px] items-center rounded-full bg-[#F5F3EF] px-3 py-1.5 text-left text-[12px] font-medium text-[#2F240E] transition-colors hover:bg-[#FFF2E6] hover:text-[#8A3808] disabled:opacity-60"
+                        className="inline-flex min-h-[38px] items-center rounded-full bg-[#F4F7FC] px-3 py-1.5 text-left text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8] disabled:opacity-60"
                       >
                         {item}
                       </button>
@@ -408,39 +408,39 @@ export default function LandingPage() {
                 )}
 
                 {parseResult && (
-                  <div className="mt-4 rounded-[14px] border border-[#E0DCD6] bg-[#F5F3EF] p-4">
+                  <div className="mt-4 rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {txMeta && (
                         <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-semibold ${txMeta.badgeClass}`}>
                           {txMeta.label}
                         </span>
                       )}
-                      <span className="text-[20px] font-bold tracking-[-0.02em] tabular-nums text-[#291F18]">
+                      <span className="text-[20px] font-bold tracking-[-0.02em] tabular-nums text-[#0F172A]">
                         {formatIdr(parseResult.amount)}
                       </span>
                     </div>
                     <dl className="mt-3 grid grid-cols-2 gap-2 text-[13px]">
                       <div>
-                        <dt className="text-[#605549]">Kategori</dt>
-                        <dd className="font-semibold text-[#291F18]">{parseResult.category}</dd>
+                        <dt className="text-[#475569]">Kategori</dt>
+                        <dd className="font-semibold text-[#0F172A]">{parseResult.category}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#605549]">Status Pemeriksaan</dt>
+                        <dt className="text-[#475569]">Status Pemeriksaan</dt>
                         <dd className={`font-semibold ${parseResult.is_flagged ? 'text-[#C5221F]' : 'text-[#176B39]'}`}>
                           {parseResult.is_flagged ? 'Perlu Konfirmasi Anda' : 'Kas Usaha Bersih'}
                         </dd>
                       </div>
                     </dl>
                     {parseResult.flag_reason && (
-                      <p className="mt-2.5 rounded-[8px] border border-[#E0DCD6] bg-[#FFFFFF] px-3 py-2 text-[12px] text-[#605549]">
+                      <p className="mt-2.5 rounded-[8px] border border-[#DCE4F0] bg-[#FFFFFF] px-3 py-2 text-[12px] text-[#475569]">
                         Catatan: {parseResult.flag_reason}
                       </p>
                     )}
-                    <details className="mt-2.5 text-[12px] text-[#605549]">
-                      <summary className="inline-flex items-center font-medium text-[#605549] hover:text-[#291F18]">
+                    <details className="mt-2.5 text-[12px] text-[#475569]">
+                      <summary className="inline-flex items-center font-medium text-[#475569] hover:text-[#0F172A]">
                         Detail Teknis
                       </summary>
-                      <p className="mt-1 rounded-[8px] border border-[#E0DCD6] bg-[#FFFFFF] px-3 py-1.5 tabular-nums text-[#605549]">
+                      <p className="mt-1 rounded-[8px] border border-[#DCE4F0] bg-[#FFFFFF] px-3 py-1.5 tabular-nums text-[#475569]">
                         Sumber: {parseResult.source} | Latensi: {parseResult.latency_ms ?? 0} ms
                       </p>
                     </details>
@@ -461,17 +461,17 @@ export default function LandingPage() {
                 <article className="nera-card flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-7 items-center rounded-full bg-[#FFF2E6] px-3 text-[12px] font-bold text-[#8A3808]">
+                      <span className="inline-flex h-7 items-center rounded-full bg-[#E8F1FF] px-3 text-[12px] font-bold text-[#1249B8]">
                         {pillar.tag}
                       </span>
-                      <span className="text-[13px] font-extrabold tabular-nums text-[#6F6761]">
+                      <span className="text-[13px] font-extrabold tabular-nums text-[#64748B]">
                         {pillar.num}
                       </span>
                     </div>
-                    <h2 className="mt-4 text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#291F18]">
+                    <h2 className="mt-4 text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
                       {pillar.title}
                     </h2>
-                    <p className="mt-2.5 text-[15px] leading-[1.6] text-[#605549]">
+                    <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">
                       {pillar.body}
                     </p>
                   </div>
@@ -482,18 +482,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Band 3: Full-Bleed Surface Alt (#F4EBE0) - 2x2 Interactive Showcase Grid */}
-      <section id="fitur" className="bg-[#F4EBE0] py-16">
+      {/* Band 3: Full-Bleed Surface Alt (#EBF2FE) - 2x2 Interactive Showcase Grid */}
+      <section id="fitur" className="bg-[#EBF2FE] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="inline-flex h-8 items-center rounded-full bg-[#FFF2E6] px-3.5 text-[12px] font-bold text-[#8A3808]">
+              <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                 Keuangan Harian dalam Satu Tempat
               </span>
-              <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#291F18] sm:text-[46px]">
+              <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] sm:text-[46px]">
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
-              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#605549]">
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
                 Merapikan buku kas harian, memisahkan pengeluaran pribadi, hingga mencetak berkas pengajuan KUR dalam satu alur yang jelas.
               </p>
             </div>
@@ -514,10 +514,10 @@ export default function LandingPage() {
               <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between overflow-hidden p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#291F18]">
+                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
                       Pembukuan Kas Harian Cepat
                     </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#605549]">
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
                       Catat pemasukan, beban usaha, dan pengeluaran pribadi dari satu baris kalimat tanpa rumus akuntansi.
                     </p>
                   </div>
@@ -530,21 +530,21 @@ export default function LandingPage() {
                   </AppLink>
                 </div>
 
-                <div className="relative mt-6 h-[215px] overflow-hidden rounded-[14px] border border-[#E0DCD6] bg-[#F5F3EF]">
+                <div className="relative mt-6 h-[215px] overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC]">
                   <div
                     aria-hidden="true"
-                    className="mx-auto mt-4 w-[86%] max-w-[310px] -rotate-6 rounded-[18px] border border-[#E0DCD6] bg-[#FFFFFF] p-4 shadow-[0_12px_26px_0_rgba(50,36,23,0.14)]"
+                    className="mx-auto mt-4 w-[86%] max-w-[310px] -rotate-6 rounded-[18px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 shadow-[0_12px_26px_0_rgba(15,23,42,0.12)]"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#605549]">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#475569]">
                       <span>Kas Usaha Bulan Ini</span>
                       <span className="rounded-full bg-[#DFF5E4] px-2 py-0.5 text-[#176B39]">Aktif</span>
                     </div>
-                    <p className="mt-1 text-[22px] font-bold tracking-[-0.02em] tabular-nums text-[#291F18]">
+                    <p className="mt-1 text-[22px] font-bold tracking-[-0.02em] tabular-nums text-[#0F172A]">
                       Rp 34.500.000
                     </p>
                     <div className="mt-3 space-y-2 text-[11px]">
-                      <div className="flex items-center justify-between rounded-[8px] bg-[#F5F3EF] px-2.5 py-1.5">
-                        <span className="font-medium text-[#291F18]">Katering 140 box</span>
+                      <div className="flex items-center justify-between rounded-[8px] bg-[#F4F7FC] px-2.5 py-1.5">
+                        <span className="font-medium text-[#0F172A]">Katering 140 box</span>
                         <span className="font-bold tabular-nums text-[#176B39]">+Rp 4.200.000</span>
                       </div>
                       <div className="flex items-center justify-between rounded-[8px] bg-[#FDE7E5]/80 px-2.5 py-1.5">
@@ -562,10 +562,10 @@ export default function LandingPage() {
               <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#291F18]">
+                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
                       Terhubung ke Ekosistem Bank &amp; Pembayaran
                     </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#605549]">
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
                       Rangkum mutasi harian dari nota usaha hingga pembayaran digital menjadi berkas siap tinjau mitra penyalur KUR.
                     </p>
                   </div>
@@ -586,16 +586,16 @@ export default function LandingPage() {
 
             {/* Card 3: Measured Dark Espresso Gradient Simulation Card */}
             <ScrollFadeUp delay={0.12} className="h-full">
-              <article className="warm-contour-card warm-interactive-card flex h-full flex-col justify-between rounded-[20px] border border-[#514433] p-6 sm:p-7">
+              <article className="warm-contour-card warm-interactive-card flex h-full flex-col justify-between rounded-[20px] border border-[#334155] p-6 sm:p-7">
                 <div className="relative z-10 flex items-start justify-between gap-3">
                   <div>
-                    <span className="inline-flex h-7 items-center rounded-full border border-[#EFE0D1]/25 bg-[#FFFFFF]/10 px-3 text-[11px] font-bold text-[#FFD598]">
+                    <span className="inline-flex h-7 items-center rounded-full border border-[#DBEAFE]/25 bg-[#FFFFFF]/10 px-3 text-[11px] font-bold text-[#93C5FD]">
                       Simulasi Kapasitas KUR
                     </span>
                     <h3 className="mt-3 text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#FFFFFF]">
                       Estimasi Angsuran &amp; Skor Kelayakan
                     </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#EFE0D1]">
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#DBEAFE]">
                       Uji skenario plafon, tenor, dan rasio cicilan aman (DSR) sebelum mengajukan kredit ke bank.
                     </p>
                   </div>
@@ -608,20 +608,20 @@ export default function LandingPage() {
                   </AppLink>
                 </div>
 
-                <div className="relative z-10 mt-6 grid grid-cols-2 gap-3 rounded-[14px] border border-[#EFE0D1]/18 bg-[#FFFFFF]/8 p-4 backdrop-blur-xs">
+                <div className="relative z-10 mt-6 grid grid-cols-2 gap-3 rounded-[14px] border border-[#DBEAFE]/18 bg-[#FFFFFF]/8 p-4 backdrop-blur-xs">
                   <div>
-                    <p className="text-[12px] font-medium text-[#EFE0D1]">Contoh Skor Kesiapan</p>
+                    <p className="text-[12px] font-medium text-[#DBEAFE]">Contoh Skor Kesiapan</p>
                     <p className="mt-1 text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#FFFFFF]">
-                      78<span className="text-[15px] font-medium text-[#DBCABD]">/100</span>
+                      78<span className="text-[15px] font-medium text-[#BFDBFE]">/100</span>
                     </p>
-                    <p className="mt-1.5 text-[12px] font-medium text-[#FFD598]">Layak diajukan</p>
+                    <p className="mt-1.5 text-[12px] font-medium text-[#93C5FD]">Layak diajukan</p>
                   </div>
-                  <div className="border-l border-[#EFE0D1]/18 pl-4">
-                    <p className="text-[12px] font-medium text-[#EFE0D1]">Rasio Cicilan (DSR)</p>
-                    <p className="mt-1 text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#FFAD5D]">
+                  <div className="border-l border-[#DBEAFE]/18 pl-4">
+                    <p className="text-[12px] font-medium text-[#DBEAFE]">Rasio Cicilan (DSR)</p>
+                    <p className="mt-1 text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#60A5FA]">
                       25,8%
                     </p>
-                    <p className="mt-1.5 text-[12px] text-[#EFE0D1]">Di bawah batas aman 35%</p>
+                    <p className="mt-1.5 text-[12px] text-[#DBEAFE]">Di bawah batas aman 35%</p>
                   </div>
                 </div>
               </article>
@@ -632,10 +632,10 @@ export default function LandingPage() {
               <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#291F18]">
+                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
                       Persetujuan Pemilik &amp; Paket Dossier PDF
                     </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#605549]">
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
                       Tinjau item pengeluaran pribadi, setujui proposal secara eksplisit, lalu cetak berkas pengajuan KUR rapi dalam 1 klik.
                     </p>
                   </div>
@@ -650,15 +650,15 @@ export default function LandingPage() {
 
                 <div
                   aria-hidden="true"
-                  className="relative mt-6 flex h-[175px] items-end justify-center overflow-hidden rounded-[14px] border border-[#E0DCD6] bg-[#F5F3EF] px-4 pt-6"
+                  className="relative mt-6 flex h-[175px] items-end justify-center overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 pt-6"
                 >
-                  <div className="warm-folder-layer warm-folder-layer-3 absolute bottom-8 w-[76%] rounded-t-[12px] border border-[#DBCABD] bg-[#F4EBE0] px-4 py-3 shadow-xs">
-                    <span className="text-[11px] font-bold text-[#514433]">03. Laporan Laba Rugi &amp; Pajak</span>
+                  <div className="warm-folder-layer warm-folder-layer-3 absolute bottom-8 w-[76%] rounded-t-[12px] border border-[#BFDBFE] bg-[#EBF2FE] px-4 py-3 shadow-xs">
+                    <span className="text-[11px] font-bold text-[#334155]">03. Laporan Laba Rugi &amp; Pajak</span>
                   </div>
-                  <div className="warm-folder-layer warm-folder-layer-2 absolute bottom-4 w-[82%] rounded-t-[12px] border border-[#FF6A00]/30 bg-[#FFF2E6] px-4 py-3 shadow-xs">
-                    <span className="text-[11px] font-bold text-[#8A3808]">02. Verifikasi Pengeluaran Pribadi</span>
+                  <div className="warm-folder-layer warm-folder-layer-2 absolute bottom-4 w-[82%] rounded-t-[12px] border border-[#2563EB]/30 bg-[#E8F1FF] px-4 py-3 shadow-xs">
+                    <span className="text-[11px] font-bold text-[#1249B8]">02. Verifikasi Pengeluaran Pribadi</span>
                   </div>
-                  <div className="warm-folder-layer warm-folder-layer-1 relative z-10 w-[88%] rounded-t-[14px] border border-[#291F18]/15 bg-[#291F18] px-4 py-3.5 text-[#FFFAF5] shadow-md">
+                  <div className="warm-folder-layer warm-folder-layer-1 relative z-10 w-[88%] rounded-t-[14px] border border-[#0F172A]/15 bg-[#0F172A] px-4 py-3.5 text-[#F8FAFC] shadow-md">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[12px] font-bold">01. Paket Dossier KUR Siap-Bank</span>
                       <span className="rounded-full bg-[#176B39] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
@@ -682,7 +682,7 @@ export default function LandingPage() {
                 <div
                   role="tablist"
                   aria-label="Pilih segmen pengguna SiagaKur"
-                  className="inline-flex rounded-full bg-[#F5F3EF] p-1 ring-1 ring-[#E0DCD6]"
+                  className="inline-flex rounded-full bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]"
                 >
                   <button
                     type="button"
@@ -691,8 +691,8 @@ export default function LandingPage() {
                     onClick={() => setActiveSegment('UMKM')}
                     className={`min-h-[44px] rounded-full px-5 text-[14px] font-bold transition-all duration-200 ${
                       activeSegment === 'UMKM'
-                        ? 'bg-[#2F240E] text-[#FFFFFF] shadow-xs'
-                        : 'text-[#605549] hover:text-[#291F18]'
+                        ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
                     Pemilik UMKM
@@ -704,32 +704,32 @@ export default function LandingPage() {
                     onClick={() => setActiveSegment('MITRA')}
                     className={`min-h-[44px] rounded-full px-5 text-[14px] font-bold transition-all duration-200 ${
                       activeSegment === 'MITRA'
-                        ? 'bg-[#2F240E] text-[#FFFFFF] shadow-xs'
-                        : 'text-[#605549] hover:text-[#291F18]'
+                        ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
                     Pembina &amp; Mitra Bank
                   </button>
                 </div>
 
-                <span className="inline-flex h-8 items-center rounded-full bg-[#FFF2E6] px-3.5 text-[12px] font-bold text-[#8A3808]">
+                <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   {segmentData.badge}
                 </span>
               </div>
 
               <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
-                  <h3 className="text-[28px] font-bold leading-[1.12] tracking-[-0.03em] text-[#291F18] sm:text-[34px]">
+                  <h3 className="text-[28px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F172A] sm:text-[34px]">
                     {segmentData.title}
                   </h3>
-                  <p className="mt-3 text-[16px] leading-[1.6] text-[#605549]">
+                  <p className="mt-3 text-[16px] leading-[1.6] text-[#475569]">
                     {segmentData.description}
                   </p>
                   <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {segmentData.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] px-4 py-3.5 text-[13px] font-medium text-[#291F18]"
+                        className="flex items-start gap-2.5 rounded-[12px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[13px] font-medium text-[#0F172A]"
                       >
                         <span
                           aria-hidden="true"
@@ -745,12 +745,12 @@ export default function LandingPage() {
                   </ul>
                 </div>
 
-                <div className="flex flex-col items-start justify-between gap-5 rounded-[16px] border border-[#E0DCD6] bg-[#F5F3EF] p-6 lg:col-span-4">
+                <div className="flex flex-col items-start justify-between gap-5 rounded-[16px] border border-[#DCE4F0] bg-[#F4F7FC] p-6 lg:col-span-4">
                   <div className="flex items-center gap-3.5">
                     <SiagaMascotBadge size="lg" />
                     <div>
-                      <p className="text-[15px] font-bold text-[#291F18]">Asisten Siaga Aktif</p>
-                      <p className="text-[13px] text-[#605549]">
+                      <p className="text-[15px] font-bold text-[#0F172A]">Asisten Siaga Aktif</p>
+                      <p className="text-[13px] text-[#475569]">
                         Panduan langkah demi langkah langsung di dalam workspace.
                       </p>
                     </div>
@@ -771,17 +771,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Band 5: Full-Bleed Surface (#F5F3EF) - Interactive 4-Step How SiagaKur Works */}
-      <section id="cara-kerja" className="border-t border-[#E0DCD6] bg-[#F5F3EF] py-16">
+      {/* Band 5: Full-Bleed Surface (#F4F7FC) - Interactive 4-Step How SiagaKur Works */}
+      <section id="cara-kerja" className="border-t border-[#DCE4F0] bg-[#F4F7FC] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp className="max-w-2xl">
-            <span className="inline-flex h-8 items-center rounded-full bg-[#FFF2E6] px-3.5 text-[12px] font-bold text-[#8A3808]">
+            <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
               Alur Kerja Terverifikasi
             </span>
-            <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#291F18] sm:text-[46px]">
+            <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] sm:text-[46px]">
               Cara Kerja SiagaKur dalam 4 Tahap
             </h2>
-            <p className="mt-2.5 text-[16px] leading-[1.6] text-[#605549]">
+            <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
               Klik setiap tahapan untuk melihat bagaimana catatan kas harian berubah menjadi berkas siap-bank.
             </p>
           </ScrollFadeUp>
@@ -791,10 +791,10 @@ export default function LandingPage() {
               <div className="relative pl-7">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-4 left-[5px] top-4 w-[2px] rounded-full bg-[#E0DCD6]"
+                  className="pointer-events-none absolute bottom-4 left-[5px] top-4 w-[2px] rounded-full bg-[#DCE4F0]"
                 >
                   <div
-                    className="h-full w-full origin-top rounded-full bg-[#FF6A00] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="h-full w-full origin-top rounded-full bg-[#2563EB] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ transform: `scaleY(${timelineScale})` }}
                   />
                 </div>
@@ -809,8 +809,8 @@ export default function LandingPage() {
                           aria-hidden="true"
                           className={`pointer-events-none absolute -left-7 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 transition-colors duration-300 ${
                             reached
-                              ? 'border-[#FF6A00] bg-[#FF6A00]'
-                              : 'border-[#DBCABD] bg-[#F5F3EF]'
+                              ? 'border-[#2563EB] bg-[#2563EB]'
+                              : 'border-[#BFDBFE] bg-[#F4F7FC]'
                           }`}
                         />
                         <button
@@ -820,24 +820,24 @@ export default function LandingPage() {
                           onClick={() => setActiveStepIdx(idx)}
                           className={`flex min-h-[76px] w-full items-start gap-3.5 rounded-[14px] border p-4 text-left transition-all ${
                             selected
-                              ? 'border-[#FF6A00]/45 bg-[#FFF2E6] shadow-[0_12px_28px_-12px_rgba(60,40,0,0.09)]'
-                              : 'border-[#E0DCD6] bg-[#FFFFFF] hover:border-[#FF6A00]/30'
+                              ? 'border-[#2563EB]/45 bg-[#E8F1FF] shadow-[0_12px_28px_-12px_rgba(15,23,42,0.08)]'
+                              : 'border-[#DCE4F0] bg-[#FFFFFF] hover:border-[#2563EB]/30'
                           }`}
                         >
                           <span
                             className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] text-[13px] font-bold tabular-nums ${
                               selected
-                                ? 'bg-[#2F240E] text-[#FFFFFF]'
-                                : 'bg-[#F5F3EF] text-[#291F18]'
+                                ? 'bg-[#0F172A] text-[#FFFFFF]'
+                                : 'bg-[#F4F7FC] text-[#0F172A]'
                             }`}
                           >
                             {step.num}
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-[15px] font-bold text-[#291F18]">
+                            <span className="block text-[15px] font-bold text-[#0F172A]">
                               {step.title}
                             </span>
-                            <span className="mt-0.5 block text-[13px] text-[#605549]">
+                            <span className="mt-0.5 block text-[13px] text-[#475569]">
                               {step.summary}
                             </span>
                           </span>
@@ -851,13 +851,13 @@ export default function LandingPage() {
 
             <ScrollFadeUp delay={0.12} className="lg:col-span-7">
               <div role="tabpanel" className="nera-card-lg p-6 sm:p-9">
-                <span className="inline-flex h-8 items-center rounded-full bg-[#FFF2E6] px-3.5 text-[12px] font-bold text-[#8A3808]">
+                <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   Tahap {activeStep.num}
                 </span>
-                <h3 className="mt-3.5 text-[24px] font-bold leading-[1.18] tracking-[-0.025em] text-[#291F18] sm:text-[30px]">
+                <h3 className="mt-3.5 text-[24px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A] sm:text-[30px]">
                   {activeStep.title}
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-[#605549]">
+                <p className="mt-3 text-[16px] leading-[1.65] text-[#475569]">
                   {activeStep.detail}
                 </p>
 
@@ -865,7 +865,7 @@ export default function LandingPage() {
                   {activeStep.points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] px-4 py-3.5 text-[14px] font-medium text-[#291F18]"
+                      className="flex items-start gap-2.5 rounded-[12px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[14px] font-medium text-[#0F172A]"
                     >
                       <span
                         aria-hidden="true"

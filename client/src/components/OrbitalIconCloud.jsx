@@ -6,13 +6,13 @@ const ECOSYSTEM_NODES = [
   { id: 'mandiri', label: 'Mandiri', bg: '#003D79', fg: '#FFFFFF' },
   { id: 'bsi', label: 'BSI', bg: '#00A39D', fg: '#FFFFFF' },
   { id: 'bca', label: 'BCA', bg: '#0066AE', fg: '#FFFFFF' },
-  { id: 'qris', label: 'QRIS', bg: '#18181B', fg: '#FFFFFF' },
+  { id: 'qris', label: 'QRIS', bg: '#0F172A', fg: '#FFFFFF' },
   { id: 'gopay', label: 'GoPay', bg: '#00AA13', fg: '#FFFFFF' },
   { id: 'ovo', label: 'OVO', bg: '#4C3494', fg: '#FFFFFF' },
   { id: 'dana', label: 'DANA', bg: '#118EEA', fg: '#FFFFFF' },
   { id: 'spay', label: 'ShopeePay', bg: '#EE4D2D', fg: '#FFFFFF' },
   { id: 'wa', label: 'Nota WA', bg: '#176B39', fg: '#FFFFFF' },
-  { id: 'pdf', label: 'Dossier PDF', bg: '#FF6A00', fg: '#FFFFFF' },
+  { id: 'pdf', label: 'Dossier PDF', bg: '#2563EB', fg: '#FFFFFF' },
 ];
 
 function createFibonacciSphere(count) {
@@ -86,18 +86,18 @@ export default function OrbitalIconCloud() {
 
   return (
     <div
-      className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF]"
+      className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Orbital integrasi mitra perbankan dan pembayaran UMKM"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#DBCABD]"
+        className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#BFDBFE]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(255,106,0,0.14)_0%,transparent_70%)]"
+        className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14)_0%,transparent_70%)]"
       />
 
       {projected.map((item) => (

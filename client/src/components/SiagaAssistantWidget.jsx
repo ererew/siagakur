@@ -175,7 +175,7 @@ export default function SiagaAssistantWidget({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="clearday-float-shadow fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#2F240E] pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#B54500] active:scale-[0.97] sm:bottom-6 sm:right-6"
+          className="clearday-float-shadow fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#0F172A] pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.97] sm:bottom-6 sm:right-6"
         >
           <span
             aria-hidden="true"
@@ -208,21 +208,21 @@ export default function SiagaAssistantWidget({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="clearday-float-shadow fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(78vh,600px)] flex-col overflow-hidden rounded-[20px] border border-[#E0DCD6] bg-[#FFFFFF] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
+            className="clearday-float-shadow fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(78vh,600px)] flex-col overflow-hidden rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
           >
             {/* Header */}
-            <header className="flex items-center justify-between gap-3 border-b border-[#E0DCD6] bg-[#F5F3EF] px-4 py-3.5">
+            <header className="flex items-center justify-between gap-3 border-b border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0 rounded-full bg-[#176B39]"
                   />
-                  <h2 className="truncate text-[16px] font-bold text-[#291F18]">
+                  <h2 className="truncate text-[16px] font-bold text-[#0F172A]">
                     Asisten Siaga
                   </h2>
                 </div>
-                <p className="mt-0.5 truncate text-[12px] text-[#605549]">
+                <p className="mt-0.5 truncate text-[12px] text-[#475569]">
                   {businessName
                     ? `Pendamping data kas ${businessName}`
                     : 'Tanya skor KUR, plafon aman, prive, atau pajak.'}
@@ -235,7 +235,7 @@ export default function SiagaAssistantWidget({
                     type="button"
                     onClick={handleClearHistory}
                     disabled={clearing}
-                    className="inline-flex min-h-[40px] items-center rounded-full px-3 text-[12px] font-medium text-[#605549] transition-colors hover:bg-[#F5F3EF] hover:text-[#291F18]"
+                    className="inline-flex min-h-[40px] items-center rounded-full px-3 text-[12px] font-medium text-[#475569] transition-colors hover:bg-[#F4F7FC] hover:text-[#0F172A]"
                   >
                     {clearing ? 'Menghapus...' : 'Bersihkan'}
                   </button>
@@ -247,7 +247,7 @@ export default function SiagaAssistantWidget({
                     launcherRef.current?.focus();
                   }}
                   aria-label="Tutup Asisten Siaga"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F3EF] text-[#291F18] transition-colors hover:bg-[#FFF2E6] hover:text-[#8A3808]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F7FC] text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8]"
                 >
                   <svg
                     aria-hidden="true"
@@ -267,11 +267,11 @@ export default function SiagaAssistantWidget({
             {/* Daftar Pesan */}
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
               {loadingHistory ? (
-                <p className="text-[13px] text-[#605549]">Memuat riwayat percakapan...</p>
+                <p className="text-[13px] text-[#475569]">Memuat riwayat percakapan...</p>
               ) : messages.length === 0 ? (
-                <div className="rounded-[16px] bg-[#F5F3EF] p-3.5 text-[13px] leading-[1.55] text-[#291F18]">
+                <div className="rounded-[16px] bg-[#F4F7FC] p-3.5 text-[13px] leading-[1.55] text-[#0F172A]">
                   <p className="font-semibold">Halo, saya Asisten Siaga.</p>
-                  <p className="mt-1 text-[#605549]">
+                  <p className="mt-1 text-[#475569]">
                     Tanyakan rincian skor KUR, batas plafon aman, transaksi pribadi (prive), atau
                     estimasi PPh Final 0,5% berdasarkan catatan kas usaha Anda.
                   </p>
@@ -290,8 +290,8 @@ export default function SiagaAssistantWidget({
                       <div
                         className={`max-w-[90%] rounded-[16px] px-3.5 py-2.5 text-[13px] leading-[1.55] tabular-nums ${
                           isUser
-                            ? 'bg-[#2F240E] text-[#FFFFFF]'
-                            : 'border border-[#E0DCD6] bg-[#F5F3EF] text-[#291F18]'
+                            ? 'bg-[#0F172A] text-[#FFFFFF]'
+                            : 'border border-[#DCE4F0] bg-[#F4F7FC] text-[#0F172A]'
                         }`}
                       >
                         <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -303,7 +303,7 @@ export default function SiagaAssistantWidget({
                                 key={`${msg.id}-${act.label}`}
                                 type="button"
                                 onClick={() => handleActionClick(act)}
-                                className="inline-flex min-h-[34px] items-center rounded-full border border-[#FF6A00]/30 bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#8A3808] transition-colors hover:bg-[#FFF2E6]"
+                                className="inline-flex min-h-[34px] items-center rounded-full border border-[#2563EB]/30 bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#1249B8] transition-colors hover:bg-[#E8F1FF]"
                               >
                                 {act.label}
                               </button>
@@ -312,11 +312,11 @@ export default function SiagaAssistantWidget({
                         )}
 
                         {!isUser && msg.source && (
-                          <details className="mt-2 text-[11px] text-[#605549]">
-                            <summary className="inline-flex items-center font-medium hover:text-[#291F18]">
+                          <details className="mt-2 text-[11px] text-[#475569]">
+                            <summary className="inline-flex items-center font-medium hover:text-[#0F172A]">
                               Detail Teknis
                             </summary>
-                            <p className="mt-0.5 text-[#605549]">
+                            <p className="mt-0.5 text-[#475569]">
                               Sumber jawaban: {msg.source} | {formatRelativeTimeId(msg.created_at)}
                             </p>
                           </details>
@@ -329,7 +329,7 @@ export default function SiagaAssistantWidget({
 
               {sending && (
                 <div className="flex items-start">
-                  <div className="rounded-[16px] border border-[#E0DCD6] bg-[#F5F3EF] px-3.5 py-2.5 text-[13px] text-[#605549]">
+                  <div className="rounded-[16px] border border-[#DCE4F0] bg-[#F4F7FC] px-3.5 py-2.5 text-[13px] text-[#475569]">
                     Asisten Siaga sedang memeriksa ringkasan kas Anda...
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export default function SiagaAssistantWidget({
             </div>
 
             {/* Pertanyaan Cepat */}
-            <div className="border-t border-[#E0DCD6] bg-[#F5F3EF] px-4 py-2.5">
+            <div className="border-t border-[#DCE4F0] bg-[#F4F7FC] px-4 py-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_PROMPTS.map((prompt) => (
                   <button
@@ -347,7 +347,7 @@ export default function SiagaAssistantWidget({
                     type="button"
                     disabled={sending}
                     onClick={() => submitQuestion(prompt)}
-                    className="inline-flex min-h-[34px] items-center rounded-full bg-[#F5F3EF] px-3 py-1 text-left text-[12px] font-medium text-[#291F18] transition-colors hover:bg-[#FFF2E6] hover:text-[#8A3808] disabled:opacity-50"
+                    className="inline-flex min-h-[34px] items-center rounded-full bg-[#F4F7FC] px-3 py-1 text-left text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8] disabled:opacity-50"
                   >
                     {prompt}
                   </button>
@@ -358,7 +358,7 @@ export default function SiagaAssistantWidget({
             {/* Input Pertanyaan */}
             <form
               onSubmit={handleFormSubmit}
-              className="border-t border-[#E0DCD6] bg-[#FFFFFF] p-3"
+              className="border-t border-[#DCE4F0] bg-[#FFFFFF] p-3"
             >
               {error && (
                 <p role="alert" className="mb-2 text-[12px] font-medium text-[#C5221F]">
@@ -378,7 +378,7 @@ export default function SiagaAssistantWidget({
                   placeholder="Tanya skor KUR, plafon aman, atau prive..."
                   maxLength={500}
                   disabled={sending}
-                  className="h-11 min-w-0 flex-1 rounded-full border border-[#E0DCD6] bg-[#FFFFFF] px-4 text-[14px] text-[#291F18] placeholder:text-[#6F6761] focus:border-2 focus:border-[#FF6A00]"
+                  className="h-11 min-w-0 flex-1 rounded-full border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[14px] text-[#0F172A] placeholder:text-[#64748B] focus:border-2 focus:border-[#2563EB]"
                 />
                 <button
                   type="submit"

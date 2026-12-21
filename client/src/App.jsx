@@ -47,10 +47,10 @@ function AppShell() {
     return (
       <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-12 text-center">
         <div className="nera-card-lg p-10">
-          <h1 className="text-[28px] font-bold tracking-[-0.025em] text-[#291F18]">
+          <h1 className="text-[28px] font-bold tracking-[-0.025em] text-[#0F172A]">
             Halaman Tidak Ditemukan
           </h1>
-          <p className="mt-2 text-[15px] text-[#605549]">
+          <p className="mt-2 text-[15px] text-[#475569]">
             Alamat yang Anda tuju tidak tersedia di aplikasi SiagaKur.
           </p>
           <AppLink
@@ -65,7 +65,7 @@ function AppShell() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#2F240E]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0F172A]">
       <AppTopBar pathname={pathname} hash={hash} />
 
       <div className="flex-1">{renderCurrentRoute()}</div>
@@ -80,7 +80,7 @@ function AppShell() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="clearday-float-shadow no-print fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex items-center justify-between gap-3 rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
+            className="clearday-float-shadow no-print fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex items-center justify-between gap-3 rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
           >
             <div className="flex min-w-0 items-center gap-2.5">
               <span
@@ -91,12 +91,12 @@ function AppShell() {
                   <path d="M3.5 8.5l3 3 6-6.5" />
                 </svg>
               </span>
-              <p className="text-[13px] font-medium leading-snug text-[#291F18]">{statusNotice}</p>
+              <p className="text-[13px] font-medium leading-snug text-[#0F172A]">{statusNotice}</p>
             </div>
             <button
               type="button"
               onClick={() => setStatusNotice('')}
-              className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#FFF2E6] px-3.5 text-[13px] font-semibold text-[#8A3808] transition-colors hover:bg-[#FFF7ED] hover:text-[#C84B00]"
+              className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[13px] font-semibold text-[#1249B8] transition-colors hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
             >
               Tutup
             </button>
@@ -104,27 +104,27 @@ function AppShell() {
         )}
       </AnimatePresence>
 
-      {/* Full-Bleed Dark Espresso Footer (#211B17, measured nerafinance.id-DESIGN.md) */}
+      {/* Full-Bleed Dark Espresso Footer (#0B1328, measured nerafinance.id-DESIGN.md) */}
       <footer className="nera-footer no-print pb-24 pt-14 sm:pb-10">
         <div className="mx-auto max-w-[1312px] px-5 md:px-8">
-          <div className="grid grid-cols-1 gap-10 border-b border-[#FFFAF5]/12 pb-10 md:grid-cols-12 md:items-start">
+          <div className="grid grid-cols-1 gap-10 border-b border-[#F8FAFC]/12 pb-10 md:grid-cols-12 md:items-start">
             <div className="md:col-span-6">
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="clearday-ring-mark inline-block h-7 w-7 shrink-0 rounded-full" />
                 <span
-                  className="text-[24px] font-bold tracking-[-0.03em] text-[#FFFAF5]"
+                  className="text-[24px] font-bold tracking-[-0.03em] text-[#F8FAFC]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   SiagaKur
                 </span>
               </div>
-              <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[#EFE0D1]">
+              <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[#DBEAFE]">
                 Pembukuan kas harian UMKM yang hangat, terukur, dan siap diterbitkan menjadi Dossier KUR resmi atas persetujuan pemilik usaha.
               </p>
             </div>
 
             <div className="md:col-span-6 md:flex md:flex-col md:items-end">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#DBCABD]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#BFDBFE]">
                 Navigasi Cepat
               </p>
               <nav aria-label="Navigasi footer" className="mt-4 flex flex-wrap items-center gap-3">
@@ -133,8 +133,8 @@ function AppShell() {
                   aria-current={pathname === '/' ? 'page' : undefined}
                   className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-5 text-[14px] font-medium transition-all duration-200 active:scale-[0.97] ${
                     pathname === '/'
-                      ? 'border-[#FF6A00] bg-[#FF6A00]/18 text-[#FFF4E8]'
-                      : 'border-[#FFFAF5]/20 bg-transparent text-[#FFFAF5] hover:-translate-y-0.5 hover:border-[#FF6A00] hover:text-[#FFD598]'
+                      ? 'border-[#2563EB] bg-[#2563EB]/18 text-[#E8F1FF]'
+                      : 'border-[#F8FAFC]/20 bg-transparent text-[#F8FAFC] hover:-translate-y-0.5 hover:border-[#2563EB] hover:text-[#93C5FD]'
                   }`}
                 >
                   Beranda
@@ -148,7 +148,7 @@ function AppShell() {
                       className="nera-btn-hero-white min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
                     >
                       <span>Buka Portal Aktif</span>
-                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF2E6] text-[#FF6A00]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
@@ -166,7 +166,7 @@ function AppShell() {
                     <AppLink
                       to="/masuk"
                       aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#FFFAF5]/20 px-5 text-[14px] font-medium text-[#FFFAF5] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD598] hover:text-[#FFD598]"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F8FAFC]/20 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
                     >
                       Ganti Akun
                     </AppLink>
@@ -176,7 +176,7 @@ function AppShell() {
                     <AppLink
                       to="/masuk"
                       aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#FFFAF5]/25 px-5 text-[14px] font-medium text-[#FFFAF5] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFD598] hover:text-[#FFD598]"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F8FAFC]/25 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
                     >
                       Masuk Akun
                     </AppLink>
@@ -187,7 +187,7 @@ function AppShell() {
                       className="nera-btn-hero-white min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
                     >
                       <span>Daftar UMKM</span>
-                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF2E6] text-[#FF6A00]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
@@ -207,7 +207,7 @@ function AppShell() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#DBCABD] sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#BFDBFE] sm:flex-row sm:items-center">
             <p>SiagaKur | Pembukuan &amp; Kesiapan KUR UMKM Indonesia</p>
             <p>Kalkulasi rasio cicilan transparan dengan kendali penuh pemilik usaha.</p>
           </div>
