@@ -12,7 +12,7 @@ const ECOSYSTEM_NODES = [
   { id: 'dana', label: 'DANA', bg: '#118EEA', fg: '#FFFFFF' },
   { id: 'spay', label: 'ShopeePay', bg: '#EE4D2D', fg: '#FFFFFF' },
   { id: 'wa', label: 'Nota WA', bg: '#176B39', fg: '#FFFFFF' },
-  { id: 'pdf', label: 'Dossier PDF', bg: '#D94E04', fg: '#FFFFFF' },
+  { id: 'pdf', label: 'Dossier PDF', bg: '#FF6A00', fg: '#FFFFFF' },
 ];
 
 function createFibonacciSphere(count) {
@@ -86,18 +86,18 @@ export default function OrbitalIconCloud() {
 
   return (
     <div
-      className="relative flex h-[210px] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#FAF8F5] ring-1 ring-[#E7E5E4]"
+      className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Orbital integrasi mitra perbankan dan pembayaran UMKM"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#C8A282]/45"
+        className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#DBCABD]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(232,93,4,0.14)_0%,transparent_70%)]"
+        className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(255,106,0,0.14)_0%,transparent_70%)]"
       />
 
       {projected.map((item) => (

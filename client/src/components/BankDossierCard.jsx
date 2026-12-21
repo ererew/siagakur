@@ -56,7 +56,7 @@ function deriveCapacityStatus(dossier) {
   return {
     label: 'Layak Diajukan',
     detail: 'Memenuhi ambang aman DSR maks. 35,00%',
-    badgeClass: 'border border-[#0E46BD]/30 bg-[#DCEBFD] text-[#0E46BD]',
+    badgeClass: 'border border-[#FF6A00]/35 bg-[#FFF2E6] text-[#8A3808]',
     guidance:
       'Estimasi angsuran memenuhi ambang kehati-hatian DSR maksimal 35,00% dan transaksi pengeluaran pribadi telah dipisahkan dari beban operasional usaha.',
   };
@@ -131,10 +131,10 @@ export default function BankDossierCard({
     <section
       id="bank-dossier-section"
       aria-labelledby="heading-dossier"
-      className="rounded-[28px] bg-[#EEF2F8] p-2"
+      className="rounded-[28px] bg-[#F5F3EF] p-2"
     >
       <div
-        className={`dossier-surface rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 sm:p-7 ${
+        className={`dossier-surface rounded-[20px] border border-[#E0DCD6] bg-[#FFFFFF] p-5 sm:p-7 ${
           isUnlocked ? 'clearday-card-wash' : ''
         }`}
       >
@@ -143,11 +143,11 @@ export default function BankDossierCard({
           <div>
             <h2
               id="heading-dossier"
-              className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0B1220]"
+              className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#291F18]"
             >
               Dossier KUR Siap-Bank
             </h2>
-            <p className="mt-1 text-[13px] text-[#5A6475]">
+            <p className="mt-1 text-[13px] text-[#605549]">
               Paket dokumen pengajuan KUR beserta lampiran transaksi tercatat.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function BankDossierCard({
             className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${
               isUnlocked
                 ? 'bg-[#DFF5E4] text-[#176B39]'
-                : 'bg-[#EEF2F8] text-[#5A6475]'
+                : 'bg-[#F5F3EF] text-[#605549]'
             }`}
           >
             {isUnlocked ? 'TERBUKA' : 'TERKUNCI'}
@@ -171,12 +171,12 @@ export default function BankDossierCard({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 rounded-[14px] bg-[#EEF2F8] p-5"
+              className="mt-5 rounded-[14px] bg-[#F5F3EF] p-5"
             >
               <div className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className="no-print inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#1257E3] text-[#FFFFFF]"
+                  className="no-print inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#2F240E] text-[#FFFFFF]"
                 >
                   <svg
                     viewBox="0 0 20 20"
@@ -193,10 +193,10 @@ export default function BankDossierCard({
                 </span>
 
                 <div className="min-w-0">
-                  <h3 className="text-[16px] font-semibold text-[#0B1220]">
+                  <h3 className="text-[16px] font-semibold text-[#291F18]">
                     Dossier Masih Terkunci Sebelum Persetujuan Pemilik
                   </h3>
-                  <p className="mt-1 text-[14px] leading-[1.55] text-[#5A6475]">
+                  <p className="mt-1 text-[14px] leading-[1.55] text-[#605549]">
                     {latestProposal?.status === 'PENDING_HUMAN'
                       ? 'Proposal audit sudah siap ditinjau. Verifikasi transaksi prive lalu klik "Setujui Dossier KUR".'
                       : 'Jalankan audit kelayakan, tinjau transaksi yang ditandai, lalu berikan persetujuan Anda.'}
@@ -204,7 +204,7 @@ export default function BankDossierCard({
 
                   <a
                     href="#panel-hitl"
-                    className="no-print wayfarer-arrow-link group mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#1257E3] underline-offset-4 hover:text-[#0E46BD] hover:underline"
+                    className="no-print wayfarer-arrow-link group mt-3 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#8A3808] underline-offset-4 hover:text-[#8A3808] hover:underline"
                   >
                     <span>Buka Panel Persetujuan</span>
                     <svg
@@ -235,29 +235,29 @@ export default function BankDossierCard({
               {/* TAMPILAN LAYAR (Ringkas di Sidebar Workspace) */}
               <div className="no-print space-y-3.5">
                 {/* Blok Identitas Dokumen */}
-                <div className="rounded-[14px] border border-[#0B1220]/12 bg-[#F8FAFD] p-3.5">
+                <div className="rounded-[14px] border border-[#E0DCD6] bg-[#F5F3EF] p-3.5">
                   <div className="grid grid-cols-1 gap-2.5 text-[12px] sm:grid-cols-2">
                     <div className="min-w-0">
-                      <p className="font-medium text-[#5A6475]">ID Ringkasan</p>
-                      <p className="mt-0.5 font-semibold text-[#0B1220] tabular-nums">
+                      <p className="font-medium text-[#605549]">ID Ringkasan</p>
+                      <p className="mt-0.5 font-semibold text-[#291F18] tabular-nums">
                         {documentId}
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium text-[#5A6475]">Tanggal Cetak</p>
-                      <p className="mt-0.5 font-semibold text-[#0B1220] tabular-nums">
+                      <p className="font-medium text-[#605549]">Tanggal Cetak</p>
+                      <p className="mt-0.5 font-semibold text-[#291F18] tabular-nums">
                         {formatDateTimeId(printedAtIso)}
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium text-[#5A6475]">Profil Usaha</p>
-                      <p className="mt-0.5 font-semibold text-[#0B1220]">
+                      <p className="font-medium text-[#605549]">Profil Usaha</p>
+                      <p className="mt-0.5 font-semibold text-[#291F18]">
                         {dossier.business_name} (Kec. {districtLabel})
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium text-[#5A6475]">Periode Data</p>
-                      <p className="mt-0.5 font-semibold text-[#0B1220] tabular-nums">
+                      <p className="font-medium text-[#605549]">Periode Data</p>
+                      <p className="mt-0.5 font-semibold text-[#291F18] tabular-nums">
                         {periodLabel}
                       </p>
                     </div>
@@ -267,15 +267,15 @@ export default function BankDossierCard({
                 {/* Bagian 1: Ringkasan Profil & Status Evaluasi */}
                 <section
                   aria-label="Bagian 1 Ringkasan Profil dan Status Evaluasi"
-                  className="rounded-[14px] border border-[#0B1220]/10 bg-[#FFFFFF] p-4"
+                  className="rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] p-4"
                 >
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1257E3]">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8A3808]">
                     Bagian 1: Ringkasan Profil & Status Evaluasi
                   </h3>
 
                   <div className="mt-2.5 grid grid-cols-1 gap-2.5">
-                    <div className="rounded-[12px] border border-[#0B1220]/10 bg-[#FCFCFE] p-3">
-                      <p className="text-[11px] font-medium text-[#5A6475]">
+                    <div className="rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] p-3">
+                      <p className="text-[11px] font-medium text-[#605549]">
                         Status Verifikasi Dokumen
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -283,13 +283,13 @@ export default function BankDossierCard({
                           Disetujui Pemilik Usaha
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[12px] text-[#5A6475] tabular-nums">
+                      <p className="mt-1.5 text-[12px] text-[#605549] tabular-nums">
                         Waktu Persetujuan: {formatDateTimeId(dossier.approved_at)}
                       </p>
                     </div>
 
-                    <div className="rounded-[12px] border border-[#0B1220]/10 bg-[#FCFCFE] p-3">
-                      <p className="text-[11px] font-medium text-[#5A6475]">
+                    <div className="rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] p-3">
+                      <p className="text-[11px] font-medium text-[#605549]">
                         Status Kelayakan Kapasitas
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -299,34 +299,34 @@ export default function BankDossierCard({
                           {capacityStatus.label}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[12px] text-[#5A6475] tabular-nums">
+                      <p className="mt-1.5 text-[12px] text-[#605549] tabular-nums">
                         Skor Kesiapan:{' '}
-                        <strong className="font-semibold text-[#0B1220]">
+                        <strong className="font-semibold text-[#291F18]">
                           {dossier.readiness_score}/100
                         </strong>{' '}
                         | DSR:{' '}
-                        <strong className="font-semibold text-[#0B1220]">
+                        <strong className="font-semibold text-[#291F18]">
                           {formatPercent(dossier.dsr_percent)}
                         </strong>
                       </p>
                     </div>
                   </div>
 
-                  <dl className="mt-3 divide-y divide-[#0B1220]/10 border-t border-[#0B1220]/10 pt-1 text-[13px]">
+                  <dl className="mt-3 divide-y divide-[#E0DCD6] border-t border-[#E0DCD6] pt-1 text-[13px]">
                     <div className="flex flex-col justify-between gap-0.5 py-2 sm:flex-row sm:items-center">
-                      <dt className="text-[#5A6475]">Usaha & Pemilik</dt>
-                      <dd className="font-semibold text-[#0B1220] sm:text-right">
+                      <dt className="text-[#605549]">Usaha & Pemilik</dt>
+                      <dd className="font-semibold text-[#291F18] sm:text-right">
                         {dossier.business_name} ({dossier.owner_name})
                       </dd>
                     </div>
                     <div className="flex flex-col justify-between gap-0.5 py-2 sm:flex-row sm:items-center">
-                      <dt className="text-[#5A6475]">Sektor & Wilayah</dt>
-                      <dd className="font-medium text-[#0B1220] sm:text-right">
+                      <dt className="text-[#605549]">Sektor & Wilayah</dt>
+                      <dd className="font-medium text-[#291F18] sm:text-right">
                         {dossier.sector} | Kec. {districtLabel}
                       </dd>
                     </div>
                     <div className="flex flex-col justify-between gap-1 py-2 sm:flex-row sm:items-center">
-                      <dt className="text-[#5A6475]">Legalitas Tercatat</dt>
+                      <dt className="text-[#605549]">Legalitas Tercatat</dt>
                       <dd className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                         {legalBadges.map((item) => (
                           <span
@@ -334,7 +334,7 @@ export default function BankDossierCard({
                             className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                               item.active
                                 ? 'border-[#176B39]/30 bg-[#DFF5E4] text-[#176B39]'
-                                : 'border-[#0B1220]/15 bg-[#EEF2F8] text-[#5A6475]'
+                                : 'border-[#E0DCD6] bg-[#F5F3EF] text-[#605549]'
                             }`}
                           >
                             {item.name}: {item.active ? 'Ada' : 'Belum'}
@@ -348,38 +348,38 @@ export default function BankDossierCard({
                 {/* Bagian 2: Metrik Keuangan Utama */}
                 <section
                   aria-label="Bagian 2 Metrik Keuangan Utama"
-                  className="rounded-[14px] border border-[#0B1220]/10 bg-[#FFFFFF] p-4"
+                  className="rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] p-4"
                 >
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1257E3]">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8A3808]">
                     Bagian 2: Metrik Keuangan Utama
                   </h3>
 
                   <div className="mt-2.5 grid grid-cols-1 gap-3">
-                    <div className="rounded-[12px] border border-[#0B1220]/10 bg-[#FCFCFE] p-3">
-                      <p className="text-[12px] font-semibold text-[#0B1220]">
+                    <div className="rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] p-3">
+                      <p className="text-[12px] font-semibold text-[#291F18]">
                         A. Ringkasan Arus Kas & Laba
                       </p>
-                      <dl className="mt-1.5 divide-y divide-[#0B1220]/10 text-[13px]">
+                      <dl className="mt-1.5 divide-y divide-[#E0DCD6] text-[13px]">
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Omzet Usaha</dt>
-                          <dd className="font-semibold text-[#0B1220] tabular-nums">
+                          <dt className="text-[#605549]">Omzet Usaha</dt>
+                          <dd className="font-semibold text-[#291F18] tabular-nums">
                             {formatIdr(dossier.total_income)}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Beban Operasional</dt>
-                          <dd className="font-semibold text-[#0B1220] tabular-nums">
+                          <dt className="text-[#605549]">Beban Operasional</dt>
+                          <dd className="font-semibold text-[#291F18] tabular-nums">
                             {formatIdr(dossier.total_expense)}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Prive (Terpisah)</dt>
+                          <dt className="text-[#605549]">Prive (Terpisah)</dt>
                           <dd className="font-semibold text-[#B31B18] tabular-nums">
                             {formatIdr(dossier.total_prive)}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 pt-2">
-                          <dt className="font-semibold text-[#0B1220]">Laba Bersih / Bulan</dt>
+                          <dt className="font-semibold text-[#291F18]">Laba Bersih / Bulan</dt>
                           <dd className="font-bold text-[#176B39] tabular-nums">
                             {formatIdr(dossier.monthly_net_profit)}
                           </dd>
@@ -387,31 +387,31 @@ export default function BankDossierCard({
                       </dl>
                     </div>
 
-                    <div className="rounded-[12px] border border-[#0B1220]/10 bg-[#FCFCFE] p-3">
-                      <p className="text-[12px] font-semibold text-[#0B1220]">
+                    <div className="rounded-[12px] border border-[#E0DCD6] bg-[#F5F3EF] p-3">
+                      <p className="text-[12px] font-semibold text-[#291F18]">
                         B. Pengajuan KUR & Rasio DSR
                       </p>
-                      <dl className="mt-1.5 divide-y divide-[#0B1220]/10 text-[13px]">
+                      <dl className="mt-1.5 divide-y divide-[#E0DCD6] text-[13px]">
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Plafon Pengajuan</dt>
-                          <dd className="font-semibold text-[#0B1220] tabular-nums">
+                          <dt className="text-[#605549]">Plafon Pengajuan</dt>
+                          <dd className="font-semibold text-[#291F18] tabular-nums">
                             {formatIdr(dossier.requested_plafon)}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Tenor & Bunga</dt>
-                          <dd className="font-semibold text-[#0B1220] tabular-nums">
+                          <dt className="text-[#605549]">Tenor & Bunga</dt>
+                          <dd className="font-semibold text-[#291F18] tabular-nums">
                             {dossier.requested_tenor} bln · {formatPercent(interestRate)} p.a.
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 py-1.5">
-                          <dt className="text-[#5A6475]">Estimasi Angsuran</dt>
-                          <dd className="font-semibold text-[#0B1220] tabular-nums">
+                          <dt className="text-[#605549]">Estimasi Angsuran</dt>
+                          <dd className="font-semibold text-[#291F18] tabular-nums">
                             {formatIdr(dossier.monthly_installment)}/bln
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 pt-2">
-                          <dt className="font-semibold text-[#0B1220]">Rasio DSR (Maks. 35%)</dt>
+                          <dt className="font-semibold text-[#291F18]">Rasio DSR (Maks. 35%)</dt>
                           <dd
                             className={`font-bold tabular-nums ${
                               Number(dossier.dsr_percent) <= 35 ? 'text-[#176B39]' : 'text-[#B31B18]'
@@ -428,21 +428,21 @@ export default function BankDossierCard({
                 {/* Bagian 3: Catatan Risiko & Rekomendasi */}
                 <section
                   aria-label="Bagian 3 Catatan Risiko dan Rekomendasi Kapasitas"
-                  className="rounded-[14px] border border-[#0B1220]/10 bg-[#F8FAFD] p-4"
+                  className="rounded-[14px] border border-[#E0DCD6] bg-[#F5F3EF] p-4"
                 >
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1257E3]">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8A3808]">
                     Bagian 3: Catatan Risiko & Rekomendasi
                   </h3>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-[#0B1220]">
+                  <p className="mt-2 text-[13px] leading-[1.55] text-[#291F18]">
                     {dossier.executive_summary}
                   </p>
-                  <p className="mt-2 text-[12px] leading-[1.5] text-[#5A6475]">
+                  <p className="mt-2 text-[12px] leading-[1.5] text-[#605549]">
                     Rekomendasi aman (DSR maks. 35%):{' '}
-                    <strong className="font-semibold text-[#0B1220] tabular-nums">
+                    <strong className="font-semibold text-[#291F18] tabular-nums">
                       {formatIdr(dossier.recommended_plafon)} ({dossier.recommended_tenor} bulan)
                     </strong>
                     . Lampiran cetak otomatis menyertakan{' '}
-                    <strong className="font-semibold text-[#0B1220] tabular-nums">
+                    <strong className="font-semibold text-[#291F18] tabular-nums">
                       {printableTransactions.length} rincian transaksi tercatat
                     </strong>
                     .
@@ -452,17 +452,17 @@ export default function BankDossierCard({
                 {/* Bagian 4: Persetujuan & Disclaimer Ringkas */}
                 <section
                   aria-label="Bagian 4 Persetujuan Pemeriksa dan Catatan Keterbukaan"
-                  className="rounded-[14px] border border-[#0B1220]/10 bg-[#FFFFFF] p-4"
+                  className="rounded-[14px] border border-[#E0DCD6] bg-[#FFFFFF] p-4"
                 >
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1257E3]">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8A3808]">
                     Bagian 4: Persetujuan & Catatan Keterbukaan
                   </h3>
-                  <p className="mt-1.5 text-[12px] text-[#0B1220]">
+                  <p className="mt-1.5 text-[12px] text-[#291F18]">
                     Disetujui oleh <strong className="font-semibold">{dossier.owner_name}</strong>{' '}
                     (Pemilik Usaha) pada{' '}
                     <span className="tabular-nums">{formatDateTimeId(dossier.approved_at)}</span>.
                   </p>
-                  <p className="mt-2 text-[11.5px] leading-[1.5] text-[#5A6475]">
+                  <p className="mt-2 text-[11.5px] leading-[1.5] text-[#605549]">
                     Dokumen ini merupakan hasil simulasi dan evaluasi mandiri berbasis catatan kas
                     pengguna di SiagaKur, bukan keputusan persetujuan kredit resmi bank penyalur KUR
                     maupun pengesahan atau sertifikasi resmi OJK.
@@ -471,11 +471,11 @@ export default function BankDossierCard({
 
                 {/* Detail Teknis & Tombol Cetak */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <details className="text-[12px] text-[#5A6475]">
-                    <summary className="inline-flex min-h-[36px] items-center font-medium text-[#5A6475] hover:text-[#0B1220] hover:underline">
+                  <details className="text-[12px] text-[#605549]">
+                    <summary className="inline-flex min-h-[36px] items-center font-medium text-[#605549] hover:text-[#291F18] hover:underline">
                       Detail Teknis
                     </summary>
-                    <p className="mt-1 rounded-[10px] border border-[#0B1220]/10 bg-[#FCFCFE] px-3 py-1.5 text-[12px] text-[#0B1220] tabular-nums">
+                    <p className="mt-1 rounded-[10px] border border-[#E0DCD6] bg-[#F5F3EF] px-3 py-1.5 text-[12px] text-[#291F18] tabular-nums">
                       ID Proposal: #{latestProposal?.id || '-'} | Status: APPROVED | Sumber Narasi:{' '}
                       {dossier.narrative_source}
                     </p>
@@ -489,7 +489,7 @@ export default function BankDossierCard({
                     <span>Cetak / Simpan PDF</span>
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1257E3]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#8A3808]"
                     >
                       <svg
                         viewBox="0 0 20 20"
@@ -510,21 +510,21 @@ export default function BankDossierCard({
               {/* ===================================================================== */}
               {/* DOKUMEN CETAK / PDF RESMI: PAKET DOKUMEN PENGAJUAN KUR (A4 MULTI-PAGE) */}
               {/* ===================================================================== */}
-              <article className="print-only text-[#0B1220]">
+              <article className="print-only text-[#291F18]">
                 {/* Kop Judul Bersih ala Paket Dokumen Pengajuan KUR */}
                 <header className="dossier-print-block mb-4">
-                  <h1 className="text-[17pt] font-bold leading-tight text-[#0B1220]">
+                  <h1 className="text-[17pt] font-bold leading-tight text-[#291F18]">
                     Paket Dokumen Pengajuan KUR
                   </h1>
                   <p className="dossier-muted mt-1 text-[9.5pt] tabular-nums">
                     Dibuat oleh SiagaKur · {formatDateId(printedAtIso)} · ID Ringkasan:{' '}
-                    <strong className="font-semibold text-[#0B1220]">{documentId}</strong>
+                    <strong className="font-semibold text-[#291F18]">{documentId}</strong>
                   </p>
                 </header>
 
                 {/* Bagian 1: Profil Usaha & Status Evaluasi */}
                 <section className="dossier-print-block mb-4">
-                  <h2 className="text-[11pt] font-bold text-[#0B1220]">
+                  <h2 className="text-[11pt] font-bold text-[#291F18]">
                     1. Profil Usaha & Status Evaluasi
                   </h2>
                   <div className="mt-1.5 space-y-1 text-[9.5pt]">
@@ -553,7 +553,7 @@ export default function BankDossierCard({
                     </p>
                     <p>
                       Status Kelayakan Kapasitas:{' '}
-                      <strong className="font-semibold text-[#0B1220]">
+                      <strong className="font-semibold text-[#291F18]">
                         {capacityStatus.label}
                       </strong>{' '}
                       <span className="dossier-muted">({capacityStatus.detail})</span>
@@ -563,7 +563,7 @@ export default function BankDossierCard({
 
                 {/* Bagian 2: Ringkasan Keuangan */}
                 <section className="dossier-print-block mb-4">
-                  <h2 className="text-[11pt] font-bold text-[#0B1220]">
+                  <h2 className="text-[11pt] font-bold text-[#291F18]">
                     2. Ringkasan Keuangan ({periodLabel})
                   </h2>
                   <div className="mt-1.5 space-y-1 text-[9.5pt] tabular-nums">
@@ -604,7 +604,7 @@ export default function BankDossierCard({
 
                 {/* Bagian 3: Simulasi Pinjaman KUR & Catatan Risiko */}
                 <section className="dossier-print-block mb-4">
-                  <h2 className="text-[11pt] font-bold text-[#0B1220]">
+                  <h2 className="text-[11pt] font-bold text-[#291F18]">
                     3. Simulasi Pinjaman KUR & Catatan Risiko
                   </h2>
                   <div className="mt-1.5 space-y-1 text-[9.5pt] tabular-nums">
@@ -658,7 +658,7 @@ export default function BankDossierCard({
                 {/* Lampiran Tabel Rincian Transaksi Tercatat (Multi-halaman dengan thead berulang) */}
                 {printableTransactions.length > 0 && (
                   <section className="mb-5">
-                    <h2 className="text-[11pt] font-bold text-[#0B1220]">
+                    <h2 className="text-[11pt] font-bold text-[#291F18]">
                       Lampiran Rincian Transaksi Tercatat ({printableTransactions.length} Transaksi)
                     </h2>
                     <table className="dossier-tx-table">
@@ -700,13 +700,13 @@ export default function BankDossierCard({
 
                 {/* Bagian 4: Blok Persetujuan Pemeriksa & Catatan Keterbukaan (Disclaimer) */}
                 <footer className="dossier-print-block dossier-border mt-4 border-t pt-3">
-                  <h2 className="text-[10.5pt] font-bold text-[#0B1220]">
+                  <h2 className="text-[10.5pt] font-bold text-[#291F18]">
                     4. Persetujuan Pemeriksa & Catatan Keterbukaan
                   </h2>
                   <div className="print-grid-2 mt-1.5 text-[8.8pt]">
                     <div>
                       <p className="dossier-muted">Pemeriksa / Pemilik Usaha</p>
-                      <p className="font-semibold text-[#0B1220]">
+                      <p className="font-semibold text-[#291F18]">
                         {dossier.owner_name} (Pemilik {dossier.business_name})
                       </p>
                       <p className="dossier-muted tabular-nums">
@@ -715,14 +715,14 @@ export default function BankDossierCard({
                     </div>
                     <div>
                       <p className="dossier-muted">Catatan Singkat Pemeriksa</p>
-                      <p className="text-[#0B1220]">
+                      <p className="text-[#291F18]">
                         Pemisahan transaksi kas pribadi (prive) dari beban operasional usaha serta
                         parameter pengajuan KUR telah ditinjau dan disetujui pemilik usaha.
                       </p>
                     </div>
                   </div>
                   <p className="dossier-muted mt-2.5 text-[8pt] leading-[1.4]">
-                    <strong className="font-semibold text-[#0B1220]">
+                    <strong className="font-semibold text-[#291F18]">
                       Catatan Keterbukaan & Disclaimer:
                     </strong>{' '}
                     Dokumen ini merupakan hasil simulasi dan evaluasi kesiapan mandiri berdasarkan

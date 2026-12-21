@@ -123,7 +123,7 @@ export default function KurSimulationPanel({
                 </motion.span>
               </AnimatePresence>
             </p>
-            <p className="mt-1 text-[13px] text-[#EDF4FF]">
+            <p className="mt-1 text-[13px] text-[#EFE0D1]">
               {isDsrSafe ? 'Aman (batas <= 35%)' : 'Melebihi batas aman 35%'}
             </p>
           </div>
@@ -139,14 +139,14 @@ export default function KurSimulationPanel({
         >
           <div
             ref={scoreBarRef}
-            className="h-full rounded-full bg-[#FFFFFF]"
+            className="h-full rounded-full bg-[#FFAD5D]"
             style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
           />
         </div>
 
-        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#FFFFFF]/30 pt-4">
+        <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#EFE0D1]/25 pt-4">
           <div>
-            <dt className="text-[13px] text-[#EDF4FF]">Angsuran / Bulan</dt>
+            <dt className="text-[13px] text-[#EFE0D1]">Angsuran / Bulan</dt>
             <dd className="mt-1 inline-flex items-start overflow-hidden font-semibold text-[#FFFFFF] tabular-nums">
               <span className="mr-0.5 mt-0.5 text-[12px] leading-none">{installmentParts.currency}</span>
               <AnimatePresence mode="popLayout" initial={false}>
@@ -164,15 +164,15 @@ export default function KurSimulationPanel({
             </dd>
           </div>
           <div>
-            <dt className="text-[13px] text-[#EDF4FF]">Margin / Rasio Prive</dt>
+            <dt className="text-[13px] text-[#EFE0D1]">Margin / Rasio Prive</dt>
             <dd className="mt-1 text-[16px] font-semibold text-[#FFFFFF] tabular-nums">
               {formatPercent(evaluation?.profit_margin_percent, 1)} / {formatPercent(evaluation?.prive_ratio_percent, 1)}
             </dd>
           </div>
         </dl>
 
-        <div className="mt-5 border-t border-[#FFFFFF]/30 pt-4">
-          <p className="text-[13px] text-[#EDF4FF]">Rekomendasi Plafon dan Tenor Aman</p>
+        <div className="mt-5 border-t border-[#EFE0D1]/25 pt-4">
+          <p className="text-[13px] text-[#EFE0D1]">Rekomendasi Plafon dan Tenor Aman</p>
           <p className="mt-1 text-[18px] font-semibold text-[#FFFFFF] tabular-nums">
             {formatIdr(evaluation?.recommended_plafon)} | Tenor {evaluation?.recommended_tenor ?? 24} Bulan
           </p>
@@ -186,12 +186,12 @@ export default function KurSimulationPanel({
                 Number(evaluation.recommended_tenor || simTenor)
               )
             }
-            className="focus-on-dark group mt-4 inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-[#0B1220] pl-6 pr-2 text-[15px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1B2740] active:scale-[0.985] disabled:opacity-60"
+            className="focus-on-dark nera-btn-hero-white group mt-4 h-12 w-full justify-between pl-6 pr-2 text-[15px] disabled:opacity-60"
           >
             <span>Terapkan Rekomendasi</span>
             <span
               aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0B1220]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#FF6A00]"
             >
               <svg
                 viewBox="0 0 20 20"
@@ -209,20 +209,20 @@ export default function KurSimulationPanel({
         </div>
       </div>
 
-      {/* Panel Simulator Plafon & Tenor (Flat Dashboard Card) */}
-      <div className="clearday-ease relative overflow-hidden rounded-[20px] border border-[#0B1220]/8 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:border-[#0B1220]/16 sm:p-6">
+      {/* Panel Simulator Plafon & Tenor (Measured Nera Card LG) */}
+      <div className="nera-card-lg relative overflow-hidden p-5 sm:p-6">
         {simulating && (
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-[#DCEBFD]">
-            <div className="clearday-progress-bar h-full w-1/3 rounded-full bg-[#1257E3]" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-[#FFF2E6]">
+            <div className="clearday-progress-bar h-full w-1/3 rounded-full bg-[#FF6A00]" />
           </div>
         )}
 
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[16px] font-semibold text-[#0B1220]">
+          <h3 className="text-[16px] font-bold text-[#291F18]">
             Simulator Plafon dan Tenor
           </h3>
           {simulating && (
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1257E3]">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8A3808]">
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5 animate-spin">
                 <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
                 <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -234,10 +234,10 @@ export default function KurSimulationPanel({
 
         <div className="mt-4">
           <div className="flex items-baseline justify-between gap-2">
-            <label htmlFor="sim-plafon-range" className="text-[14px] font-medium text-[#0B1220]">
+            <label htmlFor="sim-plafon-range" className="text-[14px] font-medium text-[#291F18]">
               Target Plafon Pengajuan
             </label>
-            <span className="text-[15px] font-semibold text-[#1257E3] tabular-nums">
+            <span className="text-[15px] font-bold text-[#8A3808] tabular-nums">
               {formatIdr(simPlafon)}
             </span>
           </div>
@@ -249,9 +249,9 @@ export default function KurSimulationPanel({
             step={1000000}
             value={Math.min(simPlafon, sliderMax)}
             onChange={(e) => onChangeSimulation(Number(e.target.value), simTenor)}
-            className="mt-3 h-2 w-full accent-[#1257E3]"
+            className="mt-3 h-2 w-full accent-[#FF6A00]"
           />
-          <div className="mt-1.5 flex justify-between text-[12px] text-[#5A6475] tabular-nums">
+          <div className="mt-1.5 flex justify-between text-[12px] text-[#605549] tabular-nums">
             <span>Rp 5 jt</span>
             <span>Rp 50 jt</span>
             <span>{sliderMaxLabel}</span>
@@ -259,11 +259,11 @@ export default function KurSimulationPanel({
         </div>
 
         <div className="mt-5">
-          <span className="block text-[14px] font-medium text-[#0B1220]">Pilih Tenor Angsuran</span>
+          <span className="block text-[14px] font-medium text-[#291F18]">Pilih Tenor Angsuran</span>
           <div
             role="group"
             aria-label="Pilihan tenor KUR"
-            className="mt-2 grid grid-cols-3 gap-1 rounded-[20px] bg-[#EEF2F8] p-1"
+            className="mt-2 grid grid-cols-3 gap-1 rounded-[14px] bg-[#F5F3EF] p-1 ring-1 ring-[#E0DCD6]"
           >
             {TENOR_CHOICES.map((tenor) => {
               const selected = Number(simTenor) === tenor;
@@ -273,10 +273,10 @@ export default function KurSimulationPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChangeSimulation(simPlafon, tenor)}
-                  className={`clearday-ease relative inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-semibold transition-colors duration-150 ${
                     selected
-                      ? 'text-[#0B1220]'
-                      : 'text-[#5A6475] hover:text-[#0B1220]'
+                      ? 'text-[#8A3808]'
+                      : 'text-[#605549] hover:text-[#291F18]'
                   }`}
                 >
                   {selected && (
@@ -284,7 +284,7 @@ export default function KurSimulationPanel({
                       layoutId="tenor-active-pill"
                       aria-hidden="true"
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#FFFFFF] ring-1 ring-[#0B1220]/8"
+                      className="absolute inset-0 rounded-full bg-[#FFF2E6] ring-1 ring-[#FF6A00]/35"
                     />
                   )}
                   <span className="relative z-10">{tenor} Bulan</span>

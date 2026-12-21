@@ -73,7 +73,7 @@ export const TX_TYPE_META = {
   },
   EXPENSE: {
     label: 'Beban Usaha',
-    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+    badgeClass: 'bg-[#F5F3EF] text-[#291F18] ring-1 ring-[#E0DCD6]',
     sign: '-',
   },
   PRIVE: {
@@ -91,13 +91,13 @@ export const READINESS_GRADE_META = {
   },
   SIAP: {
     label: 'Siap KUR',
-    badgeClass: 'bg-[#FFFFFF] text-[#1257E3]',
-    lightBadgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
+    lightBadgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   PERLU_PERBAIKAN: {
     label: 'Perlu Perbaikan',
     badgeClass: 'bg-[#FDE7E5] text-[#C5221F]',
-    lightBadgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+    lightBadgeClass: 'bg-[#F4EBE0] text-[#514433]',
   },
   BELUM_SIAP: {
     label: 'Belum Siap',
@@ -111,7 +111,7 @@ export const PROPOSAL_STATUS_META = {
     label: 'Menunggu Persetujuan Pemilik',
     shortLabel: 'Menunggu Persetujuan',
     technicalCode: 'PENDING_HUMAN',
-    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   APPROVED: {
     label: 'Disetujui Pemilik Usaha',
@@ -136,22 +136,22 @@ export const SOURCE_META = {
   RULE_FALLBACK: {
     label: 'Mode: Otomatis',
     technicalLabel: 'RULE_FALLBACK',
-    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   SQL: {
     label: 'Hitung Otomatis',
     technicalLabel: 'SQL',
-    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+    badgeClass: 'bg-[#F5F3EF] text-[#291F18]',
   },
   HUMAN: {
     label: 'Pemilik Usaha',
     technicalLabel: 'HUMAN',
-    badgeClass: 'bg-[#0B1220] text-[#FFFFFF]',
+    badgeClass: 'bg-[#291F18] text-[#FFFFFF]',
   },
   SYSTEM: {
     label: 'Sistem',
     technicalLabel: 'SYSTEM',
-    badgeClass: 'bg-[#EEF2F8] text-[#5A6475]',
+    badgeClass: 'bg-[#F5F3EF] text-[#605549]',
   },
 };
 
@@ -159,12 +159,12 @@ export const ROLE_META = {
   UMKM_OWNER: {
     label: 'Pemilik UMKM',
     shortLabel: 'UMKM',
-    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   PEMBINA_UMKM: {
     label: 'Pembina UMKM (Dinas)',
     shortLabel: 'Pembina UMKM',
-    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+    badgeClass: 'bg-[#F4EBE0] text-[#514433]',
   },
   BANK_ANALYST: {
     label: 'Mitra Bank KUR',
@@ -174,14 +174,14 @@ export const ROLE_META = {
   SUPER_ADMIN: {
     label: 'Super Admin',
     shortLabel: 'Super Admin',
-    badgeClass: 'bg-[#0B1220] text-[#FFFFFF]',
+    badgeClass: 'bg-[#291F18] text-[#FFFFFF]',
   },
 };
 
 export const BANK_REVIEW_META = {
   MENUNGGU_REVIEW: {
     label: 'Menunggu Review Bank',
-    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   DISETUJUI_BANK: {
     label: 'Disetujui Mitra Bank',
@@ -189,7 +189,7 @@ export const BANK_REVIEW_META = {
   },
   PERLU_REVISI: {
     label: 'Perlu Revisi Berkas',
-    badgeClass: 'bg-[#EEF2F8] text-[#0B1220]',
+    badgeClass: 'bg-[#F4EBE0] text-[#514433]',
   },
   DITOLAK_BANK: {
     label: 'Belum Disetujui Bank',
@@ -204,7 +204,7 @@ export const PRIORITY_META = {
   },
   SEDANG: {
     label: 'Prioritas Sedang',
-    badgeClass: 'bg-[#DCEBFD] text-[#1257E3]',
+    badgeClass: 'bg-[#FFF2E6] text-[#8A3808]',
   },
   RENDAH: {
     label: 'Prioritas Rendah',
