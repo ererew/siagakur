@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { getPublicStats, parseTransaction } from '../api/client.js';
-import OrbitalIconCloud from '../components/OrbitalIconCloud.jsx';
 import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
@@ -15,6 +14,41 @@ const LIVE_SAMPLES = [
   'Terima pelunasan katering rapat 140 box 4.2jt',
   'Ambil kas toko 250rb buat pulsa pribadi',
   'Kulakan beras dan minyak goreng kemasan 3.6jt',
+];
+
+const UMKM_CAPABILITIES = [
+  {
+    id: 'bookkeeping',
+    title: 'Pembukuan Kas Harian Cepat',
+    recommended: true,
+    focus: 'Catat pemasukan, beban usaha, dan pengeluaran pribadi dari kalimat sehari-hari tanpa rumus rumit.',
+    ctaLabel: 'Mulai Catat Kas',
+    to: '/masuk',
+  },
+  {
+    id: 'hitl',
+    title: 'Verifikasi Prive & Persetujuan Pemilik',
+    recommended: false,
+    focus: 'Tinjau transaksi pribadi yang ditandai sistem dan berikan persetujuan Anda sebelum berkas pengajuan diterbitkan.',
+    ctaLabel: 'Coba Workspace UMKM',
+    to: '/masuk',
+  },
+  {
+    id: 'dossier',
+    title: 'Simulasi Plafon & Paket Dokumen KUR',
+    recommended: false,
+    focus: 'Uji skenario plafon, tenor, dan rasio angsuran aman (DSR), lalu cetak Paket Dokumen Pengajuan KUR dalam format PDF.',
+    ctaLabel: 'Lihat Simulasi KUR',
+    to: '/masuk',
+  },
+  {
+    id: 'tax',
+    title: 'Laporan Laba Rugi & Asisten Siaga',
+    recommended: false,
+    focus: 'Pantau laba bersih bulanan, estimasi PPh Final UMKM 0,5%, dan tanyakan rincian kesiapan usaha kapan saja.',
+    ctaLabel: 'Daftar Usaha UMKM Baru',
+    to: '/daftar',
+  },
 ];
 
 const THREE_PILLARS = [
@@ -224,6 +258,12 @@ export default function LandingPage() {
     } finally {
       setParsing(false);
     }
+  }
+
+  function handleSpotlightMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--x', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--y', `${event.clientY - rect.top}px`);
   }
 
   const activeStep = WORKFLOW_STEPS[activeStepIdx] || WORKFLOW_STEPS[0];
@@ -482,193 +522,65 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Band 3: Full-Bleed Surface Alt (#EBF2FE) - 2x2 Interactive Showcase Grid */}
-      <section id="fitur" className="bg-[#EBF2FE] py-16">
+      {/* Band 3: Clean 2x2 Capability Grid (Semua yang Dibutuhkan UMKM untuk Siap KUR) */}
+      <section id="fitur" className="border-t border-[#DCE4F0] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
-                Keuangan Harian dalam Satu Tempat
-              </span>
-              <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] sm:text-[46px]">
+              <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F172A] sm:text-[38px]">
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
-              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
-                Merapikan buku kas harian, memisahkan pengeluaran pribadi, hingga mencetak berkas pengajuan KUR dalam satu alur yang jelas.
+              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">
+                Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR.
               </p>
             </div>
             <AppLink
               to="/masuk"
-              className="warm-cta-pill min-h-[46px] shrink-0 py-1.5 pl-6 pr-2 text-[14px]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0F172A] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
             >
-              <span>Buka Workspace</span>
-              <span aria-hidden="true" className="warm-cta-pill-icon">
-                <DiagonalArrowIcon className="h-3.5 w-3.5" />
-              </span>
+              Masuk ke Workspace
             </AppLink>
           </ScrollFadeUp>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {/* Card 1: White Card LG + Tilted Mobile Mockup Clipping */}
-            <ScrollFadeUp delay={0.04} className="h-full">
-              <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between overflow-hidden p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
-                      Pembukuan Kas Harian Cepat
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
-                      Catat pemasukan, beban usaha, dan pengeluaran pribadi dari satu baris kalimat tanpa rumus akuntansi.
-                    </p>
-                  </div>
-                  <AppLink
-                    to="/masuk"
-                    aria-label="Buka pembukuan kas harian cepat"
-                    className="warm-arrow-box shrink-0"
-                  >
-                    <DiagonalArrowIcon className="h-4 w-4" />
-                  </AppLink>
-                </div>
-
-                <div className="relative mt-6 h-[215px] overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC]">
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto mt-4 w-[86%] max-w-[310px] -rotate-6 rounded-[18px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 shadow-[0_12px_26px_0_rgba(15,23,42,0.12)]"
-                  >
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#475569]">
-                      <span>Kas Usaha Bulan Ini</span>
-                      <span className="rounded-full bg-[#DFF5E4] px-2 py-0.5 text-[#176B39]">Aktif</span>
-                    </div>
-                    <p className="mt-1 text-[22px] font-bold tracking-[-0.02em] tabular-nums text-[#0F172A]">
-                      Rp 34.500.000
-                    </p>
-                    <div className="mt-3 space-y-2 text-[11px]">
-                      <div className="flex items-center justify-between rounded-[8px] bg-[#F4F7FC] px-2.5 py-1.5">
-                        <span className="font-medium text-[#0F172A]">Katering 140 box</span>
-                        <span className="font-bold tabular-nums text-[#176B39]">+Rp 4.200.000</span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-[8px] bg-[#FDE7E5]/80 px-2.5 py-1.5">
-                        <span className="font-medium text-[#C5221F]">Pulsa pribadi (Prive)</span>
-                        <span className="font-bold tabular-nums text-[#C5221F]">-Rp 250.000</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </ScrollFadeUp>
-
-            {/* Card 2: White Card LG + 3D Rotating Orbital Icon Cloud */}
-            <ScrollFadeUp delay={0.08} className="h-full">
-              <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
-                      Terhubung ke Ekosistem Bank &amp; Pembayaran
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
-                      Rangkum mutasi harian dari nota usaha hingga pembayaran digital menjadi berkas siap tinjau mitra penyalur KUR.
-                    </p>
-                  </div>
-                  <AppLink
-                    to="/masuk"
-                    aria-label="Lihat integrasi ekosistem bank dan pembayaran"
-                    className="warm-arrow-box shrink-0"
-                  >
-                    <DiagonalArrowIcon className="h-4 w-4" />
-                  </AppLink>
-                </div>
-
-                <div className="mt-6">
-                  <OrbitalIconCloud />
-                </div>
-              </article>
-            </ScrollFadeUp>
-
-            {/* Card 3: Measured Dark Espresso Gradient Simulation Card */}
-            <ScrollFadeUp delay={0.12} className="h-full">
-              <article className="warm-contour-card warm-interactive-card flex h-full flex-col justify-between rounded-[20px] border border-[#334155] p-6 sm:p-7">
-                <div className="relative z-10 flex items-start justify-between gap-3">
-                  <div>
-                    <span className="inline-flex h-7 items-center rounded-full border border-[#DBEAFE]/25 bg-[#FFFFFF]/10 px-3 text-[11px] font-bold text-[#93C5FD]">
-                      Simulasi Kapasitas KUR
-                    </span>
-                    <h3 className="mt-3 text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#FFFFFF]">
-                      Estimasi Angsuran &amp; Skor Kelayakan
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#DBEAFE]">
-                      Uji skenario plafon, tenor, dan rasio cicilan aman (DSR) sebelum mengajukan kredit ke bank.
-                    </p>
-                  </div>
-                  <AppLink
-                    to="/masuk"
-                    aria-label="Buka simulasi kapasitas KUR"
-                    className="warm-arrow-box shrink-0"
-                  >
-                    <DiagonalArrowIcon className="h-4 w-4" />
-                  </AppLink>
-                </div>
-
-                <div className="relative z-10 mt-6 grid grid-cols-2 gap-3 rounded-[14px] border border-[#DBEAFE]/18 bg-[#FFFFFF]/8 p-4 backdrop-blur-xs">
-                  <div>
-                    <p className="text-[12px] font-medium text-[#DBEAFE]">Contoh Skor Kesiapan</p>
-                    <p className="mt-1 text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#FFFFFF]">
-                      78<span className="text-[15px] font-medium text-[#BFDBFE]">/100</span>
-                    </p>
-                    <p className="mt-1.5 text-[12px] font-medium text-[#93C5FD]">Layak diajukan</p>
-                  </div>
-                  <div className="border-l border-[#DBEAFE]/18 pl-4">
-                    <p className="text-[12px] font-medium text-[#DBEAFE]">Rasio Cicilan (DSR)</p>
-                    <p className="mt-1 text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#60A5FA]">
-                      25,8%
-                    </p>
-                    <p className="mt-1.5 text-[12px] text-[#DBEAFE]">Di bawah batas aman 35%</p>
-                  </div>
-                </div>
-              </article>
-            </ScrollFadeUp>
-
-            {/* Card 4: White Card LG + Interactive Folder Fan-Out Lift */}
-            <ScrollFadeUp delay={0.16} className="h-full">
-              <article className="nera-card-lg warm-interactive-card flex h-full flex-col justify-between p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
-                      Persetujuan Pemilik &amp; Paket Dossier PDF
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
-                      Tinjau item pengeluaran pribadi, setujui proposal secara eksplisit, lalu cetak berkas pengajuan KUR rapi dalam 1 klik.
-                    </p>
-                  </div>
-                  <AppLink
-                    to="/masuk"
-                    aria-label="Lihat persetujuan pemilik dan dossier PDF"
-                    className="warm-arrow-box shrink-0"
-                  >
-                    <DiagonalArrowIcon className="h-4 w-4" />
-                  </AppLink>
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="relative mt-6 flex h-[175px] items-end justify-center overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 pt-6"
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {UMKM_CAPABILITIES.map((card, idx) => (
+              <ScrollFadeUp key={card.id} delay={idx * 0.06} className="h-full">
+                <article
+                  onMouseMove={handleSpotlightMove}
+                  className={`clearday-spotlight-card flex h-full flex-col justify-between rounded-[20px] border p-6 sm:p-7 ${
+                    card.recommended
+                      ? 'clearday-sheen-surface border-[#2563EB]/30 shadow-[0_14px_32px_-20px_rgba(37,99,235,0.22)]'
+                      : 'border-[#DCE4F0] bg-[#FFFFFF]'
+                  }`}
                 >
-                  <div className="warm-folder-layer warm-folder-layer-3 absolute bottom-8 w-[76%] rounded-t-[12px] border border-[#BFDBFE] bg-[#EBF2FE] px-4 py-3 shadow-xs">
-                    <span className="text-[11px] font-bold text-[#334155]">03. Laporan Laba Rugi &amp; Pajak</span>
-                  </div>
-                  <div className="warm-folder-layer warm-folder-layer-2 absolute bottom-4 w-[82%] rounded-t-[12px] border border-[#2563EB]/30 bg-[#E8F1FF] px-4 py-3 shadow-xs">
-                    <span className="text-[11px] font-bold text-[#1249B8]">02. Verifikasi Pengeluaran Pribadi</span>
-                  </div>
-                  <div className="warm-folder-layer warm-folder-layer-1 relative z-10 w-[88%] rounded-t-[14px] border border-[#0F172A]/15 bg-[#0F172A] px-4 py-3.5 text-[#F8FAFC] shadow-md">
+                  <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-bold">01. Paket Dossier KUR Siap-Bank</span>
-                      <span className="rounded-full bg-[#176B39] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
-                        Siap Cetak PDF
-                      </span>
+                      <h3 className="text-[20px] font-bold tracking-[-0.02em] text-[#0F172A]">
+                        {card.title}
+                      </h3>
+                      {card.recommended && (
+                        <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#E8F1FF] px-3 text-[11px] font-bold text-[#1249B8]">
+                          Mulai Cepat
+                        </span>
+                      )}
                     </div>
+                    <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">{card.focus}</p>
                   </div>
-                </div>
-              </article>
-            </ScrollFadeUp>
+                  <div className="mt-6">
+                    <AppLink
+                      to={card.to}
+                      className={
+                        card.recommended
+                          ? 'clearday-btn-primary inline-flex min-h-[44px] items-center rounded-full px-5 text-[13px] font-semibold'
+                          : 'inline-flex min-h-[44px] items-center rounded-full bg-[#F4F7FC] px-5 text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8]'
+                      }
+                    >
+                      {card.ctaLabel}
+                    </AppLink>
+                  </div>
+                </article>
+              </ScrollFadeUp>
+            ))}
           </div>
         </div>
       </section>
