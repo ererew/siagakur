@@ -107,7 +107,7 @@ function AppShell() {
       {/* Full-Bleed Dark Navy Footer (#0B1328, measured nerafinance.id-DESIGN.md) */}
       <footer className="nera-footer no-print overflow-hidden pb-24 pt-14 sm:pb-7">
         <div className="mx-auto max-w-[1312px] px-5 md:px-8">
-          <div className="grid grid-cols-1 gap-10 border-b border-[#F8FAFC]/12 pb-10 md:grid-cols-12 md:items-start">
+          <div className="grid grid-cols-1 gap-10 border-b border-[#F8FAFC]/10 pb-8 md:grid-cols-12 md:items-start">
             <div className="md:col-span-6">
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="clearday-ring-mark inline-block h-7 w-7 shrink-0 rounded-full" />
@@ -119,7 +119,7 @@ function AppShell() {
                 </span>
               </div>
               <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[#DBEAFE]">
-                Pembukuan kas harian UMKM yang hangat, terukur, dan siap diterbitkan menjadi Dossier KUR resmi atas persetujuan pemilik usaha.
+                Pembukuan kas harian UMKM yang bersih, terukur, dan siap diterbitkan menjadi Dossier KUR resmi atas persetujuan pemilik usaha.
               </p>
             </div>
 
@@ -131,7 +131,7 @@ function AppShell() {
                 <AppLink
                   to="/"
                   aria-current={pathname === '/' ? 'page' : undefined}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-5 text-[14px] font-medium transition-all duration-200 active:scale-[0.97] ${
+                  className={`inline-flex min-h-[42px] items-center justify-center rounded-full border px-5 text-[14px] font-medium transition-all duration-200 active:scale-[0.97] ${
                     pathname === '/'
                       ? 'border-[#2563EB] bg-[#2563EB]/18 text-[#E8F1FF]'
                       : 'border-[#F8FAFC]/20 bg-transparent text-[#F8FAFC] hover:-translate-y-0.5 hover:border-[#2563EB] hover:text-[#93C5FD]'
@@ -145,7 +145,7 @@ function AppShell() {
                     <AppLink
                       to={defaultHomeForRole(user.role)}
                       aria-current={pathname.startsWith(defaultHomeForRole(user.role)) ? 'page' : undefined}
-                      className="nera-btn-hero-white min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-1.5 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
                     >
                       <span>Buka Portal Aktif</span>
                       <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
@@ -166,7 +166,7 @@ function AppShell() {
                     <AppLink
                       to="/masuk"
                       aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F8FAFC]/20 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F8FAFC]/20 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
                     >
                       Ganti Akun
                     </AppLink>
@@ -176,7 +176,7 @@ function AppShell() {
                     <AppLink
                       to="/masuk"
                       aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F8FAFC]/25 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F8FAFC]/25 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
                     >
                       Masuk Akun
                     </AppLink>
@@ -184,7 +184,7 @@ function AppShell() {
                     <AppLink
                       to="/daftar"
                       aria-current={pathname === '/daftar' ? 'page' : undefined}
-                      className="nera-btn-hero-white min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-1.5 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
                     >
                       <span>Daftar UMKM</span>
                       <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
@@ -207,13 +207,13 @@ function AppShell() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#BFDBFE] sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#94A3B8] sm:flex-row sm:items-center">
             <p>SiagaKur | Pembukuan &amp; Kesiapan KUR UMKM Indonesia</p>
             <p>Kalkulasi rasio cicilan transparan dengan kendali penuh pemilik usaha.</p>
           </div>
 
-          <div aria-hidden="true" className="mt-8 select-none overflow-hidden border-t border-[#F8FAFC]/10 pt-4">
-            <p className="nera-display-xxl text-center text-[#F8FAFC]/14">
+          <div aria-hidden="true" className="mt-6 select-none overflow-hidden pb-1">
+            <p className="nera-display-xxl bg-gradient-to-b from-[#F8FAFC]/18 via-[#F8FAFC]/8 to-transparent bg-clip-text text-center text-transparent">
               SiagaKur
             </p>
           </div>

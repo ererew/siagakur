@@ -815,46 +815,52 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Band 6: Full-Bleed Dark Navy CTA Band (Nera 116deg dark gradient) */}
-      <section className="nera-dark-cta-band py-16 md:py-20">
+      {/* Band 6: Rounded Dark Navy CTA Card on White Canvas */}
+      <section className="bg-[#FFFFFF] py-14 md:py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp>
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <h2 className="nera-display-sm text-[#FFFFFF]">
-                  Siap Rapikan Pembukuan Usaha Anda Hari Ini?
-                </h2>
-                <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-[#DBEAFE]">
-                  Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace.
-                </p>
-                <div className="mt-7">
+            <div className="nera-dark-cta-band relative overflow-hidden rounded-[28px] border border-[#2563EB]/25 p-7 shadow-[0_24px_60px_-24px_rgba(11,19,40,0.45)] sm:p-10 lg:p-12">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="lg:col-span-7">
+                  <h2 className="text-[30px] font-bold leading-[1.08] tracking-[-0.03em] text-[#FFFFFF] sm:text-[42px]">
+                    Siap Rapikan Pembukuan Usaha Anda Hari Ini?
+                  </h2>
+                  <p className="mt-3.5 max-w-xl text-[15px] leading-[1.6] text-[#DBEAFE] sm:text-[16px]">
+                    Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace.
+                  </p>
+                  <div className="mt-7">
+                    <AppLink
+                      to={user ? defaultHomeForRole(user.role) : '/masuk'}
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
+                    >
+                      <span>{user ? 'Buka Portal Aktif' : 'Mulai Sekarang'}</span>
+                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                        <DiagonalArrowIcon className="h-3.5 w-3.5" />
+                      </span>
+                    </AppLink>
+                  </div>
+                </div>
+
+                <div className="flex flex-col divide-y divide-[#F8FAFC]/12 rounded-[18px] border border-[#F8FAFC]/12 bg-[#FFFFFF]/5 px-5 py-2 backdrop-blur-xs lg:col-span-5">
                   <AppLink
-                    to={user ? defaultHomeForRole(user.role) : '/masuk'}
-                    className="nera-btn-hero-white pl-6 pr-2 text-[14px] md:text-[15px]"
+                    to="/masuk"
+                    className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
                   >
-                    <span>{user ? 'Buka Portal Aktif' : 'Mulai Sekarang'}</span>
-                    <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
-                      <DiagonalArrowIcon className="h-3.5 w-3.5" />
+                    <span>Coba Akun Demo UMKM</span>
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                      <DiagonalArrowIcon className="h-4 w-4" />
+                    </span>
+                  </AppLink>
+                  <AppLink
+                    to="/daftar"
+                    className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
+                  >
+                    <span>Daftar Usaha Baru</span>
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                      <DiagonalArrowIcon className="h-4 w-4" />
                     </span>
                   </AppLink>
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
-                <AppLink
-                  to="/masuk"
-                  className="nera-link-xl inline-flex items-center gap-2.5 text-[#93C5FD] transition-colors hover:text-[#FFFFFF] hover:underline"
-                >
-                  <span>Coba Akun Demo UMKM</span>
-                  <DiagonalArrowIcon className="h-5 w-5" />
-                </AppLink>
-                <AppLink
-                  to="/daftar"
-                  className="nera-link-xl inline-flex items-center gap-2.5 text-[#93C5FD] transition-colors hover:text-[#FFFFFF] hover:underline"
-                >
-                  <span>Daftar Usaha Baru</span>
-                  <DiagonalArrowIcon className="h-5 w-5" />
-                </AppLink>
               </div>
             </div>
           </ScrollFadeUp>
