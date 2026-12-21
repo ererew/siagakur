@@ -54,12 +54,12 @@
   --nera-footer-bg: #0b1328;
   --nera-footer-fg: #f8fafc;
 
-  /* Clean Blue Gradients */
+  /* Clean Blue Gradients (Nerafinance 179.422deg vertical sweep) */
   --nera-hero-gradient: linear-gradient(
-    168deg,
-    #1249b8 0%,
-    #2563eb 54%,
-    #60a5fa 135%
+    179.422deg,
+    #1249b8 0.63975%,
+    #2563eb 68%,
+    #93c5fd 223.79%
   );
   --nera-dark-card-gradient: linear-gradient(
     125deg,
@@ -486,6 +486,84 @@
     linear-gradient(135deg, #ffffff 0%, #f4f7fc 58%, #e8f1ff 100%);
 }
 
+/* Measured Nera Typography Scale (Satoshi display + tight negative tracking) */
+.nera-display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.96;
+  font-size: 40px;
+  letter-spacing: -1.4px;
+}
+
+@media (min-width: 768px) {
+  .nera-display-xl {
+    font-size: clamp(54px, 5.4vw, 78px);
+    letter-spacing: -2.73px;
+  }
+}
+
+.nera-display-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  font-size: 34px;
+  letter-spacing: -1.1px;
+}
+
+@media (min-width: 1024px) {
+  .nera-display-sm {
+    font-size: 59px;
+    letter-spacing: -2.07px;
+  }
+}
+
+.nera-heading-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.25;
+  font-size: 22px;
+  letter-spacing: -0.44px;
+}
+
+@media (min-width: 768px) {
+  .nera-heading-sm {
+    font-size: 26px;
+    letter-spacing: -0.52px;
+  }
+}
+
+.nera-link-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  font-size: 22px;
+  letter-spacing: -0.66px;
+}
+
+@media (min-width: 768px) {
+  .nera-link-xl {
+    font-size: 28.8px;
+    letter-spacing: -0.86px;
+  }
+}
+
+.nera-display-xxl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  font-size: clamp(56px, 13.5vw, 172.8px);
+  letter-spacing: -0.075em;
+}
+
+.nera-split-band {
+  background: linear-gradient(180deg, #2563eb 18%, #f4f7fc 18%);
+}
+
+.nera-dark-cta-band {
+  background: linear-gradient(116deg, #163063 0%, #0f1c3a 56%, #0b1328 100%);
+  color: #f8fafc;
+}
+
 /* Clean Blue Fintech Components & Elevation */
 .nera-hero-surface {
   position: relative;
@@ -502,16 +580,17 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 86% 16%, rgba(219, 234, 254, 0.32), transparent 44%),
-    linear-gradient(122deg, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.12) 46%, rgba(255, 255, 255, 0) 68%),
-    linear-gradient(180deg, rgba(11, 19, 40, 0.08) 0%, rgba(11, 19, 40, 0) 55%, rgba(11, 19, 40, 0.16) 100%);
+    radial-gradient(circle at 86% 14%, rgba(219, 234, 254, 0.24), transparent 44%),
+    linear-gradient(180deg, rgba(11, 19, 40, 0.08) 0%, rgba(11, 19, 40, 0) 58%, rgba(11, 19, 40, 0.14) 100%);
 }
 
 .nera-eyebrow-badge {
-  background-color: rgba(11, 19, 40, 0.18);
+  background-color: rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  min-height: 32px;
+  padding: 3px 11px;
   border-radius: 9999px;
 }
 
@@ -520,17 +599,26 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: 44px;
   border-radius: 9999px;
   border: 1px solid #ffffff;
   background-color: #ffffff;
   color: #1249b8;
   font-family: var(--font-display);
   font-weight: 700;
+  line-height: 1.19;
   box-shadow: var(--nera-shadow-sm);
   transition:
     transform 180ms var(--ease-standard),
     background-color 180ms var(--ease-standard),
     box-shadow 180ms var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .nera-btn-hero-white {
+    height: 38px;
+    min-height: 38px;
+  }
 }
 
 .nera-btn-hero-white:hover {
@@ -546,13 +634,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 5px 4px 18px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background-color: rgba(11, 19, 40, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(11, 19, 40, 0.14);
   color: #ffffff;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.2;
   backdrop-filter: blur(6px);
   transition:
     transform 180ms var(--ease-standard),
@@ -561,7 +652,7 @@
 }
 
 .nera-btn-outline-hero:hover {
-  background-color: rgba(11, 19, 40, 0.32);
+  background-color: rgba(11, 19, 40, 0.28);
   border-color: #ffffff;
   transform: translateY(-1px);
 }
@@ -635,8 +726,8 @@
 }
 
 .nera-card:hover {
-  border-color: rgba(37, 99, 235, 0.32);
-  box-shadow: var(--nera-shadow-card-hover);
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: rgba(15, 23, 42, 0.09) 0px 12px 28px -12px;
   transform: translateY(-2px);
 }
 
@@ -653,8 +744,8 @@
 }
 
 .nera-card-lg:hover {
-  border-color: rgba(37, 99, 235, 0.38);
-  box-shadow: rgba(15, 23, 42, 0.1) 0px 12px 28px -14px;
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: rgba(15, 23, 42, 0.18) 0px 10px 24px -14px;
   transform: translateY(-2px);
 }
 
@@ -801,6 +892,7 @@
   .nera-card:hover,
   .nera-card-lg:hover,
   .nera-btn-hero-white:hover,
+  .nera-btn-outline-hero:hover,
   .nera-btn-primary:hover,
   .nera-btn-dark:hover,
   .warm-cta-pill:hover,

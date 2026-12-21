@@ -281,12 +281,12 @@ export default function LandingPage() {
         <section className="nera-hero-surface p-6 sm:p-10 lg:p-14">
           <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="min-w-0 lg:col-span-7">
-              <div className="nera-eyebrow-badge inline-flex min-h-[34px] items-center gap-2 py-1 pl-1.5 pr-4 text-[13px] font-medium text-[#FFFFFF]">
+              <div className="nera-eyebrow-badge inline-flex items-center gap-2 pl-1.5 pr-3 text-[13px] font-medium text-[#FFFFFF]">
                 <SiagaMascotBadge size="sm" />
                 <span>Pendamping Pembukuan &amp; Kesiapan KUR UMKM</span>
               </div>
 
-              <h1 className="mt-6 text-[40px] font-bold leading-[0.96] tracking-[-0.035em] text-[#FFFFFF] sm:text-[58px] lg:text-[72px]">
+              <h1 className="nera-display-xl mt-6 text-[#FFFFFF]">
                 <span className="block overflow-hidden pb-1">
                   <span className="clearday-hero-rise" style={{ animationDelay: '60ms' }}>
                     Kas UMKM Rapi,
@@ -315,36 +315,42 @@ export default function LandingPage() {
                   <>
                     <AppLink
                       to={defaultHomeForRole(user.role)}
-                      className="nera-btn-hero-white min-h-[48px] py-1.5 pl-6 pr-2 text-[15px]"
+                      className="nera-btn-hero-white pl-5 pr-1.5 text-[14px] md:text-[15px]"
                     >
                       <span>Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
                     <AppLink
                       to="/masuk"
-                      className="nera-btn-outline-hero min-h-[48px] px-6 text-[15px]"
+                      className="nera-btn-outline-hero text-[15px]"
                     >
-                      Ganti Akun
+                      <span>Ganti Akun</span>
+                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFFFFF]">
+                        <DiagonalArrowIcon className="h-3.5 w-3.5" />
+                      </span>
                     </AppLink>
                   </>
                 ) : (
                   <>
                     <AppLink
                       to="/masuk"
-                      className="nera-btn-hero-white min-h-[48px] py-1.5 pl-6 pr-2 text-[15px]"
+                      className="nera-btn-hero-white pl-5 pr-1.5 text-[14px] md:text-[15px]"
                     >
                       <span>Masuk &amp; Coba UMKM</span>
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
                     <AppLink
                       to="/daftar"
-                      className="nera-btn-outline-hero min-h-[48px] px-6 text-[15px]"
+                      className="nera-btn-outline-hero text-[15px]"
                     >
-                      Daftar Usaha Baru
+                      <span>Daftar Usaha Baru</span>
+                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFFFFF]">
+                        <DiagonalArrowIcon className="h-3.5 w-3.5" />
+                      </span>
                     </AppLink>
                   </>
                 )}
@@ -492,13 +498,13 @@ export default function LandingPage() {
         </section>
       </div>
 
-      {/* Band 2: White Canvas - Measured 3-Column Feature Pillars Grid */}
-      <section className="bg-[#FFFFFF] py-12">
+      {/* Band 2: Split Color-Block 3-Column Feature Pillars Grid */}
+      <section className="nera-split-band py-12">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {THREE_PILLARS.map((pillar, idx) => (
               <ScrollFadeUp key={pillar.num} delay={idx * 0.05} className="h-full">
-                <article className="nera-card flex h-full flex-col justify-between p-6">
+                <article className="nera-card flex h-full flex-col justify-between bg-[#FFFFFF] p-6 shadow-[0_12px_26px_0_rgba(15,23,42,0.1)]">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex h-7 items-center rounded-full bg-[#E8F1FF] px-3 text-[12px] font-bold text-[#1249B8]">
@@ -508,7 +514,7 @@ export default function LandingPage() {
                         {pillar.num}
                       </span>
                     </div>
-                    <h2 className="mt-4 text-[22px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A]">
+                    <h2 className="nera-heading-sm mt-4 text-[#0F172A]">
                       {pillar.title}
                     </h2>
                     <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">
@@ -526,11 +532,11 @@ export default function LandingPage() {
       <section id="fitur" className="border-t border-[#DCE4F0] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F172A] sm:text-[38px]">
+            <div className="max-w-3xl">
+              <h2 className="nera-display-sm text-[#0F172A]">
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">
                 Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR.
               </p>
             </div>
@@ -555,7 +561,7 @@ export default function LandingPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[20px] font-bold tracking-[-0.02em] text-[#0F172A]">
+                      <h3 className="nera-heading-sm text-[#0F172A]">
                         {card.title}
                       </h3>
                       {card.recommended && (
@@ -686,14 +692,14 @@ export default function LandingPage() {
       {/* Band 5: Full-Bleed Surface (#F4F7FC) - Interactive 4-Step How SiagaKur Works */}
       <section id="cara-kerja" className="border-t border-[#DCE4F0] bg-[#F4F7FC] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
-          <ScrollFadeUp className="max-w-2xl">
+          <ScrollFadeUp className="max-w-3xl">
             <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
               Alur Kerja Terverifikasi
             </span>
-            <h2 className="mt-3 text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] sm:text-[46px]">
+            <h2 className="nera-display-sm mt-3 text-[#0F172A]">
               Cara Kerja SiagaKur dalam 4 Tahap
             </h2>
-            <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
+            <p className="mt-3 text-[16px] leading-[1.6] text-[#475569]">
               Klik setiap tahapan untuk melihat bagaimana catatan kas harian berubah menjadi berkas siap-bank.
             </p>
           </ScrollFadeUp>
@@ -766,7 +772,7 @@ export default function LandingPage() {
                 <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   Tahap {activeStep.num}
                 </span>
-                <h3 className="mt-3.5 text-[24px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0F172A] sm:text-[30px]">
+                <h3 className="nera-heading-sm mt-3.5 text-[#0F172A]">
                   {activeStep.title}
                 </h3>
                 <p className="mt-3 text-[16px] leading-[1.65] text-[#475569]">
@@ -806,6 +812,52 @@ export default function LandingPage() {
               </div>
             </ScrollFadeUp>
           </div>
+        </div>
+      </section>
+
+      {/* Band 6: Full-Bleed Dark Navy CTA Band (Nera 116deg dark gradient) */}
+      <section className="nera-dark-cta-band py-16 md:py-20">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
+          <ScrollFadeUp>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <h2 className="nera-display-sm text-[#FFFFFF]">
+                  Siap Rapikan Pembukuan Usaha Anda Hari Ini?
+                </h2>
+                <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-[#DBEAFE]">
+                  Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace.
+                </p>
+                <div className="mt-7">
+                  <AppLink
+                    to={user ? defaultHomeForRole(user.role) : '/masuk'}
+                    className="nera-btn-hero-white pl-6 pr-2 text-[14px] md:text-[15px]"
+                  >
+                    <span>{user ? 'Buka Portal Aktif' : 'Mulai Sekarang'}</span>
+                    <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <DiagonalArrowIcon className="h-3.5 w-3.5" />
+                    </span>
+                  </AppLink>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+                <AppLink
+                  to="/masuk"
+                  className="nera-link-xl inline-flex items-center gap-2.5 text-[#93C5FD] transition-colors hover:text-[#FFFFFF] hover:underline"
+                >
+                  <span>Coba Akun Demo UMKM</span>
+                  <DiagonalArrowIcon className="h-5 w-5" />
+                </AppLink>
+                <AppLink
+                  to="/daftar"
+                  className="nera-link-xl inline-flex items-center gap-2.5 text-[#93C5FD] transition-colors hover:text-[#FFFFFF] hover:underline"
+                >
+                  <span>Daftar Usaha Baru</span>
+                  <DiagonalArrowIcon className="h-5 w-5" />
+                </AppLink>
+              </div>
+            </div>
+          </ScrollFadeUp>
         </div>
       </section>
     </main>

@@ -104,8 +104,8 @@ function AppShell() {
         )}
       </AnimatePresence>
 
-      {/* Full-Bleed Dark Espresso Footer (#0B1328, measured nerafinance.id-DESIGN.md) */}
-      <footer className="nera-footer no-print pb-24 pt-14 sm:pb-10">
+      {/* Full-Bleed Dark Navy Footer (#0B1328, measured nerafinance.id-DESIGN.md) */}
+      <footer className="nera-footer no-print overflow-hidden pb-24 pt-14 sm:pb-7">
         <div className="mx-auto max-w-[1312px] px-5 md:px-8">
           <div className="grid grid-cols-1 gap-10 border-b border-[#F8FAFC]/12 pb-10 md:grid-cols-12 md:items-start">
             <div className="md:col-span-6">
@@ -210,6 +210,12 @@ function AppShell() {
           <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#BFDBFE] sm:flex-row sm:items-center">
             <p>SiagaKur | Pembukuan &amp; Kesiapan KUR UMKM Indonesia</p>
             <p>Kalkulasi rasio cicilan transparan dengan kendali penuh pemilik usaha.</p>
+          </div>
+
+          <div aria-hidden="true" className="mt-8 select-none overflow-hidden border-t border-[#F8FAFC]/10 pt-4">
+            <p className="nera-display-xxl text-center text-[#F8FAFC]/14">
+              SiagaKur
+            </p>
           </div>
         </div>
       </footer>

@@ -218,7 +218,7 @@ export default function AppTopBar({ pathname, hash }) {
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-all duration-200 hover:scale-[1.04] ${
+                  className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] leading-[1.5] font-normal transition-all duration-200 hover:scale-[1.06] motion-reduce:hover:scale-100 ${
                     active ? 'text-[#1249B8]' : 'text-[#0F172A] hover:text-[#2563EB]'
                   }`}
                 >
