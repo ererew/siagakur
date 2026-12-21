@@ -1,11 +1,11 @@
 # DESIGN.md - SiagaKur Design System (Clean Blue Fintech)
 
-Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (sticky header, *color-blocking* selang-seling, tipografi **Sora + Inter**, dan *layered-micro shadows*) dengan palet **Clean Fintech Blue** yang bersih, terpercaya, dan berkontras tinggi.
+Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (sticky header, *color-blocking* selang-seling, tipografi **Satoshi + Inter**, dan *layered-micro shadows*) dengan palet **Clean Fintech Blue** yang bersih, terpercaya, dan berkontras tinggi.
 
 ## 1. Filosofi Visual
 - **Atmosfer:** Bersih, modern, tenang, dan profesional ala aplikasi perbankan digital. Menggunakan kanvas putih bersih (`#FFFFFF`), lapisan biru-abu lembut (`#F4F7FC`, `#EBF2FE`), aksen biru kobalt (`#2563EB`), dan tinta biru-slate gelap (`#0F172A`, `#1E293B`).
 - **Strategi Kedalaman (*Layered-Micro*):** Hirarki dibentuk lewat *color-blocking* (`#FFFFFF` -> `#F4F7FC` -> `#EBF2FE` -> `#0B1328` footer) ditambah bayangan mikro lembut berbasis slate gelap (`rgba(15, 23, 42, ...)`).
-- **Tipografi:** **Sora** (Display, Heading, Nav, Tombol, Body) dengan *tight negative letter-spacing* (`-0.025em` s/d `-0.035em`) pada judul besar, dipadukan **Inter** untuk caption, label sekunder, dan angka finansial (`tabular-nums`).
+- **Tipografi:** **Satoshi** (Display, Heading, Nav, Tombol, Body) dengan *tight negative letter-spacing* (`-0.025em` s/d `-0.035em`) pada judul besar, dipadukan **Inter** untuk caption, label sekunder, dan angka finansial (`tabular-nums`).
 
 ## 2. Token Warna Clean Blue
 | Peran | Hex | Penggunaan |
@@ -28,7 +28,7 @@ Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan ars
 | `success` | `#176B39` / `#DFF5E4` | Status terverifikasi / pemasukan / disetujui |
 | `error` | `#C5221F` / `#FDE7E5` | Status prive / peringatan / ditolak |
 
-## 3. Tipografi Terukur (Sora + Inter)
+## 3. Tipografi Terukur (Satoshi + Inter)
 | Kelas | Ukuran (Mobile -> Desktop) | Weight | Line Height | Letter Spacing | Penggunaan |
 |---|---|---|---|---|---|
 | `.nera-display-xxl` | `clamp(56px, 13.5vw, 172.8px)` | `800` | `0.92` | `-0.075em` (`-12.96px` @172.8px) | Wordmark raksasa di footer |
