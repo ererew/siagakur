@@ -878,6 +878,144 @@
   color: var(--nera-footer-fg);
 }
 
+/* Spotlight, 3D Tilt Card, and Glossy Dashboard Surfaces */
+.siaga-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 260ms var(--ease-standard),
+    border-color 240ms var(--ease-standard),
+    box-shadow 240ms var(--ease-standard);
+}
+
+.siaga-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.siaga-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .siaga-spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(37, 99, 235, 0.14),
+      rgba(96, 165, 250, 0.05) 45%,
+      transparent 72%
+    );
+    transition: opacity 260ms var(--ease-standard);
+  }
+
+  .siaga-spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .siaga-spotlight-dark::before {
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(147, 197, 253, 0.2),
+      rgba(37, 99, 235, 0.08) 45%,
+      transparent 72%
+    );
+  }
+}
+
+.siaga-dashboard-backdrop {
+  background-color: #f8fbff;
+  background-image:
+    radial-gradient(circle at 10% 4%, rgba(37, 99, 235, 0.11), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(96, 165, 250, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 48%, rgba(232, 241, 255, 0.65), transparent 55%);
+}
+
+.siaga-glossy-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(244, 247, 252, 0.78) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -14px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(147, 197, 253, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.siaga-glossy-card::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transform: translateX(-65%);
+  transition: transform 650ms var(--ease-standard);
+}
+
+.siaga-glossy-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .siaga-glossy-card:hover::after {
+    transform: translateX(65%);
+  }
+
+  .siaga-glossy-card:hover {
+    box-shadow:
+      0 18px 40px -16px rgba(37, 99, 235, 0.2),
+      0 0 0 1px rgba(37, 99, 235, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+}
+
+.siaga-glossy-navy {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 22px 48px -18px rgba(11, 19, 40, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.siaga-glossy-navy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 28%,
+    rgba(255, 255, 255, 0) 52%
+  );
+}
+
+.siaga-glossy-navy > * {
+  position: relative;
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .clearday-shimmer,
   .clearday-fade-in,
@@ -887,6 +1025,7 @@
     animation: none !important;
   }
 
+  .siaga-tilt-card,
   .clearday-spotlight-card:hover,
   .warm-interactive-card:hover,
   .nera-card:hover,
@@ -901,6 +1040,11 @@
   .warm-interactive-card:hover .warm-folder-layer-2,
   .warm-interactive-card:hover .warm-folder-layer-3 {
     transform: none !important;
+  }
+
+  .siaga-glossy-card::after,
+  .siaga-spotlight::before {
+    display: none !important;
   }
 
   .clearday-cta-wipe-invert {
@@ -960,6 +1104,23 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .siaga-dashboard-backdrop,
+  .siaga-glossy-card,
+  .siaga-glossy-navy {
+    background: #ffffff !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .siaga-glossy-card::after,
+  .siaga-glossy-navy::after,
+  .siaga-spotlight::before {
+    display: none !important;
   }
 
   .print-only {

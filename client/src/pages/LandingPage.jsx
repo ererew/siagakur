@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getPublicStats, parseTransaction } from '../api/client.js';
+import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
 import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
@@ -260,12 +261,6 @@ export default function LandingPage() {
     }
   }
 
-  function handleSpotlightMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--x', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--y', `${event.clientY - rect.top}px`);
-  }
-
   const activeStep = WORKFLOW_STEPS[activeStepIdx] || WORKFLOW_STEPS[0];
   const timelineScale = (activeStepIdx + 1) / WORKFLOW_STEPS.length;
   const txMeta = parseResult ? TX_TYPE_META[parseResult.tx_type] || TX_TYPE_META.EXPENSE : null;
@@ -504,7 +499,11 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {THREE_PILLARS.map((pillar, idx) => (
               <ScrollFadeUp key={pillar.num} delay={idx * 0.05} className="h-full">
-                <article className="nera-card flex h-full flex-col justify-between bg-[#FFFFFF] p-6 shadow-[0_12px_26px_0_rgba(15,23,42,0.1)]">
+                <InteractiveTiltCard
+                  as="article"
+                  maxTilt={4}
+                  className="nera-card flex h-full flex-col justify-between bg-[#FFFFFF] p-6 shadow-[0_12px_26px_0_rgba(15,23,42,0.1)]"
+                >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex h-7 items-center rounded-full bg-[#E8F1FF] px-3 text-[12px] font-bold text-[#1249B8]">
@@ -521,7 +520,7 @@ export default function LandingPage() {
                       {pillar.body}
                     </p>
                   </div>
-                </article>
+                </InteractiveTiltCard>
               </ScrollFadeUp>
             ))}
           </div>
@@ -551,9 +550,10 @@ export default function LandingPage() {
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {UMKM_CAPABILITIES.map((card, idx) => (
               <ScrollFadeUp key={card.id} delay={idx * 0.06} className="h-full">
-                <article
-                  onMouseMove={handleSpotlightMove}
-                  className={`clearday-spotlight-card flex h-full flex-col justify-between rounded-[20px] border p-6 sm:p-7 ${
+                <InteractiveTiltCard
+                  as="article"
+                  maxTilt={3.5}
+                  className={`flex h-full flex-col justify-between rounded-[20px] border p-6 sm:p-7 ${
                     card.recommended
                       ? 'clearday-sheen-surface border-[#2563EB]/30 shadow-[0_14px_32px_-20px_rgba(37,99,235,0.22)]'
                       : 'border-[#DCE4F0] bg-[#FFFFFF]'
@@ -584,7 +584,7 @@ export default function LandingPage() {
                       {card.ctaLabel}
                     </AppLink>
                   </div>
-                </article>
+                </InteractiveTiltCard>
               </ScrollFadeUp>
             ))}
           </div>
@@ -595,7 +595,7 @@ export default function LandingPage() {
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp>
-            <div className="nera-card-lg p-6 sm:p-10">
+            <InteractiveTiltCard tilt={false} className="nera-card-lg p-6 sm:p-10">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div
                   role="tablist"
@@ -684,7 +684,7 @@ export default function LandingPage() {
                   </AppLink>
                 </div>
               </div>
-            </div>
+            </InteractiveTiltCard>
           </ScrollFadeUp>
         </div>
       </section>

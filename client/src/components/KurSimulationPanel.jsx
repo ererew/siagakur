@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { AnimatePresence, motion } from 'motion/react';
+import InteractiveTiltCard from './InteractiveTiltCard.jsx';
+import ScrollFadeUp from './ScrollFadeUp.jsx';
 import {
   READINESS_GRADE_META,
   formatIdr,
@@ -59,8 +61,12 @@ export default function KurSimulationPanel({
       aria-labelledby="heading-simulasi"
       className="no-print space-y-6"
     >
-      {/* Dark Topographic Contour Simulation Card (desain.md) */}
-      <div className="clearday-featured-sky rounded-[20px] border border-[#93C5FD]/35 p-6 sm:p-8">
+      {/* Dark Topographic Contour Simulation Card (Glossy Navy + Spotlight + 3D Tilt) */}
+      <ScrollFadeUp>
+      <InteractiveTiltCard
+        maxTilt={3}
+        className="clearday-featured-sky siaga-glossy-navy siaga-spotlight-dark rounded-[20px] border border-[#93C5FD]/35 p-6 sm:p-8"
+      >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2
@@ -207,10 +213,12 @@ export default function KurSimulationPanel({
             </span>
           </button>
         </div>
-      </div>
+      </InteractiveTiltCard>
+      </ScrollFadeUp>
 
-      {/* Panel Simulator Plafon & Tenor (Measured Nera Card LG) */}
-      <div className="nera-card-lg relative overflow-hidden p-5 sm:p-6">
+      {/* Panel Simulator Plafon & Tenor (Glossy Card without tilt for steady slider dragging) */}
+      <ScrollFadeUp delay={0.08}>
+      <div className="siaga-glossy-card siaga-spotlight relative overflow-hidden rounded-[20px] p-5 sm:p-6">
         {simulating && (
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-[#E8F1FF]">
             <div className="clearday-progress-bar h-full w-1/3 rounded-full bg-[#2563EB]" />
@@ -294,6 +302,7 @@ export default function KurSimulationPanel({
           </div>
         </div>
       </div>
+      </ScrollFadeUp>
     </section>
   );
 }

@@ -4,19 +4,19 @@ export default function ScrollFadeUp({
   children,
   className = '',
   delay = 0,
-  distance = 16,
-  duration = 0.46,
+  distance = 22,
+  duration = 0.55,
 }) {
   return (
     <motion.div
       data-scroll-fade
-      initial={{ opacity: 0.2, y: distance }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: distance, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
         duration,
         delay,
-        ease: [0.23, 1, 0.32, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >

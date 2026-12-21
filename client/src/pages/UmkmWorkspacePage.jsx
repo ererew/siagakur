@@ -16,6 +16,7 @@ import {
 } from '../api/client.js';
 import AgentHitlPanel from '../components/AgentHitlPanel.jsx';
 import BankDossierCard from '../components/BankDossierCard.jsx';
+import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
 import KurSimulationPanel from '../components/KurSimulationPanel.jsx';
 import QuickBookkeepingPanel from '../components/QuickBookkeepingPanel.jsx';
 import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
@@ -560,6 +561,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
   }
 
   return (
+    <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
     <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
       {/* Header & SQL Status */}
       <div id="top-dashboard" className="no-print flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -624,9 +626,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       </div>
 
       {/* Profile Context & Switcher Bar */}
+      <ScrollFadeUp delay={0.03}>
       <section
         aria-label="Konteks profil UMKM aktif"
-        className="no-print mt-5 flex flex-col gap-4 rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between"
+        className="siaga-glossy-card no-print mt-5 flex flex-col gap-4 rounded-[20px] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -690,24 +693,27 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           </button>
         </div>
       </section>
+      </ScrollFadeUp>
 
       {/* 4 SQL KPI Cards */}
       <dl className="no-print mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-        {metrics.map((item) => (
-          <div
-            key={item.label}
-            className="nera-card min-w-0 p-5"
-          >
-            <dt className="text-[13px] font-medium text-[#475569]">{item.label}</dt>
-            <dd className="mt-2">
-              {evaluation ? (
-                <CleardayFigure value={item.value} toneClass={item.toneClass} />
-              ) : (
-                <span className="text-[24px] font-semibold text-[#475569]">-</span>
-              )}
-            </dd>
-            <dd className="mt-1.5 text-[12px] tabular-nums text-[#475569]">{item.note}</dd>
-          </div>
+        {metrics.map((item, idx) => (
+          <ScrollFadeUp key={item.label} delay={idx * 0.05} className="h-full">
+            <InteractiveTiltCard
+              maxTilt={4}
+              className="siaga-glossy-card h-full min-w-0 rounded-[20px] p-5"
+            >
+              <dt className="text-[13px] font-medium text-[#475569]">{item.label}</dt>
+              <dd className="mt-2">
+                {evaluation ? (
+                  <CleardayFigure value={item.value} toneClass={item.toneClass} />
+                ) : (
+                  <span className="text-[24px] font-semibold text-[#475569]">-</span>
+                )}
+              </dd>
+              <dd className="mt-1.5 text-[12px] tabular-nums text-[#475569]">{item.note}</dd>
+            </InteractiveTiltCard>
+          </ScrollFadeUp>
         ))}
       </dl>
 
@@ -1596,5 +1602,6 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         />
       )}
     </main>
+    </div>
   );
 }
