@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getPublicStats, parseTransaction } from '../api/client.js';
 import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
+import LottieFeatureAccent from '../components/LottieFeatureAccent.jsx';
 import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
@@ -530,8 +531,8 @@ export default function LandingPage() {
       {/* Band 3: Clean 2x2 Capability Grid (Semua yang Dibutuhkan UMKM untuk Siap KUR) */}
       <section id="fitur" className="border-t border-[#DCE4F0] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
-          <ScrollFadeUp className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-3xl">
+          <ScrollFadeUp className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div className="max-w-2xl">
               <h2 className="nera-display-sm text-[#0F172A]">
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
@@ -539,12 +540,25 @@ export default function LandingPage() {
                 Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR.
               </p>
             </div>
-            <AppLink
-              to="/masuk"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0F172A] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
-            >
-              Masuk ke Workspace
-            </AppLink>
+            <div className="flex flex-wrap items-center gap-3 md:justify-end">
+              <div className="siaga-glossy-card no-print inline-flex items-center gap-3 rounded-[16px] px-3.5 py-2">
+                <LottieFeatureAccent speed={0.55} className="h-[46px] w-[74px]" />
+                <div className="pr-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#1249B8]">
+                    Siap KUR
+                  </p>
+                  <p className="text-[12px] font-medium text-[#475569]">
+                    Kas rapi &amp; terverifikasi
+                  </p>
+                </div>
+              </div>
+              <AppLink
+                to="/masuk"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0F172A] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+              >
+                Masuk ke Workspace
+              </AppLink>
+            </div>
           </ScrollFadeUp>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
