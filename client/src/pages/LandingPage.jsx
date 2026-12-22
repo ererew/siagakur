@@ -20,6 +20,16 @@ const LIVE_SAMPLES = [
   'Kulakan beras dan minyak goreng kemasan 3.6jt',
 ];
 
+const INITIAL_PREVIEW_RESULT = {
+  tx_type: 'INCOME',
+  amount: 4200000,
+  category: 'Penjualan Katering',
+  is_flagged: false,
+  flag_reason: null,
+  source: 'RULE_FALLBACK',
+  latency_ms: 0,
+};
+
 const UMKM_CAPABILITIES = [
   {
     id: 'bookkeeping',
@@ -210,7 +220,7 @@ export default function LandingPage() {
 
   const [sampleText, setSampleText] = useState(LIVE_SAMPLES[0]);
   const [parsing, setParsing] = useState(false);
-  const [parseResult, setParseResult] = useState(null);
+  const [parseResult, setParseResult] = useState(INITIAL_PREVIEW_RESULT);
   const [parseErr, setParseErr] = useState('');
 
   const [activeStepIdx, setActiveStepIdx] = useState(0);
@@ -220,15 +230,9 @@ export default function LandingPage() {
     let active = true;
     (async () => {
       try {
-        const [statsData, initialParsed] = await Promise.all([
-          getPublicStats(),
-          parseTransaction(LIVE_SAMPLES[0]).catch(() => null),
-        ]);
+        const statsData = await getPublicStats();
         if (!active) return;
         setStats(statsData);
-        if (initialParsed?.parsed) {
-          setParseResult(initialParsed.parsed);
-        }
       } catch (err) {
         if (active) {
           setStatsError(err.message || 'Gagal memuat statistik ekosistem.');
@@ -237,8 +241,29 @@ export default function LandingPage() {
         if (active) setStatsLoading(false);
       }
     })();
+
+    const scheduleIdle =
+      typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function'
+        ? (cb) => window.requestIdleCallback(cb, { timeout: 2500 })
+        : (cb) => window.setTimeout(cb, 1500);
+    const cancelIdle =
+      typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function'
+        ? (id) => window.cancelIdleCallback(id)
+        : (id) => window.clearTimeout(id);
+
+    const idleId = scheduleIdle(() => {
+      parseTransaction(LIVE_SAMPLES[0])
+        .then((res) => {
+          if (active && res?.parsed) {
+            setParseResult(res.parsed);
+          }
+        })
+        .catch(() => {});
+    });
+
     return () => {
       active = false;
+      cancelIdle(idleId);
     };
   }, []);
 
@@ -355,7 +380,7 @@ export default function LandingPage() {
               </div>
 
               {/* Measured Live Counters */}
-              <div className="mt-9 border-t border-[#FFFFFF]/30 pt-5">
+              <div className="mt-9 min-h-[78px] border-t border-[#FFFFFF]/30 pt-5">
                 {statsLoading ? (
                   <p className="text-[13px] text-[#E8F1FF]">Memuat ringkasan data</p>
                 ) : statsError ? (

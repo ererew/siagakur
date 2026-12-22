@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /workspace
+Disallow: /pembina
+Disallow: /bank
+Disallow: /admin
+
+Sitemap: https://siagakur.vercel.app/sitemap.xml

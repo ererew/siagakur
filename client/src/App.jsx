@@ -1,15 +1,33 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AppTopBar from './components/AppTopBar.jsx';
 import SiagaLogo from './components/SiagaLogo.jsx';
 import { AuthProvider, defaultHomeForRole, useAuth } from './context/AuthContext.jsx';
 import { AppLink, useRouter } from './lib/router.js';
-import AdminPortalPage from './pages/AdminPortalPage.jsx';
-import AuthPage from './pages/AuthPage.jsx';
-import BankPortalPage from './pages/BankPortalPage.jsx';
 import LandingPage from './pages/LandingPage.jsx';
-import PembinaPortalPage from './pages/PembinaPortalPage.jsx';
-import UmkmWorkspacePage from './pages/UmkmWorkspacePage.jsx';
+
+const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage.jsx'));
+const AuthPage = lazy(() => import('./pages/AuthPage.jsx'));
+const BankPortalPage = lazy(() => import('./pages/BankPortalPage.jsx'));
+const PembinaPortalPage = lazy(() => import('./pages/PembinaPortalPage.jsx'));
+const UmkmWorkspacePage = lazy(() => import('./pages/UmkmWorkspacePage.jsx'));
+
+function RouteLoadingFallback() {
+  return (
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-10 md:px-8">
+      <div className="siaga-glossy-card rounded-[20px] p-8">
+        <div className="clearday-shimmer h-7 w-56 rounded-[8px]" />
+        <div className="clearday-shimmer mt-3 h-4 w-80 max-w-full rounded-[6px]" />
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="clearday-shimmer h-28 rounded-[16px]" />
+          <div className="clearday-shimmer h-28 rounded-[16px]" />
+          <div className="clearday-shimmer h-28 rounded-[16px]" />
+          <div className="clearday-shimmer h-28 rounded-[16px]" />
+        </div>
+      </div>
+    </main>
+  );
+}
 
 function AppShell() {
   const { pathname, hash } = useRouter();
@@ -69,7 +87,9 @@ function AppShell() {
     <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0F172A]">
       <AppTopBar pathname={pathname} hash={hash} />
 
-      <div className="flex-1">{renderCurrentRoute()}</div>
+      <div className="flex-1">
+        <Suspense fallback={<RouteLoadingFallback />}>{renderCurrentRoute()}</Suspense>
+      </div>
 
       <AnimatePresence>
         {statusNotice && (

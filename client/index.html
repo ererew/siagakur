@@ -3,19 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SiagaKur: Pembukuan Kas Harian dan Simulasi Kesiapan KUR UMKM</title>
+    <meta
+      name="description"
+      content="SiagaKur membantu UMKM Indonesia mencatat kas harian dengan bahasa sehari-hari, memisahkan pengeluaran pribadi, menghitung simulasi angsuran dan rasio DSR, serta menerbitkan Dossier KUR siap-bank atas persetujuan pemilik usaha."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#2563EB" />
+    <link rel="canonical" href="https://siagakur.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>SiagaKur: Pembukuan dan Kesiapan KUR UMKM</title>
-    <link rel="preconnect" href="https://api.fontshare.com" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="SiagaKur" />
+    <meta property="og:title" content="SiagaKur: Pembukuan Kas Harian dan Simulasi Kesiapan KUR UMKM" />
+    <meta
+      property="og:description"
+      content="Catat kas harian usaha dengan bahasa sehari-hari, pantau rasio cicilan aman (DSR), dan terbitkan Dossier KUR resmi atas persetujuan Anda."
+    />
+    <meta property="og:url" content="https://siagakur.vercel.app/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SiagaKur: Pembukuan dan Kesiapan KUR UMKM" />
+    <meta
+      name="twitter:description"
+      content="Pembukuan kas harian UMKM yang bersih, simulasi angsuran KUR deterministik, dan Dossier KUR siap-bank."
+    />
+
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
       rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SiagaKur",
+        "url": "https://siagakur.vercel.app/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "id-ID",
+        "description": "Aplikasi pembukuan kas harian UMKM, simulasi plafon dan rasio cicilan KUR deterministik, serta penerbitan Dossier KUR siap-bank dengan persetujuan pemilik usaha.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        }
+      }
+    </script>
   </head>
   <body class="bg-[#FFFFFF] text-[#1E293B] antialiased">
     <div id="root"></div>
