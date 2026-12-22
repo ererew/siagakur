@@ -97,12 +97,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--nera-canvas);
     color: var(--nera-body);
   }
 
   body {
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--nera-canvas);
     color: var(--nera-body);
@@ -239,7 +241,7 @@
 
 .clearday-btn-primary:disabled {
   background-color: #f4f7fc;
-  color: #64748b;
+  color: #475569;
   box-shadow: none;
 }
 

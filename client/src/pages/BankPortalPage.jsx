@@ -143,7 +143,7 @@ export default function BankPortalPage({ onNotify }) {
 
         <AppLink
           to="/pembina"
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] hover:bg-[#E8F1FF] hover:text-[#1249B8]"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] hover:bg-[#E8F1FF] hover:text-[#1249B8]"
         >
           Lihat Statistik Wilayah
         </AppLink>
@@ -163,8 +163,8 @@ export default function BankPortalPage({ onNotify }) {
         <div className="mt-6 space-y-6">
           {data?.summary_note && (
             <div className="rounded-[20px] border border-[#176B39]/20 bg-[#DFF5E4]/55 p-5">
-              <p className="text-[12px] font-semibold uppercase tracking-wide text-[#176B39]">
-                Ringkasan Antrean Analis KUR
+              <p className="text-[13px] font-semibold text-[#176B39]">
+                Ringkasan antrean analis KUR
               </p>
               <p className="mt-1 text-[14px] text-[#0F172A]">{data.summary_note}</p>
             </div>

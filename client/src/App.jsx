@@ -145,8 +145,8 @@ function AppShell() {
             </div>
 
             <div className="md:col-span-6 md:flex md:flex-col md:items-end">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#BFDBFE]">
-                Navigasi Cepat
+              <p className="text-[13px] font-semibold text-[#BFDBFE]">
+                Navigasi cepat
               </p>
               <nav aria-label="Navigasi footer" className="mt-4 flex flex-wrap items-center gap-6">
                 <AppLink
@@ -174,11 +174,12 @@ function AppShell() {
                     <AppLink
                       to={defaultHomeForRole(user.role)}
                       aria-current={pathname.startsWith(defaultHomeForRole(user.role)) ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
+                      className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>Buka Portal Aktif</span>
                       <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <svg
+                          aria-hidden="true"
                           viewBox="0 0 16 16"
                           fill="none"
                           stroke="currentColor"
@@ -205,11 +206,12 @@ function AppShell() {
                     <AppLink
                       to="/daftar"
                       aria-current={pathname === '/daftar' ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
+                      className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>Daftar UMKM</span>
                       <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <svg
+                          aria-hidden="true"
                           viewBox="0 0 16 16"
                           fill="none"
                           stroke="currentColor"

@@ -436,7 +436,7 @@ export default function QuickBookkeepingPanel({
           <div
             role="group"
             aria-label="Filter riwayat transaksi"
-            className="flex flex-wrap gap-1.5 rounded-[12px] bg-[#F4F7FC] p-1.5 sm:inline-flex"
+            className="flex flex-nowrap gap-1.5 overflow-x-auto rounded-[12px] bg-[#F4F7FC] p-1.5 sm:inline-flex sm:flex-wrap sm:overflow-visible"
           >
             {FILTERS.map((filter) => {
               const selected = activeFilter === filter.id;
@@ -446,7 +446,7 @@ export default function QuickBookkeepingPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`clearday-ease relative inline-flex min-h-[42px] items-center rounded-[8px] px-4 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap rounded-[8px] px-3.5 text-[13px] font-medium transition-colors duration-150 sm:px-4 ${
                     selected
                       ? 'text-[#1249B8]'
                       : 'text-[#0F172A] hover:bg-[#FFFFFF]/70'

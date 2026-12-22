@@ -574,7 +574,7 @@ export default function LandingPage() {
               <div className="siaga-glossy-card no-print inline-flex items-center gap-3 rounded-[14px] px-3.5 py-2">
                 <LottieFeatureAccent speed={0.55} className="h-[46px] w-[74px]" />
                 <div className="pr-1">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#1249B8]">
+                  <p className="text-[12px] font-bold text-[#1249B8]">
                     Siap KUR
                   </p>
                   <p className="text-[12px] font-medium text-[#475569]">
@@ -651,7 +651,7 @@ export default function LandingPage() {
                     role="tab"
                     aria-selected={activeSegment === 'UMKM'}
                     onClick={() => setActiveSegment('UMKM')}
-                    className={`min-h-[42px] rounded-[9px] px-5 text-[14px] font-bold transition-all duration-200 ${
+                    className={`min-h-[42px] whitespace-nowrap rounded-[9px] px-5 text-[14px] font-bold transition-[background-color,color,box-shadow] duration-200 ${
                       activeSegment === 'UMKM'
                         ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                         : 'text-[#475569] hover:text-[#0F172A]'
@@ -664,7 +664,7 @@ export default function LandingPage() {
                     role="tab"
                     aria-selected={activeSegment === 'MITRA'}
                     onClick={() => setActiveSegment('MITRA')}
-                    className={`min-h-[42px] rounded-[9px] px-5 text-[14px] font-bold transition-all duration-200 ${
+                    className={`min-h-[42px] whitespace-nowrap rounded-[9px] px-5 text-[14px] font-bold transition-[background-color,color,box-shadow] duration-200 ${
                       activeSegment === 'MITRA'
                         ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                         : 'text-[#475569] hover:text-[#0F172A]'
@@ -780,7 +780,7 @@ export default function LandingPage() {
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setActiveStepIdx(idx)}
-                          className={`flex min-h-[76px] w-full items-start gap-3.5 rounded-[14px] border p-4 text-left transition-all ${
+                          className={`flex min-h-[76px] w-full items-start gap-3.5 rounded-[14px] border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 ${
                             selected
                               ? 'border-[#2563EB]/45 bg-[#E8F1FF] shadow-[0_12px_28px_-12px_rgba(15,23,42,0.08)]'
                               : 'border-[#DCE4F0] bg-[#FFFFFF] hover:border-[#2563EB]/30'
@@ -875,7 +875,7 @@ export default function LandingPage() {
                   <div className="mt-7">
                     <AppLink
                       to={user ? defaultHomeForRole(user.role) : '/masuk'}
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>{user ? 'Buka Portal Aktif' : 'Mulai Sekarang'}</span>
                       <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
@@ -891,7 +891,7 @@ export default function LandingPage() {
                     className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
                   >
                     <span>Coba Akun Demo UMKM</span>
-                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-[border-color,background-color,color] duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
                       <DiagonalArrowIcon className="h-4 w-4" />
                     </span>
                   </AppLink>
@@ -900,7 +900,7 @@ export default function LandingPage() {
                     className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
                   >
                     <span>Daftar Usaha Baru</span>
-                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-[border-color,background-color,color] duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
                       <DiagonalArrowIcon className="h-4 w-4" />
                     </span>
                   </AppLink>

@@ -32,7 +32,7 @@ const UMKM_SCENARIO_META = {
   'usaha.baru@siagakur.id': {
     order: 5,
     badge: 'Usaha Baru',
-    badgeClass: 'bg-[#F4F7FC] text-[#475569]',
+    badgeClass: 'bg-[#FFFFFF] text-[#475569] ring-1 ring-[#DCE4F0]',
   },
 };
 
@@ -152,7 +152,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 .getElementById('mode-cepat-umkm')
                 ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }
-            className="nera-btn-primary min-h-[44px] px-4 text-[13px]"
+            className="nera-btn-primary min-h-[44px] whitespace-nowrap px-4 text-[13px]"
           >
             <span>Langsung Coba Profil Contoh</span>
             <svg
@@ -518,7 +518,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                           type="button"
                           disabled={Boolean(quickLoadingEmail)}
                           onClick={() => handleQuickDemoLogin(acc.email)}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.98] disabled:opacity-50"
+                          className="inline-flex min-h-[42px] shrink-0 items-center justify-center whitespace-nowrap rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.98] disabled:opacity-50"
                         >
                           {isBusy ? 'Membuka' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
                         </button>

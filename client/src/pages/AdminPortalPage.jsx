@@ -148,7 +148,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </p>
         </div>
 
-        <nav aria-label="Menu super admin" className="flex flex-wrap gap-5 border-b border-[#DCE4F0] md:border-b-0">
+        <nav aria-label="Menu super admin" className="flex flex-nowrap gap-5 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:overflow-visible md:border-b-0">
           {[
             { to: '/admin', id: 'IKHTISAR', label: 'Ikhtisar Portal' },
             { to: '/admin/pengguna', id: 'PENGGUNA', label: 'Kelola Pengguna' },
@@ -158,7 +158,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
               key={tab.id}
               to={tab.to}
               aria-current={view === tab.id ? 'page' : undefined}
-              className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
+              className={`siaga-nav-link-clean shrink-0 whitespace-nowrap border-b-2 pb-2 text-[14px] ${
                 view === tab.id
                   ? 'border-[#2563EB] font-semibold text-[#1249B8]'
                   : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
@@ -183,8 +183,8 @@ export default function AdminPortalPage({ pathname, onNotify }) {
       ) : view === 'IKHTISAR' && systemData ? (
         <div className="mt-6 space-y-6">
           <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-5">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#1249B8]">
-              Status Sistem Terkini
+            <p className="text-[13px] font-semibold text-[#1249B8]">
+              Status sistem terkini
             </p>
             <p className="mt-1 text-[14px] tabular-nums text-[#0F172A]">
               {systemData.metrics.total_users} akun terdaftar ({systemData.metrics.total_umkm} profil UMKM,{' '}

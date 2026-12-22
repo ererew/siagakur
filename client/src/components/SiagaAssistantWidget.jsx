@@ -175,13 +175,14 @@ export default function SiagaAssistantWidget({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="clearday-float-shadow siaga-glossy-btn fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] sm:bottom-6 sm:right-6"
+          className="clearday-float-shadow siaga-glossy-btn fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex min-h-[48px] items-center gap-2.5 whitespace-nowrap rounded-full pl-4 pr-5 text-[14px] font-semibold text-[#FFFFFF] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-[0.97] sm:bottom-6 sm:right-6"
         >
           <span
             aria-hidden="true"
             className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF]/18 text-[#FFFFFF]"
           >
             <svg
+              aria-hidden="true"
               viewBox="0 0 20 20"
               fill="none"
               stroke="currentColor"

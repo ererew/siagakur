@@ -720,7 +720,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       {/* Sub-Portal Clean Text Tabs */}
       <nav
         aria-label="Sub-menu workspace UMKM"
-        className="no-print mt-6 flex flex-wrap gap-6 border-b border-[#DCE4F0]"
+        className="no-print mt-6 flex flex-nowrap gap-5 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:gap-6 sm:overflow-visible"
       >
         {[
           { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
@@ -733,7 +733,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               key={tab.id}
               to={tab.to}
               aria-current={active ? 'page' : undefined}
-              className={`siaga-nav-link-clean -mb-px border-b-2 pb-3 pt-1 text-[14px] ${
+              className={`siaga-nav-link-clean -mb-px shrink-0 whitespace-nowrap border-b-2 pb-3 pt-1 text-[14px] ${
                 active
                   ? 'border-[#2563EB] font-semibold text-[#1249B8]'
                   : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
@@ -961,7 +961,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="no-print clearday-btn-primary inline-flex h-11 items-center rounded-[10px] px-5 text-[14px] font-medium"
+                className="no-print clearday-btn-primary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] px-5 text-[14px] font-medium"
               >
                 Cetak / Simpan PDF Laporan
               </button>

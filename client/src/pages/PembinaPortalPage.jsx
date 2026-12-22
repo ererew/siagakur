@@ -142,11 +142,11 @@ export default function PembinaPortalPage({ pathname }) {
           </p>
         </div>
 
-        <nav aria-label="Menu portal pembina" className="flex flex-wrap gap-5 border-b border-[#DCE4F0] md:border-b-0">
+        <nav aria-label="Menu portal pembina" className="flex flex-nowrap gap-5 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:overflow-visible md:border-b-0">
           <AppLink
             to="/pembina"
             aria-current={view === 'AGREGAT' ? 'page' : undefined}
-            className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
+            className={`siaga-nav-link-clean shrink-0 whitespace-nowrap border-b-2 pb-2 text-[14px] ${
               view === 'AGREGAT'
                 ? 'border-[#2563EB] font-semibold text-[#1249B8]'
                 : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
@@ -159,7 +159,7 @@ export default function PembinaPortalPage({ pathname }) {
               <AppLink
                 to="/pembina/prioritas"
                 aria-current={view === 'PRIORITAS' ? 'page' : undefined}
-                className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
+                className={`siaga-nav-link-clean shrink-0 whitespace-nowrap border-b-2 pb-2 text-[14px] ${
                   view === 'PRIORITAS'
                     ? 'border-[#2563EB] font-semibold text-[#1249B8]'
                     : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
@@ -170,7 +170,7 @@ export default function PembinaPortalPage({ pathname }) {
               <AppLink
                 to="/pembina/aktivitas"
                 aria-current={view === 'AKTIVITAS' ? 'page' : undefined}
-                className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
+                className={`siaga-nav-link-clean shrink-0 whitespace-nowrap border-b-2 pb-2 text-[14px] ${
                   view === 'AKTIVITAS'
                     ? 'border-[#2563EB] font-semibold text-[#1249B8]'
                     : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
@@ -203,8 +203,8 @@ export default function PembinaPortalPage({ pathname }) {
       ) : view === 'AGREGAT' && aggregate ? (
         <ScrollFadeUp className="mt-6 space-y-6">
           <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-5">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#1249B8]">
-              Ringkasan Wilayah
+            <p className="text-[13px] font-semibold text-[#1249B8]">
+              Ringkasan wilayah
             </p>
             <p className="mt-1.5 text-[14px] leading-relaxed text-[#0F172A]">
               {aggregate.summary_note}

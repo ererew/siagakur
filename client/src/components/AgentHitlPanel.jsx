@@ -380,7 +380,7 @@ export default function AgentHitlPanel({
                         type="button"
                         disabled={isSavingThis}
                         onClick={() => handleConfirmFlagged(tx.id)}
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1D4ED8] active:scale-[0.985] disabled:bg-[#FFFFFF] disabled:text-[#64748B]"
+                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-[transform,background-color] duration-150 hover:bg-[#1D4ED8] active:scale-[0.985] disabled:bg-[#FFFFFF] disabled:text-[#475569]"
                       >
                         {isSavingThis && <SpinnerGlyph />}
                         <span>{isSavingThis ? 'Menyimpan' : 'Konfirmasi dan Verifikasi'}</span>
@@ -529,9 +529,9 @@ export default function AgentHitlPanel({
 
             {/* Jejak agent_audit_logs dalam accordion Detail Teknis */}
             <details className="rounded-[18px] bg-[#F4F7FC] p-3">
-              <summary className="flex min-h-[40px] items-center justify-between px-2 text-[14px] font-medium text-[#0F172A]">
-                <span>Detail Teknis & Jejak Audit ({auditLogs.length} langkah)</span>
-                <span className="text-[12px] text-[#475569]">Buka rincian</span>
+              <summary className="flex min-h-[40px] items-center justify-between gap-3 px-2 text-[14px] font-medium text-[#0F172A]">
+                <span className="min-w-0">Detail Teknis &amp; Jejak Audit ({auditLogs.length} langkah)</span>
+                <span className="shrink-0 whitespace-nowrap text-[12px] text-[#475569]">Buka rincian</span>
               </summary>
 
               {auditLogs.length === 0 ? (
