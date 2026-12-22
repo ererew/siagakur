@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { getPublicStats, parseTransaction } from '../api/client.js';
 import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
 import LottieFeatureAccent from '../components/LottieFeatureAccent.jsx';
@@ -24,7 +25,7 @@ const UMKM_CAPABILITIES = [
     id: 'bookkeeping',
     title: 'Pembukuan Kas Harian Cepat',
     recommended: true,
-    focus: 'Catat pemasukan, beban usaha, dan pengeluaran pribadi dari kalimat sehari-hari tanpa rumus rumit.',
+    focus: 'Catat pemasukan, beban usaha, dan pengeluaran pribadi dari kalimat sehari-hari tanpa rumus rumit',
     ctaLabel: 'Mulai Catat Kas',
     to: '/masuk',
   },
@@ -32,7 +33,7 @@ const UMKM_CAPABILITIES = [
     id: 'hitl',
     title: 'Verifikasi Prive & Persetujuan Pemilik',
     recommended: false,
-    focus: 'Tinjau transaksi pribadi yang ditandai sistem dan berikan persetujuan Anda sebelum berkas pengajuan diterbitkan.',
+    focus: 'Tinjau transaksi pribadi yang ditandai sistem dan berikan persetujuan Anda sebelum berkas pengajuan diterbitkan',
     ctaLabel: 'Coba Workspace UMKM',
     to: '/masuk',
   },
@@ -40,7 +41,7 @@ const UMKM_CAPABILITIES = [
     id: 'dossier',
     title: 'Simulasi Plafon & Paket Dokumen KUR',
     recommended: false,
-    focus: 'Uji skenario plafon, tenor, dan rasio angsuran aman (DSR), lalu cetak Paket Dokumen Pengajuan KUR dalam format PDF.',
+    focus: 'Uji skenario plafon, tenor, dan rasio angsuran aman (DSR), lalu cetak Paket Dokumen Pengajuan KUR dalam format PDF',
     ctaLabel: 'Lihat Simulasi KUR',
     to: '/masuk',
   },
@@ -48,7 +49,7 @@ const UMKM_CAPABILITIES = [
     id: 'tax',
     title: 'Laporan Laba Rugi & Asisten Siaga',
     recommended: false,
-    focus: 'Pantau laba bersih bulanan, estimasi PPh Final UMKM 0,5%, dan tanyakan rincian kesiapan usaha kapan saja.',
+    focus: 'Pantau laba bersih bulanan, estimasi PPh Final UMKM 0,5%, dan tanyakan rincian kesiapan usaha kapan saja',
     ctaLabel: 'Daftar Usaha UMKM Baru',
     to: '/daftar',
   },
@@ -59,19 +60,19 @@ const THREE_PILLARS = [
     num: '01',
     tag: 'Catatan Harian',
     title: 'Tulis seperti catatan warung',
-    body: 'Ketik pemasukan, belanja bahan, atau pengambilan pribadi dalam satu kalimat. Sistem langsung mengelompokkannya tanpa rumus rumit.',
+    body: 'Ketik pemasukan, belanja bahan, atau pengambilan pribadi dalam satu kalimat agar sistem langsung mengelompokkannya tanpa rumus rumit',
   },
   {
     num: '02',
     tag: 'Kalkulasi Pasti',
     title: 'Angsuran & DSR terukur akurat',
-    body: 'Simulasi plafon, tenor, rasio cicilan terhadap laba, dan estimasi PPh Final 0,5% dihitung secara deterministik agar bebas selisih angka.',
+    body: 'Simulasi plafon, tenor, rasio cicilan terhadap laba, dan estimasi PPh Final 0,5% dihitung secara deterministik agar bebas selisih angka',
   },
   {
     num: '03',
     tag: 'Kendali Pemilik',
     title: 'Dossier terbuka atas izin Anda',
-    body: 'Tidak ada penerbitan otomatis. Anda memeriksa transaksi pribadi, menyetujui ringkasan, dan menentukan kapan berkas dibagikan ke bank.',
+    body: 'Tidak ada penerbitan otomatis sehingga Anda memeriksa transaksi pribadi, menyetujui ringkasan, dan menentukan kapan berkas dibagikan ke bank',
   },
 ];
 
@@ -79,9 +80,9 @@ const WORKFLOW_STEPS = [
   {
     num: '01',
     title: 'Catat Kas dengan Bahasa Sehari-hari',
-    summary: 'Tulis transaksi seperti di buku warung atau chat pelanggan.',
+    summary: 'Tulis transaksi seperti di buku warung atau chat pelanggan',
     detail:
-      'Ketik catatan sederhana seperti "Jual katering 1.2jt" atau "Tarik kas 200rb buat pulsa pribadi". Sistem langsung membaca nominal, kategori, serta memisahkan keperluan pribadi dari kas usaha.',
+      'Ketik catatan sederhana seperti "Jual katering 1.2jt" atau "Tarik kas 200rb buat pulsa pribadi" agar sistem langsung membaca nominal, kategori, serta memisahkan keperluan pribadi dari kas usaha',
     points: [
       'Mengenali format nominal populer (rb, ribu, jt, juta)',
       'Otomatis menandai pengeluaran pribadi agar laba usaha tetap akurat',
@@ -93,9 +94,9 @@ const WORKFLOW_STEPS = [
   {
     num: '02',
     title: 'Hitung Skor Kelayakan & Simulasi KUR',
-    summary: 'Ketahui skor kelayakan, rasio cicilan, dan estimasi pajak usaha.',
+    summary: 'Ketahui skor kelayakan, rasio cicilan, dan estimasi pajak usaha',
     detail:
-      'Setiap transaksi otomatis menghitung laba bersih bulanan, angsuran KUR, rasio cicilan terhadap laba, rekomendasi plafon aman, hingga estimasi ambang bebas pajak UMKM.',
+      'Setiap transaksi otomatis menghitung laba bersih bulanan, angsuran KUR, rasio cicilan terhadap laba, rekomendasi plafon aman, hingga estimasi ambang bebas pajak UMKM',
     points: [
       'Rekomendasi plafon dan tenor aman agar cicilan tidak membebani kas',
       'Menampilkan langkah perbaikan paling berdampak untuk menaikkan skor',
@@ -107,9 +108,9 @@ const WORKFLOW_STEPS = [
   {
     num: '03',
     title: 'Verifikasi & Persetujuan Pemilik Usaha',
-    summary: 'Anda memegang kendali penuh sebelum berkas bank dibuka.',
+    summary: 'Anda memegang kendali penuh sebelum berkas bank dibuka',
     detail:
-      'Sistem menandai transaksi yang masih meragukan agar Anda bisa mengecek atau mengubah kategorinya terlebih dahulu. Dossier KUR baru terbit setelah Anda menyetujuinya secara eksplisit.',
+      'Sistem menandai transaksi yang masih meragukan agar Anda bisa mengecek atau mengubah kategorinya terlebih dahulu sebelum menyetujui penerbitan Dossier KUR secara eksplisit',
     points: [
       'Tidak ada penerbitan berkas otomatis tanpa persetujuan pemilik',
       'Riwayat setiap pemeriksaan tersimpan rapi di detail audit',
@@ -121,9 +122,9 @@ const WORKFLOW_STEPS = [
   {
     num: '04',
     title: 'Bagikan ke Bank Atas Izin Anda',
-    summary: 'Mitra bank dan pembina hanya melihat data sesuai izin privasi.',
+    summary: 'Mitra bank dan pembina hanya melihat data sesuai izin privasi',
     detail:
-      'Nyalakan izin akses bank hanya saat Anda siap mengajukan KUR. Analis bank dapat meninjau ringkasan Dossier KUR tanpa pernah melihat riwayat catatan transaksi harian Anda.',
+      'Nyalakan izin akses bank hanya saat Anda siap mengajukan KUR agar analis bank dapat meninjau ringkasan Dossier tanpa pernah melihat catatan transaksi harian Anda',
     points: [
       'Catatan transaksi harian mentah tetap privat milik pemilik usaha',
       'Status persetujuan dari analis bank tampil langsung di profil Anda',
@@ -139,7 +140,7 @@ const SEGMENT_CONTENT = {
     badge: 'Untuk Pemilik UMKM',
     title: 'Pisahkan kas usaha dan pribadi, lalu siapkan berkas KUR dalam hitungan menit',
     description:
-      'Tidak perlu rumus akuntansi rumit. Catat transaksi harian, konfirmasi item pribadi yang ditandai, dan cetak Dossier KUR siap diajukan ke bank.',
+      'Tanpa rumus akuntansi rumit, cukup catat transaksi harian, konfirmasi item pribadi yang ditandai, dan cetak Dossier KUR siap diajukan ke bank',
     highlights: [
       'Pembukuan cepat dari kalimat sehari-hari',
       'Persetujuan pemilik (HITL) sebelum berkas terbuka',
@@ -152,7 +153,7 @@ const SEGMENT_CONTENT = {
     badge: 'Untuk Pembina & Mitra Bank',
     title: 'Pantau kesiapan KUR wilayah dan tinjau berkas UMKM secara terstruktur',
     description:
-      'Dinas pembina melihat ringkasan agregat kecamatan untuk menentukan prioritas pendampingan, sementara analis bank hanya meninjau Dossier dari UMKM yang memberi izin akses.',
+      'Dinas pembina melihat ringkasan agregat kecamatan untuk menentukan prioritas pendampingan, sementara analis bank hanya meninjau Dossier dari UMKM yang memberi izin akses',
     highlights: [
       'Ringkasan skor & rasio cicilan berbasis catatan terverifikasi',
       'Privasi terjaga: transaksi harian mentah tidak pernah dibagikan',
@@ -194,6 +195,14 @@ function DiagonalArrowIcon({ className = 'h-4 w-4' }) {
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const prefersReduced = useReducedMotion();
+  const heroRef = useRef(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroCopyY = useTransform(heroScrollProgress, [0, 1], [0, -18]);
+  const heroCardY = useTransform(heroScrollProgress, [0, 1], [0, 22]);
 
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
@@ -263,10 +272,13 @@ export default function LandingPage() {
   return (
     <main id="main-workspace" className="bg-[#FFFFFF] text-[#0F172A]">
       {/* Band 1: White Canvas + Oversized Sunlight Hero Container */}
-      <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-6 sm:px-6 md:px-8 md:pt-8">
-        <section className="nera-hero-surface p-6 sm:p-10 lg:p-14">
+      <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-5 sm:px-6 md:px-8 md:pt-7">
+        <section ref={heroRef} className="nera-hero-surface p-6 sm:p-10 lg:p-14">
           <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="min-w-0 lg:col-span-7">
+            <motion.div
+              style={prefersReduced ? undefined : { y: heroCopyY }}
+              className="min-w-0 lg:col-span-7"
+            >
               <div className="nera-eyebrow-badge inline-flex items-center gap-2 pl-1.5 pr-3 text-[13px] font-medium text-[#FFFFFF]">
                 <SiagaMascotBadge size="sm" />
                 <span>Pendamping Pembukuan &amp; Kesiapan KUR UMKM</span>
@@ -280,7 +292,7 @@ export default function LandingPage() {
                 </span>
                 <span className="block overflow-hidden pb-1.5">
                   <span className="clearday-hero-rise text-[#EFF6FF]" style={{ animationDelay: '150ms' }}>
-                    KUR Lebih Siap.
+                    KUR Lebih Siap
                   </span>
                 </span>
               </h1>
@@ -290,7 +302,7 @@ export default function LandingPage() {
                 style={{ animationDelay: '240ms' }}
               >
                 Catat kas harian usaha dengan bahasa sehari-hari, pantau rasio cicilan aman, dan
-                terbitkan Dossier KUR resmi atas persetujuan Anda.
+                terbitkan Dossier KUR resmi atas persetujuan Anda
               </p>
 
               <div
@@ -301,10 +313,10 @@ export default function LandingPage() {
                   <>
                     <AppLink
                       to={defaultHomeForRole(user.role)}
-                      className="nera-btn-hero-white pl-5 pr-1.5 text-[14px] md:text-[15px]"
+                      className="nera-btn-hero-white pl-5 pr-2 text-[14px] md:text-[15px]"
                     >
                       <span>Buka Portal {ROLE_META[user.role]?.shortLabel || 'Saya'}</span>
-                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -313,7 +325,7 @@ export default function LandingPage() {
                       className="nera-btn-outline-hero text-[15px]"
                     >
                       <span>Ganti Akun</span>
-                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFFFFF]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#FFFFFF]/15 text-[#FFFFFF]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -322,10 +334,10 @@ export default function LandingPage() {
                   <>
                     <AppLink
                       to="/masuk"
-                      className="nera-btn-hero-white pl-5 pr-1.5 text-[14px] md:text-[15px]"
+                      className="nera-btn-hero-white pl-5 pr-2 text-[14px] md:text-[15px]"
                     >
                       <span>Masuk &amp; Coba UMKM</span>
-                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -334,7 +346,7 @@ export default function LandingPage() {
                       className="nera-btn-outline-hero text-[15px]"
                     >
                       <span>Daftar Usaha Baru</span>
-                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFFFFF]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#FFFFFF]/15 text-[#FFFFFF]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -345,7 +357,7 @@ export default function LandingPage() {
               {/* Measured Live Counters */}
               <div className="mt-9 border-t border-[#FFFFFF]/30 pt-5">
                 {statsLoading ? (
-                  <p className="text-[13px] text-[#E8F1FF]">Memuat ringkasan data...</p>
+                  <p className="text-[13px] text-[#E8F1FF]">Memuat ringkasan data</p>
                 ) : statsError ? (
                   <p className="text-[13px] text-[#E8F1FF]">{statsError}</p>
                 ) : stats ? (
@@ -372,23 +384,26 @@ export default function LandingPage() {
                   </dl>
                 ) : null}
               </div>
-            </div>
+            </motion.div>
 
             {/* Live Interactive Parser Preview Card (Elevated White Surface) */}
-            <div className="min-w-0 lg:col-span-5">
+            <motion.div
+              style={prefersReduced ? undefined : { y: heroCardY }}
+              className="min-w-0 lg:col-span-5"
+            >
               <div className="siaga-glossy-card rounded-[20px] p-5 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#0F172A]">
                     Coba Catat Transaksi Cepat
                   </h2>
                   {srcMeta && (
-                    <span className={`inline-flex h-7 items-center rounded-full px-3 text-[12px] font-semibold ${srcMeta.badgeClass}`}>
+                    <span className={`inline-flex h-7 items-center rounded-md px-3 text-[12px] font-semibold ${srcMeta.badgeClass}`}>
                       {srcMeta.label}
                     </span>
                   )}
                 </div>
                 <p className="mt-1 text-[14px] text-[#475569]">
-                  Ketik catatan kas harian untuk melihat pemisahan kas usaha dan pengeluaran pribadi.
+                  Ketik catatan kas harian untuk melihat pemisahan kas usaha dan pengeluaran pribadi
                 </p>
 
                 <form onSubmit={handleTestParse} className="mt-4 space-y-3">
@@ -403,14 +418,14 @@ export default function LandingPage() {
                         value={sampleText}
                         onChange={(e) => setSampleText(e.target.value)}
                         placeholder="Contoh: Jual katering 1.2jt"
-                        className="h-11 w-full min-w-0 flex-1 rounded-[8px] border border-[#DCE4F0] bg-[#F4F7FC] px-3.5 text-[16px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-[#FFFFFF]"
+                        className="h-11 w-full min-w-0 flex-1 rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-3.5 text-[16px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-[#FFFFFF]"
                       />
                       <button
                         type="submit"
                         disabled={parsing}
-                        className="clearday-btn-primary inline-flex h-11 shrink-0 items-center justify-center rounded-full px-5 text-[14px] font-semibold"
+                        className="clearday-btn-primary inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] px-5 text-[14px] font-semibold"
                       >
-                        {parsing ? 'Membaca...' : 'Analisis'}
+                        {parsing ? 'Membaca' : 'Analisis'}
                       </button>
                     </div>
                   </div>
@@ -425,7 +440,7 @@ export default function LandingPage() {
                           setSampleText(item);
                           handleTestParse(null, item);
                         }}
-                        className="inline-flex min-h-[38px] items-center rounded-full bg-[#F4F7FC] px-3 py-1.5 text-left text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8] disabled:opacity-60"
+                        className="inline-flex min-h-[38px] items-center rounded-[8px] border border-[#DCE4F0]/80 bg-[#F4F7FC] px-3 py-1.5 text-left text-[12px] font-medium text-[#0F172A] transition-colors hover:border-[#2563EB]/30 hover:bg-[#E8F1FF] hover:text-[#1249B8] disabled:opacity-60"
                       >
                         {item}
                       </button>
@@ -479,7 +494,7 @@ export default function LandingPage() {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
       </div>
@@ -527,11 +542,11 @@ export default function LandingPage() {
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
               <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">
-                Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR.
+                Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 md:justify-end">
-              <div className="siaga-glossy-card no-print inline-flex items-center gap-3 rounded-[16px] px-3.5 py-2">
+              <div className="siaga-glossy-card no-print inline-flex items-center gap-3 rounded-[14px] px-3.5 py-2">
                 <LottieFeatureAccent speed={0.55} className="h-[46px] w-[74px]" />
                 <div className="pr-1">
                   <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#1249B8]">
@@ -544,7 +559,7 @@ export default function LandingPage() {
               </div>
               <AppLink
                 to="/masuk"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0F172A] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] bg-[#0F172A] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
               >
                 Masuk ke Workspace
               </AppLink>
@@ -569,7 +584,7 @@ export default function LandingPage() {
                         {card.title}
                       </h3>
                       {card.recommended && (
-                        <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#E8F1FF] px-3 text-[11px] font-bold text-[#1249B8]">
+                        <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-[#E8F1FF] px-3 text-[11px] font-bold text-[#1249B8]">
                           Mulai Cepat
                         </span>
                       )}
@@ -581,8 +596,8 @@ export default function LandingPage() {
                       to={card.to}
                       className={
                         card.recommended
-                          ? 'clearday-btn-primary inline-flex min-h-[44px] items-center rounded-full px-5 text-[13px] font-semibold'
-                          : 'inline-flex min-h-[44px] items-center rounded-full bg-[#F4F7FC] px-5 text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8]'
+                          ? 'clearday-btn-primary inline-flex min-h-[44px] items-center rounded-[10px] px-5 text-[13px] font-semibold'
+                          : 'inline-flex min-h-[44px] items-center rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[13px] font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB]/30 hover:bg-[#E8F1FF] hover:text-[#1249B8]'
                       }
                     >
                       {card.ctaLabel}
@@ -595,7 +610,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Band 4: White Canvas - Segmented Pill Toggle Showcase */}
+      {/* Band 4: White Canvas - Segmented Toggle Showcase */}
       <section className="bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp>
@@ -604,14 +619,14 @@ export default function LandingPage() {
                 <div
                   role="tablist"
                   aria-label="Pilih segmen pengguna SiagaKur"
-                  className="inline-flex rounded-full bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]"
+                  className="inline-flex rounded-[12px] bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={activeSegment === 'UMKM'}
                     onClick={() => setActiveSegment('UMKM')}
-                    className={`min-h-[44px] rounded-full px-5 text-[14px] font-bold transition-all duration-200 ${
+                    className={`min-h-[42px] rounded-[9px] px-5 text-[14px] font-bold transition-all duration-200 ${
                       activeSegment === 'UMKM'
                         ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                         : 'text-[#475569] hover:text-[#0F172A]'
@@ -624,7 +639,7 @@ export default function LandingPage() {
                     role="tab"
                     aria-selected={activeSegment === 'MITRA'}
                     onClick={() => setActiveSegment('MITRA')}
-                    className={`min-h-[44px] rounded-full px-5 text-[14px] font-bold transition-all duration-200 ${
+                    className={`min-h-[42px] rounded-[9px] px-5 text-[14px] font-bold transition-all duration-200 ${
                       activeSegment === 'MITRA'
                         ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                         : 'text-[#475569] hover:text-[#0F172A]'
@@ -634,7 +649,7 @@ export default function LandingPage() {
                   </button>
                 </div>
 
-                <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
+                <span className="inline-flex h-8 items-center rounded-md bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   {segmentData.badge}
                 </span>
               </div>
@@ -673,7 +688,7 @@ export default function LandingPage() {
                     <div>
                       <p className="text-[15px] font-bold text-[#0F172A]">Asisten Siaga Aktif</p>
                       <p className="text-[13px] text-[#475569]">
-                        Panduan langkah demi langkah langsung di dalam workspace.
+                        Panduan langkah demi langkah langsung di dalam workspace
                       </p>
                     </div>
                   </div>
@@ -697,14 +712,14 @@ export default function LandingPage() {
       <section id="cara-kerja" className="border-t border-[#DCE4F0] bg-[#F4F7FC] py-16">
         <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
           <ScrollFadeUp className="max-w-3xl">
-            <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
+            <span className="inline-flex h-8 items-center rounded-md bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
               Alur Kerja Terverifikasi
             </span>
             <h2 className="nera-display-sm mt-3 text-[#0F172A]">
               Cara Kerja SiagaKur dalam 4 Tahap
             </h2>
             <p className="mt-3 text-[16px] leading-[1.6] text-[#475569]">
-              Klik setiap tahapan untuk melihat bagaimana catatan kas harian berubah menjadi berkas siap-bank.
+              Klik setiap tahapan untuk melihat bagaimana catatan kas harian berubah menjadi berkas siap-bank
             </p>
           </ScrollFadeUp>
 
@@ -830,15 +845,15 @@ export default function LandingPage() {
                     Siap Rapikan Pembukuan Usaha Anda Hari Ini?
                   </h2>
                   <p className="mt-3.5 max-w-xl text-[15px] leading-[1.6] text-[#DBEAFE] sm:text-[16px]">
-                    Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace.
+                    Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace
                   </p>
                   <div className="mt-7">
                     <AppLink
                       to={user ? defaultHomeForRole(user.role) : '/masuk'}
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>{user ? 'Buka Portal Aktif' : 'Mulai Sekarang'}</span>
-                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <DiagonalArrowIcon className="h-3.5 w-3.5" />
                       </span>
                     </AppLink>
@@ -851,7 +866,7 @@ export default function LandingPage() {
                     className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
                   >
                     <span>Coba Akun Demo UMKM</span>
-                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
                       <DiagonalArrowIcon className="h-4 w-4" />
                     </span>
                   </AppLink>
@@ -860,7 +875,7 @@ export default function LandingPage() {
                     className="group flex min-h-[64px] items-center justify-between gap-4 py-3 text-[18px] font-semibold tracking-[-0.02em] text-[#F8FAFC] transition-colors hover:text-[#93C5FD] sm:text-[20px]"
                   >
                     <span>Daftar Usaha Baru</span>
-                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
+                    <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#F8FAFC]/20 text-[#93C5FD] transition-all duration-200 group-hover:border-[#93C5FD] group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
                       <DiagonalArrowIcon className="h-4 w-4" />
                     </span>
                   </AppLink>

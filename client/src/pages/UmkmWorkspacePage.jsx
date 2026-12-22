@@ -551,7 +551,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           </p>
           <AppLink
             to="/masuk"
-            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-medium"
           >
             Masuk Akun
           </AppLink>
@@ -573,7 +573,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
             </span>
           </h1>
           <p className="mt-2 text-[16px] text-[#475569]">
-            Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda.
+            Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda
           </p>
         </div>
 
@@ -684,7 +684,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               setNewTargetTenor('24');
               setCreateOpen(true);
             }}
-            className="clearday-ease inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] transition-colors hover:bg-[#E8F1FF] hover:text-[#1249B8] sm:w-auto"
+            className="clearday-ease inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] transition-colors hover:border-[#2563EB]/30 hover:bg-[#E8F1FF] hover:text-[#1249B8] sm:w-auto"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
               <path d="M8 3.5v9M3.5 8h9" />
@@ -717,10 +717,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         ))}
       </dl>
 
-      {/* Sub-Portal Tabs (Measured Nera Pill Style) */}
+      {/* Sub-Portal Clean Text Tabs */}
       <nav
         aria-label="Sub-menu workspace UMKM"
-        className="no-print mt-6 flex flex-wrap gap-2 border-b border-[#DCE4F0] pb-4"
+        className="no-print mt-6 flex flex-wrap gap-6 border-b border-[#DCE4F0]"
       >
         {[
           { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
@@ -733,10 +733,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               key={tab.id}
               to={tab.to}
               aria-current={active ? 'page' : undefined}
-              className={`inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-semibold transition-all active:scale-[0.97] ${
+              className={`siaga-nav-link-clean -mb-px border-b-2 pb-3 pt-1 text-[14px] ${
                 active
-                  ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
-                  : 'bg-[#F4F7FC] text-[#0F172A] hover:bg-[#E8F1FF] hover:text-[#1249B8]'
+                  ? 'border-[#2563EB] font-semibold text-[#1249B8]'
+                  : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               {tab.label}
@@ -754,7 +754,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           <button
             type="button"
             onClick={() => loadWorkspace(activeUmkmId, simPlafon, simTenor)}
-            className="inline-flex min-h-[42px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
+            className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
           >
             Muat Ulang Data
           </button>
@@ -767,9 +767,9 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         </div>
       ) : !summary ? (
         <div className="mt-6 rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-10 text-center">
-          <p className="text-[16px] font-semibold text-[#0F172A]">Data UMKM belum tersedia.</p>
+          <p className="text-[16px] font-semibold text-[#0F172A]">Data UMKM belum tersedia</p>
           <p className="mt-1.5 text-[14px] text-[#475569]">
-            Pastikan server backend berjalan dan skema database sudah terpasang.
+            Pastikan server backend berjalan dan skema database sudah terpasang
           </p>
         </div>
       ) : activeTab === 'WORKSPACE' ? (
@@ -787,7 +787,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </span>
               </div>
               <p className="mt-1 text-[13px] text-[#475569]">
-                Rekomendasi langkah paling berdampak berdasarkan catatan kas usaha Anda.
+                Rekomendasi langkah paling berdampak berdasarkan catatan kas usaha Anda
               </p>
 
               {summary.action_items && summary.action_items.length > 0 ? (
@@ -811,7 +811,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       <button
                         type="button"
                         onClick={() => handleActionClick(act)}
-                        className="mt-3 inline-flex min-h-[40px] w-fit items-center rounded-full bg-[#0F172A] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+                        className="mt-3 inline-flex min-h-[40px] w-fit items-center rounded-[10px] bg-[#0F172A] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
                       >
                         {act.cta_label}
                       </button>
@@ -961,7 +961,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="no-print clearday-btn-primary inline-flex h-11 items-center rounded-full px-5 text-[14px] font-medium"
+                className="no-print clearday-btn-primary inline-flex h-11 items-center rounded-[10px] px-5 text-[14px] font-medium"
               >
                 Cetak / Simpan PDF Laporan
               </button>
@@ -1336,9 +1336,9 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[15px] font-medium"
                   >
-                    {savingSettings ? 'Menyimpan Perubahan...' : 'Simpan Profil & Pengaturan Izin'}
+                    {savingSettings ? 'Menyimpan Perubahan' : 'Simpan Profil & Pengaturan Izin'}
                   </button>
                 </div>
               </div>
@@ -1449,7 +1449,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     newProfileBtnRef.current?.focus();
                   }}
                   aria-label="Tutup form profil baru"
-                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-[#F4F7FC] text-[#0F172A]"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] bg-[#F4F7FC] text-[#0F172A]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
                     <path d="M4 4l8 8M12 4l-8 8" />
@@ -1575,16 +1575,16 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       setCreateOpen(false);
                       newProfileBtnRef.current?.focus();
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A]"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={creatingProfile}
-                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[14px] font-medium"
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[14px] font-medium"
                   >
-                    {creatingProfile ? 'Menyimpan...' : 'Simpan & Aktifkan Profil'}
+                    {creatingProfile ? 'Menyimpan' : 'Simpan & Aktifkan Profil'}
                   </button>
                 </div>
               </form>

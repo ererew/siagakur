@@ -121,7 +121,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </p>
           <AppLink
             to="/masuk"
-            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-medium"
           >
             Masuk Akun
           </AppLink>
@@ -143,12 +143,12 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </h1>
           <p className="mt-1.5 text-[15px] text-[#475569]">
             {view === 'PENGGUNA'
-              ? 'Atur peran akun pengguna; peran Super Admin dikunci untuk keamanan sistem.'
-              : 'Ringkasan kesehatan layanan, penggunaan mode AI, dan catatan gangguan terbaru.'}
+              ? 'Atur peran akun pengguna; peran Super Admin dikunci untuk keamanan sistem'
+              : 'Ringkasan kesehatan layanan, penggunaan mode AI, dan catatan gangguan terbaru'}
           </p>
         </div>
 
-        <nav aria-label="Menu super admin" className="flex flex-wrap gap-2">
+        <nav aria-label="Menu super admin" className="flex flex-wrap gap-5 border-b border-[#DCE4F0] md:border-b-0">
           {[
             { to: '/admin', id: 'IKHTISAR', label: 'Ikhtisar Portal' },
             { to: '/admin/pengguna', id: 'PENGGUNA', label: 'Kelola Pengguna' },
@@ -158,10 +158,10 @@ export default function AdminPortalPage({ pathname, onNotify }) {
               key={tab.id}
               to={tab.to}
               aria-current={view === tab.id ? 'page' : undefined}
-              className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+              className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
                 view === tab.id
-                  ? 'bg-[#0F172A] text-[#FFFFFF]'
-                  : 'bg-[#F4F7FC] text-[#0F172A] hover:bg-[#E8F1FF]'
+                  ? 'border-[#2563EB] font-semibold text-[#1249B8]'
+                  : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               {tab.label}
@@ -401,12 +401,12 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                   Ringkasan Hak Akses Halaman
                 </h2>
                 <p className="mt-1 text-[13px] text-[#475569]">
-                  Daftar halaman yang dapat diakses oleh masing-masing peran pengguna.
+                  Daftar halaman yang dapat diakses oleh masing-masing peran pengguna
                 </p>
               </div>
               <AppLink
                 to="/admin/pengguna"
-                className="inline-flex min-h-[40px] items-center rounded-full bg-[#F4F7FC] px-4 text-[13px] font-medium text-[#0F172A] hover:bg-[#E8F1FF]"
+                className="inline-flex min-h-[40px] items-center rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 text-[13px] font-medium text-[#0F172A] hover:bg-[#E8F1FF]"
               >
                 Kelola Pengguna
               </AppLink>

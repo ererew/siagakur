@@ -52,11 +52,11 @@ function AppShell() {
             Halaman Tidak Ditemukan
           </h1>
           <p className="mt-2 text-[15px] text-[#475569]">
-            Alamat yang Anda tuju tidak tersedia di aplikasi SiagaKur.
+            Alamat yang Anda tuju tidak tersedia di aplikasi SiagaKur
           </p>
           <AppLink
             to="/"
-            className="nera-btn-primary mt-6 h-11 px-6 text-[14px]"
+            className="nera-btn-primary mt-6 h-11 rounded-[10px] px-6 text-[14px]"
           >
             Kembali ke Beranda
           </AppLink>
@@ -97,7 +97,7 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setStatusNotice('')}
-              className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[13px] font-semibold text-[#1249B8] transition-colors hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
+              className="inline-flex min-h-[40px] shrink-0 items-center rounded-[10px] bg-[#E8F1FF] px-3.5 text-[13px] font-semibold text-[#1249B8] transition-colors hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
             >
               Tutup
             </button>
@@ -120,7 +120,7 @@ function AppShell() {
                 </span>
               </div>
               <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-[#DBEAFE]">
-                Pembukuan kas harian UMKM yang bersih, terukur, dan siap diterbitkan menjadi Dossier KUR resmi atas persetujuan pemilik usaha.
+                Pembukuan kas harian UMKM yang bersih, terukur, dan siap diterbitkan menjadi Dossier KUR resmi atas persetujuan pemilik usaha
               </p>
             </div>
 
@@ -128,14 +128,14 @@ function AppShell() {
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#BFDBFE]">
                 Navigasi Cepat
               </p>
-              <nav aria-label="Navigasi footer" className="mt-4 flex flex-wrap items-center gap-3">
+              <nav aria-label="Navigasi footer" className="mt-4 flex flex-wrap items-center gap-6">
                 <AppLink
                   to="/"
                   aria-current={pathname === '/' ? 'page' : undefined}
-                  className={`inline-flex min-h-[42px] items-center justify-center rounded-full border px-5 text-[14px] font-medium transition-all duration-200 active:scale-[0.97] ${
+                  className={`inline-flex min-h-[40px] items-center text-[14px] font-medium transition-colors duration-200 ${
                     pathname === '/'
-                      ? 'border-[#2563EB] bg-[#2563EB]/18 text-[#E8F1FF]'
-                      : 'border-[#F8FAFC]/20 bg-transparent text-[#F8FAFC] hover:-translate-y-0.5 hover:border-[#2563EB] hover:text-[#93C5FD]'
+                      ? 'text-[#93C5FD]'
+                      : 'text-[#F8FAFC] hover:text-[#93C5FD]'
                   }`}
                 >
                   Beranda
@@ -144,12 +144,20 @@ function AppShell() {
                 {user ? (
                   <>
                     <AppLink
+                      to="/masuk"
+                      aria-current={pathname === '/masuk' ? 'page' : undefined}
+                      className="inline-flex min-h-[40px] items-center text-[14px] font-medium text-[#F8FAFC] transition-colors duration-200 hover:text-[#93C5FD]"
+                    >
+                      Ganti Akun
+                    </AppLink>
+
+                    <AppLink
                       to={defaultHomeForRole(user.role)}
                       aria-current={pathname.startsWith(defaultHomeForRole(user.role)) ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-1.5 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>Buka Portal Aktif</span>
-                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
@@ -163,21 +171,13 @@ function AppShell() {
                         </svg>
                       </span>
                     </AppLink>
-
-                    <AppLink
-                      to="/masuk"
-                      aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F8FAFC]/20 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
-                    >
-                      Ganti Akun
-                    </AppLink>
                   </>
                 ) : (
                   <>
                     <AppLink
                       to="/masuk"
                       aria-current={pathname === '/masuk' ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#F8FAFC]/25 px-5 text-[14px] font-medium text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:text-[#93C5FD]"
+                      className="inline-flex min-h-[40px] items-center text-[14px] font-medium text-[#F8FAFC] transition-colors duration-200 hover:text-[#93C5FD]"
                     >
                       Masuk Akun
                     </AppLink>
@@ -185,10 +185,10 @@ function AppShell() {
                     <AppLink
                       to="/daftar"
                       aria-current={pathname === '/daftar' ? 'page' : undefined}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-1.5 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.97]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border border-[#FFFFFF] bg-[#FFFFFF] py-1.5 pl-5 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"
                     >
                       <span>Daftar UMKM</span>
-                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E8F1FF] text-[#2563EB]">
+                      <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E8F1FF] text-[#2563EB]">
                         <svg
                           viewBox="0 0 16 16"
                           fill="none"
@@ -210,7 +210,7 @@ function AppShell() {
 
           <div className="mt-6 flex flex-col items-start justify-between gap-2 text-[12px] text-[#94A3B8] sm:flex-row sm:items-center">
             <p>SiagaKur | Pembukuan &amp; Kesiapan KUR UMKM Indonesia</p>
-            <p>Kalkulasi rasio cicilan transparan dengan kendali penuh pemilik usaha.</p>
+            <p>Kalkulasi rasio cicilan transparan dengan kendali penuh pemilik usaha</p>
           </div>
 
           <div aria-hidden="true" className="mt-6 select-none overflow-hidden pb-1">

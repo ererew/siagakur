@@ -190,14 +190,14 @@ export default function AgentHitlPanel({
           disabled={auditing}
           className={
             isPendingHuman
-              ? 'inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full border border-[#DCE4F0] bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F7FC] disabled:bg-[#F4F7FC] disabled:text-[#64748B] sm:w-auto'
-              : 'clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto'
+              ? 'inline-flex h-12 w-full shrink-0 items-center justify-center rounded-[10px] border border-[#DCE4F0] bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F7FC] disabled:bg-[#F4F7FC] disabled:text-[#64748B] sm:w-auto'
+              : 'clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-[10px] pl-5 pr-2 text-[15px] font-medium sm:w-auto'
           }
         >
           <span className="inline-flex items-center gap-2">
             {auditing && isPendingHuman && <SpinnerGlyph />}
             {auditing
-              ? 'Menjalankan Audit...'
+              ? 'Menjalankan Audit'
               : isPendingHuman
                 ? 'Audit Ulang KUR'
                 : 'Jalankan Audit KUR'}
@@ -205,7 +205,7 @@ export default function AgentHitlPanel({
           {!isPendingHuman && (
             <span
               aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#FFFFFF] text-[#1249B8]"
             >
               {auditing ? <SpinnerGlyph /> : <ArrowGlyph />}
             </span>
@@ -380,10 +380,10 @@ export default function AgentHitlPanel({
                         type="button"
                         disabled={isSavingThis}
                         onClick={() => handleConfirmFlagged(tx.id)}
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1D4ED8] active:scale-[0.985] disabled:bg-[#FFFFFF] disabled:text-[#64748B]"
+                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-all duration-150 hover:bg-[#1D4ED8] active:scale-[0.985] disabled:bg-[#FFFFFF] disabled:text-[#64748B]"
                       >
                         {isSavingThis && <SpinnerGlyph />}
-                        <span>{isSavingThis ? 'Menyimpan...' : 'Konfirmasi dan Verifikasi'}</span>
+                        <span>{isSavingThis ? 'Menyimpan' : 'Konfirmasi dan Verifikasi'}</span>
                       </button>
                     </div>
                   </div>
@@ -485,12 +485,12 @@ export default function AgentHitlPanel({
                       type="button"
                       disabled={approving}
                       onClick={handleApproveClick}
-                      className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
+                      className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-[10px] pl-5 pr-2 text-[15px] font-medium sm:w-auto"
                     >
-                      <span>{approving ? 'Memproses Persetujuan...' : 'Setujui Dossier KUR'}</span>
+                      <span>{approving ? 'Memproses Persetujuan' : 'Setujui Dossier KUR'}</span>
                       <span
                         aria-hidden="true"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#FFFFFF] text-[#1249B8]"
                       >
                         {approving ? <SpinnerGlyph /> : <ArrowGlyph />}
                       </span>
@@ -512,13 +512,13 @@ export default function AgentHitlPanel({
                           .getElementById('bank-dossier-section')
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#176B39] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#12552D]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] bg-[#176B39] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#12552D]"
                     >
                       Lihat &amp; Cetak Dossier PDF
                     </button>
                     <AppLink
                       to="/workspace/profil"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#176B39]/25 bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#176B39] transition-colors hover:bg-[#F4F7FC]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] border border-[#176B39]/25 bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#176B39] transition-colors hover:bg-[#F4F7FC]"
                     >
                       Atur Izin Akses Bank
                     </AppLink>

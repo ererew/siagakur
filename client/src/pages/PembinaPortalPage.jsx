@@ -105,7 +105,7 @@ export default function PembinaPortalPage({ pathname }) {
           </p>
           <AppLink
             to="/masuk"
-            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-medium"
           >
             Masuk Akun
           </AppLink>
@@ -137,19 +137,19 @@ export default function PembinaPortalPage({ pathname }) {
           </h1>
           <p className="mt-1.5 text-[15px] text-[#475569]">
             {view === 'AKTIVITAS'
-              ? 'Pantau aktivitas terbaru pengguna di seluruh portal.'
-              : 'Ringkasan kesiapan KUR per wilayah tanpa membuka catatan transaksi individu.'}
+              ? 'Pantau aktivitas terbaru pengguna di seluruh portal'
+              : 'Ringkasan kesiapan KUR per wilayah tanpa membuka catatan transaksi individu'}
           </p>
         </div>
 
-        <nav aria-label="Menu portal pembina" className="flex flex-wrap gap-2">
+        <nav aria-label="Menu portal pembina" className="flex flex-wrap gap-5 border-b border-[#DCE4F0] md:border-b-0">
           <AppLink
             to="/pembina"
             aria-current={view === 'AGREGAT' ? 'page' : undefined}
-            className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+            className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
               view === 'AGREGAT'
-                ? 'bg-[#0F172A] text-[#FFFFFF]'
-                : 'bg-[#F4F7FC] text-[#0F172A] hover:bg-[#E8F1FF]'
+                ? 'border-[#2563EB] font-semibold text-[#1249B8]'
+                : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
             }`}
           >
             Persebaran Wilayah
@@ -159,10 +159,10 @@ export default function PembinaPortalPage({ pathname }) {
               <AppLink
                 to="/pembina/prioritas"
                 aria-current={view === 'PRIORITAS' ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+                className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
                   view === 'PRIORITAS'
-                    ? 'bg-[#0F172A] text-[#FFFFFF]'
-                    : 'bg-[#F4F7FC] text-[#0F172A] hover:bg-[#E8F1FF]'
+                    ? 'border-[#2563EB] font-semibold text-[#1249B8]'
+                    : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Prioritas Binaan
@@ -170,10 +170,10 @@ export default function PembinaPortalPage({ pathname }) {
               <AppLink
                 to="/pembina/aktivitas"
                 aria-current={view === 'AKTIVITAS' ? 'page' : undefined}
-                className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+                className={`siaga-nav-link-clean border-b-2 pb-2 text-[14px] ${
                   view === 'AKTIVITAS'
-                    ? 'bg-[#0F172A] text-[#FFFFFF]'
-                    : 'bg-[#F4F7FC] text-[#0F172A] hover:bg-[#E8F1FF]'
+                    ? 'border-[#2563EB] font-semibold text-[#1249B8]'
+                    : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Pemantauan Aktivitas
@@ -189,7 +189,7 @@ export default function PembinaPortalPage({ pathname }) {
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex min-h-[40px] items-center rounded-full bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
+            className="inline-flex min-h-[40px] items-center rounded-[10px] bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
           >
             Coba Lagi
           </button>
@@ -448,7 +448,7 @@ export default function PembinaPortalPage({ pathname }) {
                           <button
                             type="button"
                             onClick={() => setSelectedUmkm(item)}
-                            className="inline-flex min-h-[40px] items-center rounded-full bg-[#F4F7FC] px-4 text-[13px] font-medium text-[#1249B8] hover:bg-[#E8F1FF]"
+                            className="inline-flex min-h-[40px] items-center rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 text-[13px] font-medium text-[#1249B8] hover:bg-[#E8F1FF]"
                           >
                             Rincian
                           </button>
@@ -599,7 +599,7 @@ export default function PembinaPortalPage({ pathname }) {
                   type="button"
                   aria-label="Tutup rincian binaan"
                   onClick={() => setSelectedUmkm(null)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#F4F7FC] text-[#0F172A]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] bg-[#F4F7FC] text-[#0F172A]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
                     <path d="M4 4l8 8M12 4l-8 8" />
@@ -642,7 +642,7 @@ export default function PembinaPortalPage({ pathname }) {
                 <button
                   type="button"
                   onClick={() => setSelectedUmkm(null)}
-                  className="clearday-btn-primary inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
+                  className="clearday-btn-primary inline-flex h-11 items-center rounded-[10px] px-6 text-[14px] font-medium"
                 >
                   Tutup Rincian
                 </button>

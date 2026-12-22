@@ -142,7 +142,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           {mode === 'REGISTER' ? 'Daftar Akun UMKM Baru' : 'Masuk ke SiagaKur'}
         </h1>
         <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
-          Masuk dengan akun Anda pada form berikut, atau gunakan mode cepat UMKM pada daftar profil contoh untuk langsung mencoba workspace.
+          Masuk dengan akun Anda pada form berikut, atau gunakan mode cepat UMKM pada daftar profil contoh untuk langsung mencoba workspace
         </p>
         <div className="mt-4 lg:hidden">
           <button
@@ -181,7 +181,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           <button
             type="button"
             onClick={() => navigateTo(defaultHomeForRole(user.role))}
-            className="inline-flex min-h-[40px] items-center rounded-full bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+            className="inline-flex min-h-[40px] items-center rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
           >
             Kembali ke Portal Aktif
           </button>
@@ -195,14 +195,14 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
           className="siaga-glossy-card rounded-[20px] p-6 sm:p-7"
         >
-          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]">
+          <div className="grid grid-cols-2 gap-1.5 rounded-[12px] bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]">
             <button
               type="button"
               onClick={() => {
                 setMode('LOGIN');
                 navigateTo('/masuk', { replace: true });
               }}
-              className={`min-h-[42px] rounded-full text-[14px] font-bold transition-colors ${
+              className={`min-h-[42px] rounded-[9px] text-[14px] font-bold transition-colors ${
                 mode === 'LOGIN'
                   ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                   : 'text-[#475569] hover:text-[#0F172A]'
@@ -216,7 +216,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 setMode('REGISTER');
                 navigateTo('/daftar', { replace: true });
               }}
-              className={`min-h-[42px] rounded-full text-[14px] font-bold transition-colors ${
+              className={`min-h-[42px] rounded-[9px] text-[14px] font-bold transition-colors ${
                 mode === 'REGISTER'
                   ? 'bg-[#0F172A] text-[#FFFFFF] shadow-xs'
                   : 'text-[#475569] hover:text-[#0F172A]'
@@ -272,9 +272,9 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="clearday-btn-primary inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                className="clearday-btn-primary inline-flex h-12 w-full items-center justify-center rounded-[10px] px-6 text-[15px] font-medium"
               >
-                {submitting ? 'Memverifikasi...' : 'Masuk ke Portal'}
+                {submitting ? 'Memverifikasi' : 'Masuk ke Portal'}
               </button>
             </form>
           ) : (
@@ -418,9 +418,9 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="clearday-btn-primary inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-[15px] font-medium"
+                className="clearday-btn-primary inline-flex h-12 w-full items-center justify-center rounded-[10px] px-6 text-[15px] font-medium"
               >
-                {submitting ? 'Membuat Akun...' : 'Daftar & Buka Workspace UMKM'}
+                {submitting ? 'Membuat Akun' : 'Daftar & Buka Workspace UMKM'}
               </button>
             </form>
           )}
@@ -440,7 +440,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 Masuk Mode Cepat UMKM
               </h2>
               <p className="mt-1 text-[14px] text-[#475569]">
-                Pilih salah satu profil usaha contoh di bawah untuk langsung mencoba pembukuan, simulasi KUR, dan Asisten Siaga.
+                Pilih salah satu profil usaha contoh di bawah untuk langsung mencoba pembukuan, simulasi KUR, dan Asisten Siaga
               </p>
             </div>
           </div>
@@ -510,7 +510,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                             navigateTo('/masuk', { replace: true });
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#DCE4F0] bg-[#FFFFFF] px-3.5 text-[12px] font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB]/45 hover:bg-[#E8F1FF] hover:text-[#1249B8]"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] border border-[#DCE4F0] bg-[#FFFFFF] px-3.5 text-[12px] font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB]/45 hover:bg-[#E8F1FF] hover:text-[#1249B8]"
                         >
                           Isi Form
                         </button>
@@ -518,9 +518,9 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                           type="button"
                           disabled={Boolean(quickLoadingEmail)}
                           onClick={() => handleQuickDemoLogin(acc.email)}
-                          className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.97] disabled:opacity-50"
+                          className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-semibold text-[#FFFFFF] transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.98] disabled:opacity-50"
                         >
-                          {isBusy ? 'Membuka...' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
+                          {isBusy ? 'Membuka' : isCurrent ? 'Portal Aktif' : 'Buka Portal'}
                         </button>
                       </div>
                     </div>
@@ -528,7 +528,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                 })}
 
               <p className="pt-2 text-[12px] text-[#475569]">
-                Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form masuk yang tersedia.
+                Sudah memiliki akun terdaftar atau akses mitra resmi? Silakan masuk menggunakan email dan kata sandi melalui form masuk yang tersedia
               </p>
             </div>
           )}

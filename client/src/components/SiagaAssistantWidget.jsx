@@ -270,10 +270,10 @@ export default function SiagaAssistantWidget({
                 <p className="text-[13px] text-[#475569]">Memuat riwayat percakapan...</p>
               ) : messages.length === 0 ? (
                 <div className="rounded-[16px] bg-[#F4F7FC] p-3.5 text-[13px] leading-[1.55] text-[#0F172A]">
-                  <p className="font-semibold">Halo, saya Asisten Siaga.</p>
+                  <p className="font-semibold">Halo, saya Asisten Siaga</p>
                   <p className="mt-1 text-[#475569]">
                     Tanyakan rincian skor KUR, batas plafon aman, transaksi pribadi (prive), atau
-                    estimasi PPh Final 0,5% berdasarkan catatan kas usaha Anda.
+                    estimasi PPh Final 0,5% berdasarkan catatan kas usaha Anda
                   </p>
                 </div>
               ) : (
@@ -303,7 +303,7 @@ export default function SiagaAssistantWidget({
                                 key={`${msg.id}-${act.label}`}
                                 type="button"
                                 onClick={() => handleActionClick(act)}
-                                className="inline-flex min-h-[34px] items-center rounded-full border border-[#2563EB]/30 bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#1249B8] transition-colors hover:bg-[#E8F1FF]"
+                                className="inline-flex min-h-[34px] items-center rounded-[8px] border border-[#2563EB]/30 bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#1249B8] transition-colors hover:bg-[#E8F1FF]"
                               >
                                 {act.label}
                               </button>

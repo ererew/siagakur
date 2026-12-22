@@ -227,12 +227,12 @@ export default function QuickBookkeepingPanel({
             <button
               type="submit"
               disabled={parsing}
-              className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
+              className="clearday-btn-primary group inline-flex h-12 w-full shrink-0 items-center justify-between gap-4 rounded-[10px] pl-5 pr-2 text-[15px] font-medium sm:w-auto"
             >
-              <span>{parsing ? 'Menganalisis...' : 'Analisis Teks'}</span>
+              <span>{parsing ? 'Menganalisis' : 'Analisis Teks'}</span>
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#FFFFFF] text-[#1249B8]"
               >
                 {parsing ? <SpinnerGlyph /> : <ArrowGlyph />}
               </span>
@@ -252,7 +252,7 @@ export default function QuickBookkeepingPanel({
                 setParseError('');
                 handleParseSubmit(null, sample);
               }}
-              className="clearday-ease inline-flex min-h-[44px] items-center rounded-full bg-[#F4F7FC] px-4 py-2 text-left text-[13px] font-medium text-[#0F172A] transition-colors duration-150 hover:bg-[#FFFFFF] hover:ring-1 hover:ring-[#2563EB]/35 disabled:opacity-60"
+              className="clearday-ease inline-flex min-h-[42px] items-center rounded-[8px] border border-[#DCE4F0]/80 bg-[#F4F7FC] px-3.5 py-2 text-left text-[13px] font-medium text-[#0F172A] transition-colors duration-150 hover:border-[#2563EB]/35 hover:bg-[#FFFFFF] disabled:opacity-60"
             >
               {sample}
             </button>
@@ -401,12 +401,12 @@ export default function QuickBookkeepingPanel({
             <button
               type="submit"
               disabled={saving}
-              className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
+              className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-[10px] pl-5 pr-2 text-[15px] font-medium sm:w-auto"
             >
-              <span>{saving ? 'Menyimpan...' : 'Simpan ke Pembukuan'}</span>
+              <span>{saving ? 'Menyimpan' : 'Simpan ke Pembukuan'}</span>
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#FFFFFF] text-[#1249B8]"
               >
                 {saving ? <SpinnerGlyph /> : <ArrowGlyph />}
               </span>
@@ -415,7 +415,7 @@ export default function QuickBookkeepingPanel({
             <button
               type="button"
               onClick={() => setDraft(null)}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[#DCE4F0] bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F7FC]"
+              className="inline-flex h-12 items-center justify-center rounded-[10px] border border-[#DCE4F0] bg-[#FFFFFF] px-6 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F7FC]"
             >
               Batal
             </button>
@@ -436,7 +436,7 @@ export default function QuickBookkeepingPanel({
           <div
             role="group"
             aria-label="Filter riwayat transaksi"
-            className="flex flex-wrap gap-1.5 rounded-[20px] bg-[#F4F7FC] p-1.5 sm:inline-flex sm:rounded-full"
+            className="flex flex-wrap gap-1.5 rounded-[12px] bg-[#F4F7FC] p-1.5 sm:inline-flex"
           >
             {FILTERS.map((filter) => {
               const selected = activeFilter === filter.id;
@@ -446,7 +446,7 @@ export default function QuickBookkeepingPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[42px] items-center rounded-[8px] px-4 text-[13px] font-medium transition-colors duration-150 ${
                     selected
                       ? 'text-[#1249B8]'
                       : 'text-[#0F172A] hover:bg-[#FFFFFF]/70'
@@ -457,7 +457,7 @@ export default function QuickBookkeepingPanel({
                       layoutId="filter-active-pill"
                       aria-hidden="true"
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#E8F1FF]"
+                      className="absolute inset-0 rounded-[8px] bg-[#E8F1FF]"
                     />
                   )}
                   <span className="relative z-10">
@@ -522,7 +522,7 @@ export default function QuickBookkeepingPanel({
                         <button
                           type="button"
                           onClick={onJumpToReview}
-                          className="inline-flex min-h-[44px] items-center rounded-full bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#1D4ED8]"
+                          className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#0F172A] px-4 text-[13px] font-medium text-[#FFFFFF] hover:bg-[#1D4ED8]"
                         >
                           Tinjau Persetujuan
                         </button>
@@ -587,7 +587,7 @@ export default function QuickBookkeepingPanel({
                             <button
                               type="button"
                               onClick={onJumpToReview}
-                              className="inline-flex min-h-[44px] items-center rounded-full bg-[#0F172A] px-3.5 text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1D4ED8]"
+                              className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#0F172A] px-3.5 text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1D4ED8]"
                             >
                               Perlu Tinjau
                             </button>

@@ -600,8 +600,8 @@
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  border-radius: 9999px;
-  border: 1px solid #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
   background-color: #ffffff;
   color: #1249b8;
   font-family: var(--font-display);
@@ -616,8 +616,8 @@
 
 @media (min-width: 768px) {
   .nera-btn-hero-white {
-    height: 38px;
-    min-height: 38px;
+    height: 42px;
+    min-height: 42px;
   }
 }
 
@@ -627,7 +627,7 @@
 }
 
 .nera-btn-hero-white:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .nera-btn-outline-hero {
@@ -636,15 +636,15 @@
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  padding: 4px 5px 4px 18px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background-color: rgba(11, 19, 40, 0.14);
+  padding: 5px 8px 5px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background-color: rgba(11, 19, 40, 0.16);
   color: #ffffff;
   font-family: var(--font-display);
   font-weight: 500;
   line-height: 1.2;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   transition:
     transform 180ms var(--ease-standard),
     background-color 180ms var(--ease-standard),
@@ -658,7 +658,7 @@
 }
 
 .nera-btn-outline-hero:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .nera-btn-primary {
@@ -666,7 +666,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 9999px;
+  border-radius: 10px;
   border: 1px solid transparent;
   background-color: var(--nera-primary);
   color: var(--nera-on-primary);
@@ -687,7 +687,7 @@
 }
 
 .nera-btn-primary:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .nera-btn-dark {
@@ -779,7 +779,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border-radius: 9999px;
+  border-radius: 10px;
   background-color: #2563eb;
   color: #ffffff;
   font-family: var(--font-display);
@@ -797,16 +797,16 @@
 }
 
 .warm-cta-pill:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .warm-cta-pill-icon {
   display: inline-flex;
-  height: 28px;
-  width: 28px;
+  height: 26px;
+  width: 26px;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: 6px;
   background-color: #ffffff;
   color: #2563eb;
   transition: transform 200ms var(--ease-standard);
@@ -1137,6 +1137,45 @@
     0 1px 3px rgba(15, 23, 42, 0.06),
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(37, 99, 235, 0.09);
+}
+
+.siaga-liquid-glass-nav--compact {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(239, 246, 255, 0.72) 52%,
+    rgba(219, 234, 254, 0.8) 100%
+  );
+  backdrop-filter: blur(32px) saturate(220%) contrast(1.05);
+  -webkit-backdrop-filter: blur(32px) saturate(220%) contrast(1.05);
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.24),
+    0 8px 20px -6px rgba(37, 99, 235, 0.18),
+    0 0 0 1px rgba(37, 99, 235, 0.16),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2.5px rgba(37, 99, 235, 0.14);
+}
+
+.siaga-nav-link-clean {
+  position: relative;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    color 200ms var(--ease-standard),
+    opacity 200ms var(--ease-standard),
+    text-shadow 200ms var(--ease-standard);
+}
+
+.siaga-nav-link-clean:hover {
+  color: #2563eb;
+  text-shadow: 0 0 18px rgba(37, 99, 235, 0.18);
 }
 
 .siaga-liquid-glass-sheet {

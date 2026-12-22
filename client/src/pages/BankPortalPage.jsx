@@ -112,7 +112,7 @@ export default function BankPortalPage({ onNotify }) {
           </p>
           <AppLink
             to="/masuk"
-            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-medium"
           >
             Masuk Akun
           </AppLink>
@@ -137,13 +137,13 @@ export default function BankPortalPage({ onNotify }) {
             Verifikasi Pengajuan KUR Mitra Bank
           </h1>
           <p className="mt-1.5 max-w-2xl text-[15px] text-[#475569]">
-            Hanya menampilkan UMKM yang mengizinkan berbagi Dossier KUR; transaksi harian mentah tetap privat.
+            Hanya menampilkan UMKM yang mengizinkan berbagi Dossier KUR; transaksi harian mentah tetap privat
           </p>
         </div>
 
         <AppLink
           to="/pembina"
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] hover:bg-[#E8F1FF] hover:text-[#1249B8]"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] hover:bg-[#E8F1FF] hover:text-[#1249B8]"
         >
           Lihat Statistik Wilayah
         </AppLink>
@@ -258,7 +258,7 @@ export default function BankPortalPage({ onNotify }) {
                           <button
                             type="button"
                             onClick={() => openReviewModal(sub)}
-                            className="clearday-btn-primary inline-flex min-h-[40px] items-center rounded-full px-4 text-[13px] font-medium"
+                            className="clearday-btn-primary inline-flex min-h-[40px] items-center rounded-[10px] px-4 text-[13px] font-medium"
                           >
                             Review Berkas
                           </button>
@@ -312,7 +312,7 @@ export default function BankPortalPage({ onNotify }) {
                   type="button"
                   aria-label="Tutup dialog review bank"
                   onClick={() => setSelected(null)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#F4F7FC] text-[#0F172A]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] bg-[#F4F7FC] text-[#0F172A]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
                     <path d="M4 4l8 8M12 4l-8 8" />
@@ -443,16 +443,16 @@ export default function BankPortalPage({ onNotify }) {
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A]"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={savingReview}
-                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-full px-6 text-[14px] font-medium"
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[14px] font-medium"
                   >
-                    {savingReview ? 'Menyimpan...' : 'Simpan Keputusan Verifikasi'}
+                    {savingReview ? 'Menyimpan' : 'Simpan Keputusan Verifikasi'}
                   </button>
                 </div>
               </form>

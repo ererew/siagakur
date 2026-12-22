@@ -484,12 +484,12 @@ export default function BankDossierCard({
                   <button
                     type="button"
                     onClick={handlePrintDossier}
-                    className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-full pl-6 pr-2 text-[15px] font-medium sm:w-auto"
+                    className="clearday-btn-primary group inline-flex h-12 w-full items-center justify-between gap-4 rounded-[10px] pl-5 pr-2 text-[15px] font-medium sm:w-auto"
                   >
                     <span>Cetak / Simpan PDF</span>
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#FFFFFF] text-[#1249B8]"
                     >
                       <svg
                         viewBox="0 0 20 20"

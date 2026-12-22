@@ -281,7 +281,7 @@ export default function KurSimulationPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChangeSimulation(simPlafon, tenor)}
-                  className={`clearday-ease relative inline-flex min-h-[44px] items-center justify-center rounded-full px-2 text-[13px] font-semibold transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[42px] items-center justify-center rounded-[9px] px-2 text-[13px] font-semibold transition-colors duration-150 ${
                     selected
                       ? 'text-[#1249B8]'
                       : 'text-[#475569] hover:text-[#0F172A]'
@@ -292,7 +292,7 @@ export default function KurSimulationPanel({
                       layoutId="tenor-active-pill"
                       aria-hidden="true"
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#E8F1FF] ring-1 ring-[#2563EB]/35"
+                      className="absolute inset-0 rounded-[9px] bg-[#E8F1FF] ring-1 ring-[#2563EB]/35"
                     />
                   )}
                   <span className="relative z-10">{tenor} Bulan</span>
