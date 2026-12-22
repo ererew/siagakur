@@ -3,6 +3,7 @@ import { getPublicStats, parseTransaction } from '../api/client.js';
 import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
 import LottieFeatureAccent from '../components/LottieFeatureAccent.jsx';
 import ScrollFadeUp from '../components/ScrollFadeUp.jsx';
+import SiagaLogo from '../components/SiagaLogo.jsx';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink } from '../lib/router.js';
 import {
@@ -163,24 +164,13 @@ const SEGMENT_CONTENT = {
 };
 
 function SiagaMascotBadge({ size = 'sm' }) {
-  const dim = size === 'lg' ? 'h-16 w-16 rounded-[18px]' : 'h-6 w-6 rounded-full';
+  const dim = size === 'lg' ? 'h-16 w-16 rounded-[18px] p-2.5' : 'h-6 w-6 rounded-full p-1';
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#1D4ED8] text-[#FFFFFF] shadow-sm ${dim}`}
+      className={`inline-flex shrink-0 items-center justify-center bg-[#FFFFFF] shadow-sm ${dim}`}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={size === 'lg' ? 'h-8 w-8' : 'h-3.5 w-3.5'}
-      >
-        <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-        <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
-      </svg>
+      <SiagaLogo variant="light" className="h-full w-full" />
     </span>
   );
 }

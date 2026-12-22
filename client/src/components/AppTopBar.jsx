@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink, navigateTo } from '../lib/router.js';
 import { ROLE_META } from '../utils/formatters.js';
+import SiagaLogo from './SiagaLogo.jsx';
 
 function getNavItemsForRole(user) {
   if (!user) {
@@ -75,6 +76,8 @@ export default function AppTopBar({ pathname, hash }) {
   const closeBtnRef = useRef(null);
   const accountWrapRef = useRef(null);
   const accountBtnRef = useRef(null);
+  const navPillRef = useRef(null);
+  const navRafRef = useRef(0);
 
   const { scrollYProgress } = useScroll();
   const scrollRailScale = useSpring(scrollYProgress, {
@@ -169,213 +172,243 @@ export default function AppTopBar({ pathname, hash }) {
     navigateTo('/');
   }
 
+  function handleNavPointerMove(event) {
+    if (event.pointerType === 'touch') return;
+    const pillEl = navPillRef.current;
+    if (!pillEl) return;
+    const rect = pillEl.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+    cancelAnimationFrame(navRafRef.current);
+    navRafRef.current = requestAnimationFrame(() => {
+      pillEl.style.setProperty('--nav-x', `${xPct.toFixed(1)}%`);
+      pillEl.style.setProperty('--nav-glow-opacity', '1');
+    });
+  }
+
+  function handleNavPointerLeave() {
+    cancelAnimationFrame(navRafRef.current);
+    navPillRef.current?.style.setProperty('--nav-glow-opacity', '0');
+  }
+
+  useEffect(() => () => cancelAnimationFrame(navRafRef.current), []);
+
   return (
-    <header className="siaga-glossy-nav no-print sticky top-0 z-40 w-full transition-shadow duration-200">
+    <header className="no-print pointer-events-none sticky top-0 z-40 w-full px-3 pb-1.5 pt-3 sm:px-5 md:px-8">
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollRailScale }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[#2563EB]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#1249B8]"
       />
 
       <a
         href="#main-workspace"
-        className="clearday-float-shadow sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#FFFFFF] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0F172A]"
+        className="clearday-float-shadow pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#FFFFFF] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0F172A]"
       >
         Langsung ke konten utama
       </a>
 
       <div
-        className={`w-full transition-shadow duration-200 ${
-          isScrolled ? 'shadow-[0_1px_0_0_rgba(22,19,41,0.06),0_10px_28px_-18px_rgba(15,23,42,0.14)]' : 'shadow-[0_1px_0_0_rgba(22,19,41,0.05)]'
+        ref={navPillRef}
+        onPointerMove={handleNavPointerMove}
+        onPointerLeave={handleNavPointerLeave}
+        className={`siaga-liquid-glass-nav pointer-events-auto relative mx-auto flex items-center justify-between rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isScrolled
+            ? 'siaga-liquid-glass-nav--scrolled h-[58px] max-w-[1160px] px-3 sm:px-4 md:h-[62px] md:px-5'
+            : 'h-[62px] max-w-[1264px] px-3.5 sm:px-5 md:h-[66px] md:px-6'
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1312px] items-center justify-between px-4 sm:px-6 md:h-[72px] md:px-8">
-          <AppLink
-            to={user ? defaultHomeForRole(user.role) : '/'}
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2"
-          >
-            <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 shrink-0 rounded-full" />
-            <span
-              className="text-[21px] font-bold tracking-[-0.03em] text-[#0F172A] md:text-[23px]"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              SiagaKur
-            </span>
-            {roleMeta && (
-              <span
-                className={`hidden h-6 items-center rounded-full px-2.5 text-[12px] font-medium sm:inline-flex ${roleMeta.badgeClass}`}
-              >
-                {roleMeta.shortLabel}
-              </span>
-            )}
-          </AppLink>
+        <span aria-hidden="true" className="siaga-liquid-glass-specular" />
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => {
-              const active = isLinkActive(item.to, pathname, hash, activeLandingSection);
-              return (
-                <AppLink
-                  key={item.to}
-                  to={item.to}
-                  aria-current={active ? 'page' : undefined}
-                  className={`clearday-ease relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] leading-[1.5] font-normal transition-all duration-200 hover:scale-[1.06] motion-reduce:hover:scale-100 ${
-                    active ? 'text-[#1249B8]' : 'text-[#0F172A] hover:text-[#2563EB]'
+        <AppLink
+          to={user ? defaultHomeForRole(user.role) : '/'}
+          className="relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full pr-1.5 transition-transform duration-200 hover:scale-[1.02] motion-reduce:hover:scale-100 sm:gap-2.5"
+        >
+          <SiagaLogo className="h-8 w-8 sm:h-9 sm:w-9" />
+          <span
+            className="text-[20px] font-bold tracking-[-0.03em] text-[#0F172A] md:text-[22px]"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            SiagaKur
+          </span>
+          {roleMeta && (
+            <span
+              className={`hidden h-6 items-center rounded-full px-2.5 text-[11.5px] font-semibold sm:inline-flex ${roleMeta.badgeClass}`}
+            >
+              {roleMeta.shortLabel}
+            </span>
+          )}
+        </AppLink>
+
+        <nav
+          aria-label="Navigasi utama"
+          className="siaga-liquid-nav-track relative z-10 hidden items-center gap-0.5 rounded-full p-1 lg:flex"
+        >
+          {navItems.map((item) => {
+            const active = isLinkActive(item.to, pathname, hash, activeLandingSection);
+            return (
+              <AppLink
+                key={item.to}
+                to={item.to}
+                aria-current={active ? 'page' : undefined}
+                className={`clearday-ease relative inline-flex min-h-[40px] items-center rounded-full px-3.5 text-[13.5px] leading-[1.4] transition-colors duration-200 xl:px-4 xl:text-[14px] ${
+                  active
+                    ? 'font-semibold text-[#1249B8]'
+                    : 'font-medium text-[#1E293B] hover:text-[#2563EB]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="app-topbar-active"
+                    aria-hidden="true"
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="siaga-liquid-pill-active absolute inset-0 rounded-full"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </AppLink>
+            );
+          })}
+        </nav>
+
+        <div className="relative z-10 hidden items-center gap-2 lg:flex">
+          {!user ? (
+            <>
+              <AppLink
+                to="/masuk"
+                className="siaga-glossy-pill inline-flex min-h-[42px] items-center justify-center rounded-full px-4.5 text-[13.5px] font-semibold text-[#1249B8] transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/45 active:scale-[0.97] xl:px-5 xl:text-[14px]"
+              >
+                Masuk Akun
+              </AppLink>
+              <AppLink
+                to="/daftar"
+                className="warm-cta-pill siaga-glossy-btn min-h-[42px] py-1.5 pl-4.5 pr-1.5 text-[13.5px] xl:pl-5 xl:text-[14px]"
+              >
+                <span>Daftar UMKM</span>
+                <span aria-hidden="true" className="warm-cta-pill-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                    <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+                  </svg>
+                </span>
+              </AppLink>
+            </>
+          ) : (
+            <div ref={accountWrapRef} className="relative">
+              <button
+                ref={accountBtnRef}
+                type="button"
+                aria-expanded={accountOpen}
+                aria-haspopup="menu"
+                onClick={() => setAccountOpen((prev) => !prev)}
+                className="clearday-ease inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#FFFFFF]/85 bg-[#FFFFFF]/75 py-1 pl-1.5 pr-3 text-[13.5px] font-semibold text-[#0F172A] shadow-[0_6px_16px_-10px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md transition-all hover:bg-[#FFFFFF]/95"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#0F172A] text-[12px] font-bold text-[#FFFFFF]"
+                >
+                  {userInitial}
+                </span>
+                <span className="max-w-[140px] truncate">
+                  {user.organization_name || user.full_name}
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`h-3.5 w-3.5 text-[#475569] transition-transform ${
+                    accountOpen ? 'rotate-180' : ''
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="app-topbar-active"
-                      aria-hidden="true"
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="siaga-glossy-pill absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </AppLink>
-              );
-            })}
-          </nav>
+                  <path d="M4 6.5l4 4 4-4" />
+                </svg>
+              </button>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
-            {!user ? (
-              <>
-                <AppLink
-                  to="/masuk"
-                  className="siaga-glossy-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-[14px] font-semibold text-[#1249B8] transition-all hover:-translate-y-0.5 hover:border-[#2563EB]/45 active:scale-[0.97]"
-                >
-                  Masuk Akun
-                </AppLink>
-                <AppLink
-                  to="/daftar"
-                  className="warm-cta-pill siaga-glossy-btn min-h-[44px] py-1.5 pl-5 pr-2 text-[14px]"
-                >
-                  <span>Daftar UMKM</span>
-                  <span aria-hidden="true" className="warm-cta-pill-icon">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-                      <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
-                    </svg>
-                  </span>
-                </AppLink>
-              </>
-            ) : (
-              <div ref={accountWrapRef} className="relative">
-                <button
-                  ref={accountBtnRef}
-                  type="button"
-                  aria-expanded={accountOpen}
-                  aria-haspopup="menu"
-                  onClick={() => setAccountOpen((prev) => !prev)}
-                  className="clearday-ease inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#DCE4F0] bg-[#FFFFFF] py-1 pl-1.5 pr-3.5 text-[14px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F7FC]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F172A] text-[13px] font-bold text-[#FFFFFF]"
+              <AnimatePresence>
+                {accountOpen && (
+                  <motion.div
+                    role="menu"
+                    aria-label="Menu akun pengguna"
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.18 }}
+                    className="siaga-glossy-card clearday-float-shadow absolute right-0 mt-2.5 w-72 rounded-[22px] p-3"
                   >
-                    {userInitial}
-                  </span>
-                  <span className="max-w-[150px] truncate">
-                    {user.organization_name || user.full_name}
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`h-3.5 w-3.5 text-[#475569] transition-transform ${
-                      accountOpen ? 'rotate-180' : ''
-                    }`}
-                  >
-                    <path d="M4 6.5l4 4 4-4" />
-                  </svg>
-                </button>
+                    <div className="border-b border-[#DCE4F0] px-3 pb-3 pt-1">
+                      <p className="truncate text-[14px] font-bold text-[#0F172A]">
+                        {user.organization_name || user.full_name}
+                      </p>
+                      <p className="truncate text-[12px] text-[#475569]">{user.email}</p>
+                      {roleMeta && (
+                        <span
+                          className={`mt-2 inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${roleMeta.badgeClass}`}
+                        >
+                          {roleMeta.label}
+                        </span>
+                      )}
+                    </div>
 
-                <AnimatePresence>
-                  {accountOpen && (
-                    <motion.div
-                      role="menu"
-                      aria-label="Menu akun pengguna"
-                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                      transition={{ duration: 0.18 }}
-                      className="siaga-glossy-card clearday-float-shadow absolute right-0 mt-2 w-72 rounded-[20px] p-3"
-                    >
-                      <div className="border-b border-[#DCE4F0] px-3 pb-3 pt-1">
-                        <p className="truncate text-[14px] font-bold text-[#0F172A]">
-                          {user.organization_name || user.full_name}
-                        </p>
-                        <p className="truncate text-[12px] text-[#475569]">{user.email}</p>
-                        {roleMeta && (
-                          <span
-                            className={`mt-2 inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${roleMeta.badgeClass}`}
-                          >
-                            {roleMeta.label}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-2 space-y-1">
+                    <div className="mt-2 space-y-1">
+                      <AppLink
+                        role="menuitem"
+                        to="/"
+                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#0F172A] hover:bg-[#F4F7FC]"
+                      >
+                        Beranda &amp; Cara Kerja
+                      </AppLink>
+                      {user.role === 'UMKM_OWNER' && (
                         <AppLink
                           role="menuitem"
-                          to="/"
-                          className="flex min-h-[44px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#0F172A] hover:bg-[#F4F7FC]"
+                          to="/workspace/profil"
+                          className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#0F172A] hover:bg-[#F4F7FC]"
                         >
-                          Beranda &amp; Cara Kerja
+                          Profil Usaha &amp; Izin Bank
                         </AppLink>
-                        {user.role === 'UMKM_OWNER' && (
-                          <AppLink
-                            role="menuitem"
-                            to="/workspace/profil"
-                            className="flex min-h-[44px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#0F172A] hover:bg-[#F4F7FC]"
-                          >
-                            Profil Usaha &amp; Izin Bank
-                          </AppLink>
-                        )}
-                        <AppLink
-                          role="menuitem"
-                          to="/masuk"
-                          className="flex min-h-[44px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#1249B8] hover:bg-[#E8F1FF]"
-                        >
-                          Ganti Akun
-                        </AppLink>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={handleLogout}
-                          className="flex min-h-[44px] w-full items-center rounded-[8px] px-3 text-left text-[14px] font-medium text-[#C5221F] hover:bg-[#FDE7E5]"
-                        >
-                          Keluar Akun
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )}
-          </div>
-
-          <button
-            ref={menuBtnRef}
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="siagakur-mobile-menu"
-            onClick={() => setMenuOpen(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0F172A] pl-2 pr-4 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#1D4ED8] lg:hidden"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0F172A]"
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
-                <path d="M3.5 5.5h11M3.5 9h11M3.5 12.5h11" />
-              </svg>
-            </span>
-            <span>Menu</span>
-          </button>
+                      )}
+                      <AppLink
+                        role="menuitem"
+                        to="/masuk"
+                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#1249B8] hover:bg-[#E8F1FF]"
+                      >
+                        Ganti Akun
+                      </AppLink>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="flex min-h-[44px] w-full items-center rounded-[10px] px-3 text-left text-[14px] font-medium text-[#C5221F] hover:bg-[#FDE7E5]"
+                      >
+                        Keluar Akun
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
+
+        <button
+          ref={menuBtnRef}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="siagakur-mobile-menu"
+          onClick={() => setMenuOpen(true)}
+          className="siaga-glossy-btn relative z-10 inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-3.5 text-[13.5px] font-semibold text-[#FFFFFF] transition-transform active:scale-[0.97] lg:hidden"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1249B8]"
+          >
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-4 w-4">
+              <path d="M3.5 5.5h11M3.5 9h11M3.5 12.5h11" />
+            </svg>
+          </span>
+          <span>Menu</span>
+        </button>
       </div>
 
       <AnimatePresence>
@@ -389,12 +422,12 @@ export default function AppTopBar({ pathname, hash }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#FFFFFF] px-5 pb-8 pt-4 lg:hidden"
+            className="siaga-liquid-glass-sheet pointer-events-auto fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto px-5 pb-8 pt-4 lg:hidden"
           >
             <div>
               <div className="flex h-[60px] items-center justify-between">
                 <div className="inline-flex items-center gap-2.5">
-                  <span aria-hidden="true" className="clearday-ring-mark inline-block h-6 w-6 rounded-full" />
+                  <SiagaLogo className="h-8 w-8" />
                   <span
                     className="text-[21px] font-bold tracking-[-0.03em] text-[#0F172A]"
                     style={{ fontFamily: 'var(--font-display)' }}
@@ -410,10 +443,10 @@ export default function AppTopBar({ pathname, hash }) {
                     setMenuOpen(false);
                     menuBtnRef.current?.focus();
                   }}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#F4F7FC] px-4 text-[14px] font-medium text-[#0F172A]"
+                  className="siaga-glossy-pill inline-flex h-11 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-[#1249B8]"
                 >
                   <span>Tutup</span>
-                  <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
+                  <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-4 w-4">
                     <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
                   </svg>
                 </button>

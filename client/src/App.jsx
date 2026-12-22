@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AppTopBar from './components/AppTopBar.jsx';
+import SiagaLogo from './components/SiagaLogo.jsx';
 import { AuthProvider, defaultHomeForRole, useAuth } from './context/AuthContext.jsx';
 import { AppLink, useRouter } from './lib/router.js';
 import AdminPortalPage from './pages/AdminPortalPage.jsx';
@@ -110,7 +111,7 @@ function AppShell() {
           <div className="grid grid-cols-1 gap-10 border-b border-[#F8FAFC]/10 pb-8 md:grid-cols-12 md:items-start">
             <div className="md:col-span-6">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="clearday-ring-mark inline-block h-7 w-7 shrink-0 rounded-full" />
+                <SiagaLogo variant="dark" className="h-9 w-9" />
                 <span
                   className="text-[24px] font-bold tracking-[-0.03em] text-[#F8FAFC]"
                   style={{ fontFamily: 'var(--font-display)' }}
