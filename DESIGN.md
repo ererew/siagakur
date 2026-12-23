@@ -25,13 +25,14 @@ Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan ars
 | `warning` | `#92400E` / `#FEF3C7` | Status perlu revisi / perlu tinjauan |
 | `error` | `#B91C1C` / `#FEE2E2` | Status prive / peringatan / ditolak |
 
-## 3. Aturan Tipografi (Radley + JetBrains Mono)
+## 3. Aturan Tipografi (The Seasons / Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono)
 
 ### Hierarki Font & Token CSS
 | Peran | Font Utama (Google Fonts) | Tumpukan Cadangan (*Fallback Stack*) | Token CSS | Penggunaan & Karakteristik |
 |---|---|---|---|---|
-| **Tampilan & Prosa Utama** | **Radley** (`400`, `400i`) | `'Radley', Georgia, serif` | `--font-display`, `--font-secondary`, `--font-sans` | Seluruh judul Hero (`.nera-display-xl`), judul section, judul halaman portal, tombol, navigasi, dan teks isi. Serif editorial modern yang bersih, hangat, dan berwibawa tanpa paksaan huruf kapital semua. |
-| **Monospace / Kode** | **JetBrains Mono** (`400;500;600;700`) | `'JetBrains Mono', 'Courier New', monospace` | `--font-mono` | Elemen `code`, `pre`, pill rute RBAC (`/workspace`, `/pembina`, `/bank`, `/admin`), path log error, dan detail teknis. Lebar tetap dengan x-height tinggi. |
+| **Display & Judul** | **The Seasons** -> **Cormorant Garamond** (`500;600;700`, italic) | `'The Seasons', 'Cormorant Garamond', Georgia, serif` | `--font-display`, `--font-secondary` | Judul Hero (`.nera-display-xl`), judul section, judul halaman portal, dan judul kartu. Karakter serif editorial berkontras tinggi & ramping ala *The Seasons* (otomatis memakai *The Seasons* bila terpasang, dan **Cormorant Garamond** secara instan di semua browser web). |
+| **Teks Isi & UI** | **Plus Jakarta Sans** (`400;500;600;700`) | `'Plus Jakarta Sans', 'Helvetica Neue', sans-serif` | `--font-sans`, `--font-caption` | Paragraf isi, formulir, tabel, tombol, dan angka finansial (`tabular-nums`) agar super bersih dan nyaman dibaca di desktop maupun HP. |
+| **Monospace / Kode** | **JetBrains Mono** (`400;500;600;700`) | `'JetBrains Mono', 'Courier New', monospace` | `--font-mono` | Elemen `code`, `pre`, pill rute RBAC (`/workspace`, `/pembina`, `/bank`, `/admin`), path log error, dan detail teknis. |
 
 ### Skala Terukur
 | Kelas | Font | Ukuran (Mobile -> Desktop) | Weight | Line Height | Letter Spacing | Penggunaan |
