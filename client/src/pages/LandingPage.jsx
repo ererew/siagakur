@@ -15,9 +15,21 @@ import {
 } from '../utils/formatters.js';
 
 const LIVE_SAMPLES = [
-  'Terima pelunasan katering rapat 140 box 4.2jt',
-  'Ambil kas toko 250rb buat pulsa pribadi',
-  'Kulakan beras dan minyak goreng kemasan 3.6jt',
+  {
+    text: 'Terima pelunasan katering rapat 140 box 4.2jt',
+    tag: 'Pemasukan',
+    tagClass: 'bg-[#E6F6EF] text-[#0F6B4A]',
+  },
+  {
+    text: 'Ambil kas toko 250rb buat pulsa pribadi',
+    tag: 'Prive',
+    tagClass: 'bg-[#FEE2E2] text-[#B91C1C]',
+  },
+  {
+    text: 'Kulakan beras dan minyak goreng kemasan 3.6jt',
+    tag: 'Beban',
+    tagClass: 'bg-[#E4EEF8] text-[#1E3E72]',
+  },
 ];
 
 const INITIAL_PREVIEW_RESULT = {
@@ -218,7 +230,7 @@ export default function LandingPage() {
   const [statsLoading, setStatsLoading] = useState(true);
   const [statsError, setStatsError] = useState('');
 
-  const [sampleText, setSampleText] = useState(LIVE_SAMPLES[0]);
+  const [sampleText, setSampleText] = useState(LIVE_SAMPLES[0].text);
   const [parsing, setParsing] = useState(false);
   const [parseResult, setParseResult] = useState(INITIAL_PREVIEW_RESULT);
   const [parseErr, setParseErr] = useState('');
@@ -443,33 +455,50 @@ export default function LandingPage() {
                         value={sampleText}
                         onChange={(e) => setSampleText(e.target.value)}
                         placeholder="Contoh: Jual katering 1.2jt"
-                        className="h-11 w-full min-w-0 flex-1 rounded-[10px] border border-[#CFDEEE] bg-[#EEF4FB] px-3.5 text-[16px] text-[#102341] placeholder:text-[#4F6482] focus:border-[#1E3E72] focus:bg-[#EEF4FB]"
+                        className="h-11 w-full min-w-0 flex-1 rounded-[10px] border border-[#CFDEEE] bg-[#EEF4FB] px-3.5 text-[14px] font-medium text-[#102341] placeholder:text-[#6C809C] focus:border-[#1E3E72] focus:bg-[#FFFFFF]"
                       />
                       <button
                         type="submit"
                         disabled={parsing}
-                        className="clearday-btn-primary inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] px-5 text-[14px] font-bold"
+                        className="clearday-btn-primary inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] px-5 text-[14px] font-semibold"
                       >
                         {parsing ? 'Membaca' : 'Analisis'}
                       </button>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {LIVE_SAMPLES.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        disabled={parsing}
-                        onClick={() => {
-                          setSampleText(item);
-                          handleTestParse(null, item);
-                        }}
-                        className="inline-flex min-h-[38px] items-center rounded-[8px] border border-[#CFDEEE] bg-[#EEF4FB]/85 px-3 py-1.5 text-left text-[12px] font-medium text-[#102341] transition-colors hover:border-[#9FB1C8]/55 hover:bg-[#DCE5F0] hover:text-[#102341] disabled:opacity-60"
-                      >
-                        {item}
-                      </button>
-                    ))}
+                  <div className="space-y-1.5">
+                    <p className="text-[12px] font-medium text-[#4F6482]">
+                      Atau pilih contoh cepat
+                    </p>
+                    <div className="grid grid-cols-1 gap-2">
+                      {LIVE_SAMPLES.map((item) => {
+                        const isSelected = sampleText.trim() === item.text;
+                        return (
+                          <button
+                            key={item.text}
+                            type="button"
+                            disabled={parsing}
+                            onClick={() => {
+                              setSampleText(item.text);
+                              handleTestParse(null, item.text);
+                            }}
+                            className={`flex min-h-[42px] w-full items-center justify-between gap-3 rounded-[10px] border px-3.5 py-2 text-left text-[13px] font-medium leading-snug transition-[background-color,border-color,box-shadow] duration-200 disabled:opacity-60 ${
+                              isSelected
+                                ? 'border-[#1E3E72] bg-[#E4EEF8] text-[#102341] shadow-[0_2px_8px_-4px_rgba(30,62,114,0.2)]'
+                                : 'border-[#CFDEEE] bg-[#F7FAFE] text-[#102341] hover:border-[#9FB1C8] hover:bg-[#E4EEF8]/80'
+                            }`}
+                          >
+                            <span className="min-w-0 flex-1 truncate">{item.text}</span>
+                            <span
+                              className={`inline-flex h-5 shrink-0 items-center rounded-md px-2 text-[11px] font-semibold ${item.tagClass}`}
+                            >
+                              {item.tag}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </form>
 

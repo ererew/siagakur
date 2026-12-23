@@ -114,15 +114,20 @@ export default function AppTopBar({ pathname, hash }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const scrolledNow = window.scrollY > 84;
-      setIsScrolled(scrolledNow);
-      if (!scrolledNow) {
-        setIsExpandedOnScroll(false);
-      }
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        // Hysteresis dead-zone (56px..116px) prevents mid-scroll scatter/flicker
+        if (!prev && y > 116) return true;
+        if (prev && y < 56) {
+          setIsExpandedOnScroll(false);
+          return false;
+        }
+        return prev;
+      });
       if (pathname !== '/') return;
       const caraKerjaEl = document.getElementById('cara-kerja');
       const fiturEl = document.getElementById('fitur');
-      const offset = window.scrollY + 140;
+      const offset = y + 140;
       if (caraKerjaEl && offset >= caraKerjaEl.offsetTop) {
         setActiveLandingSection('cara-kerja');
       } else if (fiturEl && offset >= fiturEl.offsetTop) {
@@ -242,11 +247,7 @@ export default function AppTopBar({ pathname, hash }) {
 
       <motion.div
         ref={navPillRef}
-        layout={!prefersReduced}
         style={prefersReduced ? undefined : { y: parallaxY }}
-        transition={{
-          layout: { type: 'spring', stiffness: 320, damping: 30, mass: 0.85 },
-        }}
         onPointerMove={handleNavPointerMove}
         onMouseEnter={() => {
           if (isScrolled) setIsExpandedOnScroll(true);
@@ -255,9 +256,9 @@ export default function AppTopBar({ pathname, hash }) {
         onFocus={() => {
           if (isScrolled) setIsExpandedOnScroll(true);
         }}
-        className={`siaga-liquid-glass-nav pointer-events-auto relative mx-auto flex items-center rounded-full ${
+        className={`siaga-liquid-glass-nav pointer-events-auto relative mx-auto flex items-center rounded-full transition-[max-width,height,padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isCollapsed
-            ? 'siaga-liquid-glass-nav--compact h-[54px] w-fit justify-center px-3'
+            ? 'siaga-liquid-glass-nav--compact h-[56px] w-full max-w-[56px] justify-center overflow-hidden px-0'
             : isScrolled
               ? 'siaga-liquid-glass-nav--scrolled h-[60px] w-full max-w-[1220px] justify-between px-4 sm:px-5 md:h-[64px] md:px-6'
               : 'h-[62px] w-full max-w-[1264px] justify-between px-4 sm:px-5 md:h-[66px] md:px-6'
@@ -270,9 +271,9 @@ export default function AppTopBar({ pathname, hash }) {
             type="button"
             onClick={handleCompactActivate}
             aria-label="Buka navigasi SiagaKur"
-            className="relative z-10 inline-flex h-[44px] items-center justify-center rounded-full px-1.5 transition-transform duration-200 hover:scale-[1.06] active:scale-[0.96] motion-reduce:hover:scale-100"
+            className="relative z-10 inline-flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:scale-[1.06] active:scale-[0.96] motion-reduce:hover:scale-100"
           >
-            <SiagaLogo className="h-8 w-8" />
+            <SiagaLogo className="h-8 w-8 shrink-0" />
           </button>
         ) : (
           <>
