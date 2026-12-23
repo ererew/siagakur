@@ -1,16 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
-
 export default function LottieFeatureAccent({
   className = 'h-[46px] w-[74px]',
 }) {
-  const prefersReduced = useReducedMotion();
-
-  const bars = [
-    { x: 10, baseY: 36, minH: 10, maxH: 15, fill: '#9FB1C8', delay: 0 },
-    { x: 22, baseY: 36, minH: 16, maxH: 22, fill: '#5674A3', delay: 0.25 },
-    { x: 34, baseY: 36, minH: 22, maxH: 28, fill: '#1E3E72', delay: 0.5 },
-  ];
-
   return (
     <div
       aria-hidden="true"
@@ -22,7 +12,6 @@ export default function LottieFeatureAccent({
         xmlns="http://www.w3.org/2000/svg"
         className="h-full w-full"
       >
-        {/* Subtle baseline */}
         <line
           x1="8"
           y1="37.5"
@@ -33,43 +22,38 @@ export default function LottieFeatureAccent({
           strokeLinecap="round"
         />
 
-        {/* Rising Ocean & Silver cashflow bars */}
-        {bars.map((bar) => (
-          <motion.rect
-            key={bar.x}
-            x={bar.x}
-            width="8"
-            rx="2.5"
-            fill={bar.fill}
-            initial={{ y: bar.baseY - bar.maxH, height: bar.maxH }}
-            animate={
-              prefersReduced
-                ? { y: bar.baseY - bar.maxH, height: bar.maxH }
-                : {
-                    y: [
-                      bar.baseY - bar.minH,
-                      bar.baseY - bar.maxH,
-                      bar.baseY - bar.minH,
-                    ],
-                    height: [bar.minH, bar.maxH, bar.minH],
-                  }
-            }
-            transition={{
-              duration: 2.8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: bar.delay,
-            }}
-          />
-        ))}
+        <rect
+          x="10"
+          y="21"
+          width="8"
+          height="15"
+          rx="2.5"
+          fill="#9FB1C8"
+          className="siaga-bar-pulse"
+          style={{ transformOrigin: '14px 36px', animationDelay: '0s' }}
+        />
+        <rect
+          x="22"
+          y="14"
+          width="8"
+          height="22"
+          rx="2.5"
+          fill="#5674A3"
+          className="siaga-bar-pulse"
+          style={{ transformOrigin: '26px 36px', animationDelay: '0.28s' }}
+        />
+        <rect
+          x="34"
+          y="8"
+          width="8"
+          height="28"
+          rx="2.5"
+          fill="#1E3E72"
+          className="siaga-bar-pulse"
+          style={{ transformOrigin: '38px 36px', animationDelay: '0.56s' }}
+        />
 
-        {/* Verified green checkmark badge */}
-        <motion.g
-          initial={{ scale: 1 }}
-          animate={prefersReduced ? { scale: 1 } : { scale: [0.95, 1.05, 0.95] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '56px 20px' }}
-        >
+        <g className="siaga-check-pulse" style={{ transformOrigin: '56px 20px' }}>
           <circle cx="56" cy="20" r="10.5" fill="#E6F6EF" stroke="#A7DFC7" strokeWidth="1.25" />
           <path
             d="M51.8 20.2L54.7 23L60.4 17.3"
@@ -78,7 +62,7 @@ export default function LottieFeatureAccent({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-        </motion.g>
+        </g>
       </svg>
     </div>
   );

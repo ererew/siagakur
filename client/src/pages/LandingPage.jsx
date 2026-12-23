@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { getPublicStats, parseTransaction } from '../api/client.js';
 import InteractiveTiltCard from '../components/InteractiveTiltCard.jsx';
 import LottieFeatureAccent from '../components/LottieFeatureAccent.jsx';
@@ -217,14 +216,6 @@ function DiagonalArrowIcon({ className = 'h-4 w-4' }) {
 
 export default function LandingPage() {
   const { user } = useAuth();
-  const prefersReduced = useReducedMotion();
-  const heroRef = useRef(null);
-  const { scrollYProgress: heroScrollProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroCopyY = useTransform(heroScrollProgress, [0, 1], [0, -18]);
-  const heroCardY = useTransform(heroScrollProgress, [0, 1], [0, 22]);
 
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
@@ -264,7 +255,7 @@ export default function LandingPage() {
         : (id) => window.clearTimeout(id);
 
     const idleId = scheduleIdle(() => {
-      parseTransaction(LIVE_SAMPLES[0])
+      parseTransaction(LIVE_SAMPLES[0].text)
         .then((res) => {
           if (active && res?.parsed) {
             setParseResult(res.parsed);
@@ -310,42 +301,25 @@ export default function LandingPage() {
     <main id="main-workspace" className="bg-[#EEF4FB] text-[#102341]">
       {/* Band 1: Midnight Navy Canvas + Layered Hero Container */}
       <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-6 sm:px-6 md:pt-8 lg:px-8">
-        <section ref={heroRef} className="nera-hero-surface p-6 sm:p-10 lg:p-14">
+        <section className="nera-hero-surface p-6 sm:p-10 lg:p-14">
           <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <motion.div
-              style={prefersReduced ? undefined : { y: heroCopyY }}
-              className="min-w-0 lg:col-span-7"
-            >
+            <div className="min-w-0 lg:col-span-7">
               <div className="nera-eyebrow-badge inline-flex items-center gap-2 pl-1.5 pr-3 text-[13px] font-medium text-[#E6EDF5]">
                 <SiagaMascotBadge size="sm" />
                 <span>Pendamping Pembukuan &amp; Kesiapan KUR UMKM</span>
               </div>
 
               <h1 className="nera-display-xl mt-6 text-[#FFFFFF]">
-                <span className="block overflow-hidden pb-1">
-                  <span className="clearday-hero-rise" style={{ animationDelay: '60ms' }}>
-                    Kas UMKM Rapi,
-                  </span>
-                </span>
-                <span className="block overflow-hidden pb-1.5">
-                  <span className="clearday-hero-rise text-[#C8D4E3]" style={{ animationDelay: '150ms' }}>
-                    KUR Lebih Siap
-                  </span>
-                </span>
+                <span className="block pb-1">Kas UMKM Rapi,</span>
+                <span className="block pb-1.5 text-[#C8D4E3]">KUR Lebih Siap</span>
               </h1>
 
-              <p
-                className="clearday-hero-fade mt-6 max-w-[58ch] text-[16px] leading-relaxed text-[#E6EDF5] sm:text-[18px]"
-                style={{ animationDelay: '240ms' }}
-              >
+              <p className="mt-6 max-w-[58ch] text-[16px] leading-relaxed text-[#E6EDF5] sm:text-[18px]">
                 Catat kas harian usaha dengan bahasa sehari-hari, pantau rasio cicilan aman, dan
                 terbitkan Dossier KUR resmi atas persetujuan Anda
               </p>
 
-              <div
-                className="clearday-hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
-                style={{ animationDelay: '320ms' }}
-              >
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 {user ? (
                   <>
                     <AppLink
@@ -421,13 +395,10 @@ export default function LandingPage() {
                   </dl>
                 ) : null}
               </div>
-            </motion.div>
+            </div>
 
-            {/* Live Interactive Parser Preview Card (Midnight Navy Surface) */}
-            <motion.div
-              style={prefersReduced ? undefined : { y: heroCardY }}
-              className="min-w-0 lg:col-span-5"
-            >
+            {/* Live Interactive Parser Preview Card */}
+            <div className="min-w-0 lg:col-span-5">
               <div className="siaga-glossy-card rounded-[20px] p-6 text-[#102341] shadow-[0_24px_80px_0_rgba(3,9,20,0.55)] sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-[20px] font-bold leading-[1.2] tracking-[0.01em] text-[#102341]">
@@ -548,7 +519,7 @@ export default function LandingPage() {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </div>

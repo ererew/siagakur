@@ -1,12 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
 import { defaultHomeForRole, useAuth } from '../context/AuthContext.jsx';
 import { AppLink, navigateTo } from '../lib/router.js';
 import { ROLE_META } from '../utils/formatters.js';
@@ -75,7 +67,6 @@ function isLinkActive(itemTo, pathname, hash, activeLandingSection) {
 
 export default function AppTopBar({ pathname, hash }) {
   const { user, logout } = useAuth();
-  const prefersReduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -86,20 +77,8 @@ export default function AppTopBar({ pathname, hash }) {
   const accountWrapRef = useRef(null);
   const accountBtnRef = useRef(null);
   const navPillRef = useRef(null);
+  const scrollRailRef = useRef(null);
   const navRafRef = useRef(0);
-
-  const { scrollY, scrollYProgress } = useScroll();
-  const scrollRailScale = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-  const rawParallaxY = useTransform(scrollY, [0, 320], [0, 6]);
-  const parallaxY = useSpring(rawParallaxY, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.6,
-  });
 
   const navItems = useMemo(() => getNavItemsForRole(user), [user]);
   const roleMeta = user ? ROLE_META[user.role] || ROLE_META.UMKM_OWNER : null;
@@ -115,6 +94,11 @@ export default function AppTopBar({ pathname, hash }) {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      if (scrollRailRef.current) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, y / docH));
+        scrollRailRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
       setIsScrolled((prev) => {
         // Hysteresis dead-zone (56px..116px) prevents mid-scroll scatter/flicker
         if (!prev && y > 116) return true;
@@ -232,10 +216,11 @@ export default function AppTopBar({ pathname, hash }) {
 
   return (
     <header className="no-print pointer-events-none sticky top-0 z-40 w-full px-3 pb-1.5 pt-3 sm:px-5 md:px-8">
-      <motion.div
+      <div
+        ref={scrollRailRef}
         aria-hidden="true"
-        style={{ scaleX: scrollRailScale }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#1E3E72] via-[#5674A3] to-[#C8D4E3]"
+        style={{ transform: 'scaleX(0)' }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#1E3E72] via-[#5674A3] to-[#C8D4E3] transition-transform duration-150 ease-out"
       />
 
       <a
@@ -245,9 +230,8 @@ export default function AppTopBar({ pathname, hash }) {
         Langsung ke konten utama
       </a>
 
-      <motion.div
+      <div
         ref={navPillRef}
-        style={prefersReduced ? undefined : { y: parallaxY }}
         onPointerMove={handleNavPointerMove}
         onMouseEnter={() => {
           if (isScrolled) setIsExpandedOnScroll(true);
@@ -256,11 +240,11 @@ export default function AppTopBar({ pathname, hash }) {
         onFocus={() => {
           if (isScrolled) setIsExpandedOnScroll(true);
         }}
-        className={`siaga-liquid-glass-nav pointer-events-auto relative mx-auto flex items-center rounded-full transition-[max-width,height,padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`siaga-liquid-glass-nav pointer-events-auto relative mx-auto flex items-center rounded-full transition-[max-width,height,padding,background-color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isCollapsed
-            ? 'siaga-liquid-glass-nav--compact h-[56px] w-full max-w-[56px] justify-center overflow-hidden px-0'
+            ? 'siaga-liquid-glass-nav--compact h-[56px] w-full max-w-[56px] translate-y-1 justify-center overflow-hidden px-0'
             : isScrolled
-              ? 'siaga-liquid-glass-nav--scrolled h-[60px] w-full max-w-[1220px] justify-between px-4 sm:px-5 md:h-[64px] md:px-6'
+              ? 'siaga-liquid-glass-nav--scrolled h-[60px] w-full max-w-[1220px] translate-y-1 justify-between px-4 sm:px-5 md:h-[64px] md:px-6'
               : 'h-[62px] w-full max-w-[1264px] justify-between px-4 sm:px-5 md:h-[66px] md:px-6'
         }`}
       >
@@ -316,10 +300,8 @@ export default function AppTopBar({ pathname, hash }) {
                   >
                     <span>{item.label}</span>
                     {active && (
-                      <motion.span
-                        layoutId="app-topbar-underline"
+                      <span
                         aria-hidden="true"
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute inset-x-0 bottom-[6px] h-[2px] rounded-full bg-gradient-to-r from-[#1E3E72] to-[#9FB1C8]"
                       />
                     )}
@@ -384,17 +366,12 @@ export default function AppTopBar({ pathname, hash }) {
                     </svg>
                   </button>
 
-                  <AnimatePresence>
-                    {accountOpen && (
-                      <motion.div
-                        role="menu"
-                        aria-label="Menu akun pengguna"
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.18 }}
-                        className="siaga-glossy-card clearday-float-shadow absolute right-0 mt-2.5 w-72 rounded-[16px] p-3"
-                      >
+                  {accountOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Menu akun pengguna"
+                      className="clearday-fade-in siaga-glossy-card clearday-float-shadow absolute right-0 mt-2.5 w-72 rounded-[16px] p-3"
+                    >
                         <div className="border-b border-[#CFDEEE] px-3 pb-3 pt-1">
                           <p className="truncate text-[14px] font-bold text-[#102341]">
                             {user.organization_name || user.full_name}
@@ -442,9 +419,8 @@ export default function AppTopBar({ pathname, hash }) {
                             Keluar Akun
                           </button>
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -464,21 +440,16 @@ export default function AppTopBar({ pathname, hash }) {
             </button>
           </>
         )}
-      </motion.div>
+      </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id="siagakur-mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu navigasi SiagaKur"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="siaga-liquid-glass-sheet pointer-events-auto fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto px-5 pb-8 pt-4 lg:hidden"
-          >
+      {menuOpen && (
+        <div
+          id="siagakur-mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu navigasi SiagaKur"
+          className="clearday-fade-in siaga-liquid-glass-sheet pointer-events-auto fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto px-5 pb-8 pt-4 lg:hidden"
+        >
             <div>
               <div className="flex h-[60px] items-center justify-between">
                 <div className="inline-flex items-center gap-2.5">
@@ -578,9 +549,8 @@ export default function AppTopBar({ pathname, hash }) {
                 </>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </header>
   );
 }

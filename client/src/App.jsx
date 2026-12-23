@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AppTopBar from './components/AppTopBar.jsx';
 import SiagaLogo from './components/SiagaLogo.jsx';
 import { AuthProvider, defaultHomeForRole, useAuth } from './context/AuthContext.jsx';
@@ -91,39 +90,32 @@ function AppShell() {
         <Suspense fallback={<RouteLoadingFallback />}>{renderCurrentRoute()}</Suspense>
       </div>
 
-      <AnimatePresence>
-        {statusNotice && (
-          <motion.div
-            key="status-toast"
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="clearday-float-shadow no-print fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex items-center justify-between gap-3 rounded-[14px] border border-[#CFDEEE] bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
-          >
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E6F6EF] text-[#0F6B4A]"
-              >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-                  <path d="M3.5 8.5l3 3 6-6.5" />
-                </svg>
-              </span>
-              <p className="text-[13px] font-medium leading-snug text-[#102341]">{statusNotice}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setStatusNotice('')}
-              className="inline-flex min-h-[40px] shrink-0 items-center rounded-[10px] bg-[#E4EEF8] px-3.5 text-[13px] font-semibold text-[#1E3E72] transition-colors hover:bg-[#CBD5E1] hover:text-[#102341]"
+      {statusNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="clearday-fade-in clearday-float-shadow no-print fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex items-center justify-between gap-3 rounded-[14px] border border-[#CFDEEE] bg-[#FFFFFF] p-3.5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E6F6EF] text-[#0F6B4A]"
             >
-              Tutup
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+                <path d="M3.5 8.5l3 3 6-6.5" />
+              </svg>
+            </span>
+            <p className="text-[13px] font-medium leading-snug text-[#102341]">{statusNotice}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setStatusNotice('')}
+            className="inline-flex min-h-[40px] shrink-0 items-center rounded-[10px] bg-[#E4EEF8] px-3.5 text-[13px] font-semibold text-[#1E3E72] transition-colors hover:bg-[#CBD5E1] hover:text-[#102341]"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
 
       {/* Full-Bleed Ocean Footer with Silver Accent */}
       <footer className="nera-footer no-print overflow-hidden border-t border-[#2D5188]/50 pb-24 pt-14 sm:pb-7">
@@ -248,13 +240,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <MotionConfig
-      reducedMotion="user"
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <AuthProvider>
-        <AppShell />
-      </AuthProvider>
-    </MotionConfig>
+    <AuthProvider>
+      <AppShell />
+    </AuthProvider>
   );
 }
