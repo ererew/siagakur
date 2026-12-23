@@ -191,9 +191,9 @@ function SiagaMascotBadge({ size = 'sm' }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center border border-[#B8C6D8] bg-[#EEF4FB] shadow-sm ${dim}`}
+      className={`inline-flex shrink-0 items-center justify-center border border-[#CFDEEE] bg-[#FFFFFF] shadow-[0_6px_16px_-8px_rgba(16,35,65,0.16)] ${dim}`}
     >
-      <SiagaLogo variant="dark" className="h-full w-full" />
+      <SiagaLogo variant="light" className="h-full w-full" />
     </span>
   );
 }
