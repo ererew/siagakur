@@ -25,14 +25,12 @@ Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan ars
 | `warning` | `#92400E` / `#FEF3C7` | Status perlu revisi / perlu tinjauan |
 | `error` | `#B91C1C` / `#FEE2E2` | Status prive / peringatan / ditolak |
 
-## 3. Aturan Tipografi (Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono)
+## 3. Aturan Tipografi (Radley + JetBrains Mono)
 
 ### Hierarki Font & Token CSS
 | Peran | Font Utama (Google Fonts) | Tumpukan Cadangan (*Fallback Stack*) | Token CSS | Penggunaan & Karakteristik |
 |---|---|---|---|---|
-| **Tampilan Utama** | **Bebas Neue** (`400`) | `'Bebas Neue', 'Arial Black', sans-serif` | `--font-display` | Judul Hero (`.nera-display-xl`), judul section besar (`.nera-display-sm`), judul halaman portal (`.siaga-page-h1`), wordmark footer (`.nera-display-xxl`). Display kapital tegas tanpa faux-bold (`weight: 400`), tracking positif `0.02em`–`0.04em`. |
-| **Font Sekunder** | **Barlow Condensed** (`500;600;700`) | `'Barlow Condensed', 'Helvetica Condensed', sans-serif` | `--font-secondary` | Subjudul section (`.siaga-section-h2`), judul kartu (`.nera-heading-sm`, `h2`/`h3`), tombol CTA utama, dan tautan navigasi. Sempit, ramah kapital semua, presisi tinggi. |
-| **Teks & Prosa** | **Barlow** (`400;500;600;700`) | `'Barlow', 'Helvetica', sans-serif` | `--font-sans` | Paragraf isi, daftar, formulir, tabel, dan prosa umum (`max-w-[65ch]`, `leading-relaxed`). Kepribadian terbuka, netral, dan mudah dipahami. |
+| **Tampilan & Prosa Utama** | **Radley** (`400`, `400i`) | `'Radley', Georgia, serif` | `--font-display`, `--font-secondary`, `--font-sans` | Seluruh judul Hero (`.nera-display-xl`), judul section, judul halaman portal, tombol, navigasi, dan teks isi. Serif editorial modern yang bersih, hangat, dan berwibawa tanpa paksaan huruf kapital semua. |
 | **Monospace / Kode** | **JetBrains Mono** (`400;500;600;700`) | `'JetBrains Mono', 'Courier New', monospace` | `--font-mono` | Elemen `code`, `pre`, pill rute RBAC (`/workspace`, `/pembina`, `/bank`, `/admin`), path log error, dan detail teknis. Lebar tetap dengan x-height tinggi. |
 
 ### Skala Terukur
