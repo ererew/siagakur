@@ -68,17 +68,17 @@ export function formatRelativeTimeId(isoString) {
 export const TX_TYPE_META = {
   INCOME: {
     label: 'Pemasukan',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
     sign: '+',
   },
   EXPENSE: {
     label: 'Beban Usaha',
-    badgeClass: 'bg-[#10223F] text-[#EEF1F6] ring-1 ring-[#27406B]',
+    badgeClass: 'bg-[#E6EDF6] text-[#1E3E72] ring-1 ring-[#C2D1E3]',
     sign: '-',
   },
   PRIVE: {
     label: 'Prive (Pribadi)',
-    badgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
+    badgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
     sign: '-',
   },
 };
@@ -86,23 +86,23 @@ export const TX_TYPE_META = {
 export const READINESS_GRADE_META = {
   SANGAT_SIAP: {
     label: 'Sangat Siap KUR',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
-    lightBadgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
+    lightBadgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
   SIAP: {
     label: 'Siap KUR',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
-    lightBadgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
+    lightBadgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   PERLU_PERBAIKAN: {
     label: 'Perlu Perbaikan',
-    badgeClass: 'bg-[#3B2B10] text-[#FCD34D] ring-1 ring-[#FCD34D]/30',
-    lightBadgeClass: 'bg-[#3B2B10] text-[#FCD34D] ring-1 ring-[#FCD34D]/30',
+    badgeClass: 'bg-[#FEF3C7] text-[#92400E] ring-1 ring-[#F5D08A]',
+    lightBadgeClass: 'bg-[#FEF3C7] text-[#92400E] ring-1 ring-[#F5D08A]',
   },
   BELUM_SIAP: {
     label: 'Belum Siap',
-    badgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
-    lightBadgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
+    badgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
+    lightBadgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
   },
 };
 
@@ -111,19 +111,19 @@ export const PROPOSAL_STATUS_META = {
     label: 'Menunggu Persetujuan Pemilik',
     shortLabel: 'Menunggu Persetujuan',
     technicalCode: 'PENDING_HUMAN',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   APPROVED: {
     label: 'Disetujui Pemilik Usaha',
     shortLabel: 'Disetujui',
     technicalCode: 'APPROVED',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
   REJECTED: {
     label: 'Ditolak',
     shortLabel: 'Ditolak',
     technicalCode: 'REJECTED',
-    badgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
+    badgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
   },
 };
 
@@ -131,27 +131,27 @@ export const SOURCE_META = {
   GROQ: {
     label: 'AI Aktif',
     technicalLabel: 'GROQ',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
   RULE_FALLBACK: {
     label: 'Mode: Otomatis',
     technicalLabel: 'RULE_FALLBACK',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   SQL: {
     label: 'Hitung Otomatis',
     technicalLabel: 'SQL',
-    badgeClass: 'bg-[#10223F] text-[#EEF1F6] ring-1 ring-[#27406B]',
+    badgeClass: 'bg-[#E6EDF6] text-[#102341] ring-1 ring-[#C2D1E3]',
   },
   HUMAN: {
     label: 'Pemilik Usaha',
     technicalLabel: 'HUMAN',
-    badgeClass: 'bg-[#8FB4E3] text-[#0C1B33]',
+    badgeClass: 'bg-[#1E3E72] text-[#FFFFFF]',
   },
   SYSTEM: {
     label: 'Sistem',
     technicalLabel: 'SYSTEM',
-    badgeClass: 'bg-[#10223F] text-[#8793A8] ring-1 ring-[#27406B]',
+    badgeClass: 'bg-[#E6EDF6] text-[#4F6482] ring-1 ring-[#C2D1E3]',
   },
 };
 
@@ -159,56 +159,56 @@ export const ROLE_META = {
   UMKM_OWNER: {
     label: 'Pemilik UMKM',
     shortLabel: 'UMKM',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   PEMBINA_UMKM: {
     label: 'Pembina UMKM (Dinas)',
     shortLabel: 'Pembina UMKM',
-    badgeClass: 'bg-[#1B3259] text-[#EEF1F6] ring-1 ring-[#8FB4E3]/25',
+    badgeClass: 'bg-[#E4EEF8] text-[#102341] ring-1 ring-[#B4C4D8]',
   },
   BANK_ANALYST: {
     label: 'Mitra Bank KUR',
     shortLabel: 'Mitra Bank',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
   SUPER_ADMIN: {
     label: 'Super Admin',
     shortLabel: 'Super Admin',
-    badgeClass: 'bg-[#8FB4E3] text-[#0C1B33]',
+    badgeClass: 'bg-[#1E3E72] text-[#FFFFFF]',
   },
 };
 
 export const BANK_REVIEW_META = {
   MENUNGGU_REVIEW: {
     label: 'Menunggu Review Bank',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   DISETUJUI_BANK: {
     label: 'Disetujui Mitra Bank',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
   PERLU_REVISI: {
     label: 'Perlu Revisi Berkas',
-    badgeClass: 'bg-[#3B2B10] text-[#FCD34D] ring-1 ring-[#FCD34D]/30',
+    badgeClass: 'bg-[#FEF3C7] text-[#92400E] ring-1 ring-[#F5D08A]',
   },
   DITOLAK_BANK: {
     label: 'Belum Disetujui Bank',
-    badgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
+    badgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
   },
 };
 
 export const PRIORITY_META = {
   TINGGI: {
     label: 'Prioritas Tinggi',
-    badgeClass: 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30',
+    badgeClass: 'bg-[#FEE2E2] text-[#B91C1C] ring-1 ring-[#F5B5B5]',
   },
   SEDANG: {
     label: 'Prioritas Sedang',
-    badgeClass: 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/35',
+    badgeClass: 'bg-[#DCE5F0] text-[#1E3E72] ring-1 ring-[#B4C4D8]',
   },
   RENDAH: {
     label: 'Prioritas Rendah',
-    badgeClass: 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30',
+    badgeClass: 'bg-[#E6F6EF] text-[#0F6B4A] ring-1 ring-[#A7DFC7]',
   },
 };
 

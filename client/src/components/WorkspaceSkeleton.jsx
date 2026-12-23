@@ -10,7 +10,7 @@ export default function WorkspaceSkeleton() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left 7-column skeleton: Pembukuan Cepat & Agent HITL */}
         <div className="min-w-0 space-y-6 lg:col-span-7">
-          <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-5 sm:p-8">
+          <div className="rounded-[20px] border border-[#CFDEEE] bg-[#FFFFFF] p-5 sm:p-8">
             <div className="clearday-shimmer h-6 w-44 rounded-[6px]" />
             <div className="clearday-shimmer mt-2.5 h-4 w-3/4 rounded-[6px]" />
 
@@ -25,7 +25,7 @@ export default function WorkspaceSkeleton() {
               <div className="clearday-shimmer h-11 w-56 rounded-full" />
             </div>
 
-            <div className="mt-8 space-y-3 border-t border-[#27406B] pt-6">
+            <div className="mt-8 space-y-3 border-t border-[#CFDEEE] pt-6">
               <div className="clearday-shimmer h-11 w-full rounded-[10px]" />
               <div className="clearday-shimmer h-14 w-full rounded-[10px]" />
               <div className="clearday-shimmer h-14 w-full rounded-[10px]" />
@@ -33,7 +33,7 @@ export default function WorkspaceSkeleton() {
             </div>
           </div>
 
-          <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-5 sm:p-8">
+          <div className="rounded-[20px] border border-[#CFDEEE] bg-[#FFFFFF] p-5 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
               <div className="space-y-2">
                 <div className="clearday-shimmer h-6 w-64 rounded-[6px]" />
@@ -53,7 +53,7 @@ export default function WorkspaceSkeleton() {
         {/* Right 5-column skeleton: Featured Score Card + Simulator + Dossier Tray */}
         <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
           <div className="space-y-6">
-            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8">
+            <div className="rounded-[20px] border border-[#CFDEEE] bg-[#FFFFFF] p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <div className="clearday-shimmer h-6 w-40 rounded-[6px]" />
                 <div className="clearday-shimmer h-7 w-24 rounded-full" />
@@ -66,7 +66,7 @@ export default function WorkspaceSkeleton() {
               <div className="clearday-shimmer mt-6 h-12 w-full rounded-full" />
             </div>
 
-            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-5 sm:p-6">
+            <div className="rounded-[20px] border border-[#CFDEEE] bg-[#FFFFFF] p-5 sm:p-6">
               <div className="clearday-shimmer h-5 w-44 rounded-[6px]" />
               <div className="clearday-shimmer mt-5 h-3 w-full rounded-full" />
               <div className="mt-5 grid grid-cols-3 gap-2">
@@ -77,8 +77,8 @@ export default function WorkspaceSkeleton() {
             </div>
           </div>
 
-          <div className="rounded-[28px] bg-[#10223F] p-2">
-            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-5 sm:p-7">
+          <div className="rounded-[28px] bg-[#E4EEF8] p-2">
+            <div className="rounded-[20px] border border-[#CFDEEE] bg-[#FFFFFF] p-5 sm:p-7">
               <div className="flex items-center justify-between">
                 <div className="clearday-shimmer h-6 w-44 rounded-[6px]" />
                 <div className="clearday-shimmer h-6 w-20 rounded-full" />

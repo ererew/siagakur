@@ -1,27 +1,29 @@
-# DESIGN.md - SiagaKur Design System (Midnight Navy — Palet 04)
+# DESIGN.md - SiagaKur Design System (Ice Blue · Ocean · Silver 60/30/10)
 
-Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (floating Liquid Glass header gelap, *color-blocking* 60/30/10, sistem tipografi 4-lapis **Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono**, dan *layered-micro shadows*) dengan palet **Midnight Navy (Navy & Biru Perak)** yang tenang, aman, dan berwibawa ala institusi finansial B2B.
+Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (floating Liquid Glass header terang, *color-blocking* 60/30/10, sistem tipografi 4-lapis **Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono**, dan *layered-micro shadows*) dengan palet **Ice Blue (60%) · Ocean (30%) · Silver (10%)** yang bersih, segar, dan modern.
 
 ## 1. Filosofi Visual
-- **Atmosfer:** Biru tua pekat (`#0C1B33`) memberi rasa aman dan profesional, permukaan kartu navy (`#16294A`) menjaga kedalaman visual tanpa kebisingan, dan aksen biru perak dingin (`#8FB4E3`) menjaga tampilan tetap bersih, modern, dan berkontras tinggi.
-- **Proporsi 60 / 30 / 10:** 60% Latar `#0C1B33` -> 30% Permukaan `#16294A` -> 10% Aksen `#8FB4E3` (CTA utama dengan teks gelap `#0C1B33`, rasio kontras 9,6:1 WCAG AAA).
+- **Atmosfer:** Dasar **Ice Blue** (`#EEF4FB`) dan permukaan kartu putih bersih (`#FFFFFF`) memberi nuansa ringan dan jernih, **Ocean** (`#1E3E72`) menjadi jangkar kepercayaan finansial pada judul, tombol utama, kartu simulasi, dan footer, sementara aksen **Silver** metalik dingin (`#C8D4E3` / `#DCE5F0`) menggantikan aksen hijau untuk sentuhan modern dan berkelas.
+- **Proporsi 60 / 30 / 10:** 60% Main **Ice Blue** (`#EEF4FB` + `#FFFFFF`) -> 30% Second **Ocean** (`#1E3E72` / `#102341`) -> 10% Accent **Silver** (`#C8D4E3` / `#DCE5F0` dengan teks Ocean `#102341`, rasio kontras > 10:1 WCAG AAA).
 - **Tipografi 4-Lapis:** **Bebas Neue** (Display utama H1 & Hero), **Barlow Condensed** (Subjudul H2/H3, tombol CTA, & tautan navigasi), **Barlow** (Paragraf isi, formulir, daftar, dan prosa umum), serta **JetBrains Mono** (Kode, rute RBAC, dan detail teknis monospace).
 
-## 2. Token Warna Midnight Navy (Palet 04)
+## 2. Token Warna Ice Blue · Ocean · Silver (60 / 30 / 10)
 | Peran | Hex | Penggunaan |
 |---|---|---|
-| `canvas` (Latar 60%) | `#0C1B33` | Latar halaman utama, kanvas body, input, well dalam |
-| `surface` (Permukaan 30%) | `#16294A` | Kartu, panel, modal, tabel, navbar Liquid Glass gelap |
-| `surface-alt` | `#10223F` / `#1B3259` | Pita *color-blocking*, header tabel, hover baris |
-| `ink` (Teks Utama) | `#EEF1F6` | Judul, isi utama, angka finansial (`tabular-nums`) |
-| `accent` (Aksen 10%) | `#8FB4E3` | Tombol CTA utama (teks `#0C1B33`), link aktif, progres, fokus |
-| `accent-hover` | `#A8C6ED` | Hover tombol CTA & highlight interaktif |
-| `muted` (Redup) | `#8793A8` | Subteks, caption, label sekunder, placeholder |
-| `border` | `#27406B` | Border halus 1px pada kartu, input, & divider |
-| `footer-bg` | `#081326` | Latar penuh footer gelap |
-| `success` | `#6EE7B7` / `#0D3B2E` | Status terverifikasi / pemasukan / disetujui |
-| `warning` | `#FCD34D` / `#3B2B10` | Status perlu revisi / perlu tinjauan |
-| `error` | `#FCA5A5` / `#3D1522` | Status prive / peringatan / ditolak |
+| `canvas` (Main 60% Ice Blue) | `#EEF4FB` | Latar halaman utama, kanvas body, well dalam |
+| `surface` (Kartu Cerah) | `#FFFFFF` | Kartu, panel, modal, tabel, navbar Liquid Glass terang |
+| `surface-alt` | `#E4EEF8` | Pita *color-blocking*, header tabel, tray sekunder |
+| `ocean` (Second 30% Ocean) | `#1E3E72` | Tombol utama, hero & CTA band, grafik, link aktif |
+| `ocean-hover` | `#16305A` | Hover tombol utama Ocean |
+| `ink` (Teks Utama) | `#102341` | Judul, isi utama, angka finansial (`tabular-nums`) |
+| `silver` (Accent 10% Silver) | `#C8D4E3` / `#DCE5F0` | Pill aksen, tombol hero/CTA silver metalik (teks `#102341`), highlight |
+| `silver-border` | `#9FB1C8` | Aksen border metalik & garis tepi hover |
+| `muted` (Teks Sekunder) | `#4F6482` | Subteks, caption, label sekunder |
+| `border` | `#CFDEEE` | Border halus 1px pada kartu, input, & divider |
+| `footer-bg` | `#13294B` | Latar penuh footer Deep Ocean |
+| `success` | `#0F6B4A` / `#E6F6EF` | Status terverifikasi / pemasukan / disetujui |
+| `warning` | `#92400E` / `#FEF3C7` | Status perlu revisi / perlu tinjauan |
+| `error` | `#B91C1C` / `#FEE2E2` | Status prive / peringatan / ditolak |
 
 ## 3. Aturan Tipografi (Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono)
 

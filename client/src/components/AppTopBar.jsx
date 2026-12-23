@@ -230,12 +230,12 @@ export default function AppTopBar({ pathname, hash }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollRailScale }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#8FB4E3] via-[#A8C6ED] to-[#EEF1F6]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#1E3E72] via-[#5674A3] to-[#C8D4E3]"
       />
 
       <a
         href="#main-workspace"
-        className="clearday-float-shadow pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-[#16294A] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#EEF1F6]"
+        className="clearday-float-shadow pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-[10px] focus:bg-[#1E3E72] focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFFFF]"
       >
         Langsung ke konten utama
       </a>
@@ -282,7 +282,7 @@ export default function AppTopBar({ pathname, hash }) {
             >
               <SiagaLogo className="h-8 w-8 sm:h-9 sm:w-9" />
               <span
-                className="text-[22px] font-normal tracking-[0.04em] text-[#EEF1F6] md:text-[24px]"
+                className="text-[22px] font-normal tracking-[0.04em] text-[#102341] md:text-[24px]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 SiagaKur
@@ -309,8 +309,8 @@ export default function AppTopBar({ pathname, hash }) {
                     aria-current={active ? 'page' : undefined}
                     className={`siaga-nav-link-clean text-[14px] leading-[1.4] ${
                       active
-                        ? 'font-semibold text-[#8FB4E3]'
-                        : 'font-medium text-[#EEF1F6]/85'
+                        ? 'font-semibold text-[#1E3E72]'
+                        : 'font-medium text-[#4F6482]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -319,7 +319,7 @@ export default function AppTopBar({ pathname, hash }) {
                         layoutId="app-topbar-underline"
                         aria-hidden="true"
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-x-0 bottom-[6px] h-[2px] rounded-full bg-gradient-to-r from-[#8FB4E3] to-[#EEF1F6]"
+                        className="absolute inset-x-0 bottom-[6px] h-[2px] rounded-full bg-gradient-to-r from-[#1E3E72] to-[#9FB1C8]"
                       />
                     )}
                   </AppLink>
@@ -332,7 +332,7 @@ export default function AppTopBar({ pathname, hash }) {
                 <>
                   <AppLink
                     to="/masuk"
-                    className="siaga-glossy-pill inline-flex min-h-[40px] items-center justify-center rounded-[10px] px-4.5 text-[13.5px] font-semibold text-[#EEF1F6] transition-all hover:-translate-y-0.5 hover:border-[#8FB4E3]/65 active:scale-[0.98] xl:px-5 xl:text-[14px]"
+                    className="siaga-glossy-pill inline-flex min-h-[40px] items-center justify-center rounded-[10px] px-4.5 text-[13.5px] font-semibold text-[#102341] transition-all hover:-translate-y-0.5 hover:border-[#9FB1C8] active:scale-[0.98] xl:px-5 xl:text-[14px]"
                   >
                     Masuk Akun
                   </AppLink>
@@ -356,11 +356,11 @@ export default function AppTopBar({ pathname, hash }) {
                     aria-expanded={accountOpen}
                     aria-haspopup="menu"
                     onClick={() => setAccountOpen((prev) => !prev)}
-                    className="clearday-ease inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-[#8FB4E3]/30 bg-[#10223F]/85 py-1 pl-1.5 pr-3 text-[13.5px] font-semibold text-[#EEF1F6] shadow-[0_6px_16px_-10px_rgba(3,9,20,0.45),inset_0_1px_0_rgba(238,241,246,0.1)] backdrop-blur-md transition-all hover:bg-[#1F3963]"
+                    className="clearday-ease inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-[#CFDEEE] bg-[#FFFFFF]/90 py-1 pl-1.5 pr-3 text-[13.5px] font-semibold text-[#102341] shadow-[0_6px_16px_-10px_rgba(16,35,65,0.18),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md transition-all hover:bg-[#E4EEF8]"
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#8FB4E3] to-[#5B88C4] text-[12px] font-bold text-[#0C1B33]"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#1E3E72] to-[#2C5696] text-[12px] font-bold text-[#FFFFFF]"
                     >
                       {userInitial}
                     </span>
@@ -375,7 +375,7 @@ export default function AppTopBar({ pathname, hash }) {
                       strokeWidth="1.75"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`h-3.5 w-3.5 text-[#8793A8] transition-transform ${
+                      className={`h-3.5 w-3.5 text-[#4F6482] transition-transform ${
                         accountOpen ? 'rotate-180' : ''
                       }`}
                     >
@@ -394,11 +394,11 @@ export default function AppTopBar({ pathname, hash }) {
                         transition={{ duration: 0.18 }}
                         className="siaga-glossy-card clearday-float-shadow absolute right-0 mt-2.5 w-72 rounded-[16px] p-3"
                       >
-                        <div className="border-b border-[#27406B] px-3 pb-3 pt-1">
-                          <p className="truncate text-[14px] font-bold text-[#EEF1F6]">
+                        <div className="border-b border-[#CFDEEE] px-3 pb-3 pt-1">
+                          <p className="truncate text-[14px] font-bold text-[#102341]">
                             {user.organization_name || user.full_name}
                           </p>
-                          <p className="truncate text-[12px] text-[#8793A8]">{user.email}</p>
+                          <p className="truncate text-[12px] text-[#4F6482]">{user.email}</p>
                           {roleMeta && (
                             <span
                               className={`mt-2 inline-flex h-6 items-center rounded-md px-2.5 text-[11px] font-medium ${roleMeta.badgeClass}`}
@@ -412,7 +412,7 @@ export default function AppTopBar({ pathname, hash }) {
                           <AppLink
                             role="menuitem"
                             to="/"
-                            className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#EEF1F6] hover:bg-[#10223F]"
+                            className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#102341] hover:bg-[#E4EEF8]"
                           >
                             Beranda &amp; Cara Kerja
                           </AppLink>
@@ -420,7 +420,7 @@ export default function AppTopBar({ pathname, hash }) {
                             <AppLink
                               role="menuitem"
                               to="/workspace/profil"
-                              className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#EEF1F6] hover:bg-[#10223F]"
+                              className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#102341] hover:bg-[#E4EEF8]"
                             >
                               Profil Usaha &amp; Izin Bank
                             </AppLink>
@@ -428,7 +428,7 @@ export default function AppTopBar({ pathname, hash }) {
                           <AppLink
                             role="menuitem"
                             to="/masuk"
-                            className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#8FB4E3] hover:bg-[#1F3963]"
+                            className="flex min-h-[42px] items-center rounded-[8px] px-3 text-[14px] font-medium text-[#1E3E72] hover:bg-[#DCE5F0]"
                           >
                             Ganti Akun
                           </AppLink>
@@ -436,7 +436,7 @@ export default function AppTopBar({ pathname, hash }) {
                             type="button"
                             role="menuitem"
                             onClick={handleLogout}
-                            className="flex min-h-[42px] w-full items-center rounded-[8px] px-3 text-left text-[14px] font-medium text-[#FCA5A5] hover:bg-[#3D1522]"
+                            className="flex min-h-[42px] w-full items-center rounded-[8px] px-3 text-left text-[14px] font-medium text-[#B91C1C] hover:bg-[#FEE2E2]"
                           >
                             Keluar Akun
                           </button>
@@ -454,7 +454,7 @@ export default function AppTopBar({ pathname, hash }) {
               aria-expanded={menuOpen}
               aria-controls="siagakur-mobile-menu"
               onClick={() => setMenuOpen(true)}
-              className="siaga-glossy-btn relative z-10 inline-flex h-10 items-center gap-2 rounded-[10px] px-3.5 text-[13.5px] font-semibold text-[#0C1B33] transition-transform active:scale-[0.98] lg:hidden"
+              className="siaga-glossy-btn relative z-10 inline-flex h-10 items-center gap-2 rounded-[10px] px-3.5 text-[13.5px] font-semibold text-[#102341] transition-transform active:scale-[0.98] lg:hidden"
             >
               <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-4 w-4">
                 <path d="M3.5 5.5h11M3.5 9h11M3.5 12.5h11" />
@@ -483,7 +483,7 @@ export default function AppTopBar({ pathname, hash }) {
                 <div className="inline-flex items-center gap-2.5">
                   <SiagaLogo className="h-8 w-8" />
                   <span
-                    className="text-[22px] font-normal tracking-[0.04em] text-[#EEF1F6]"
+                    className="text-[22px] font-normal tracking-[0.04em] text-[#102341]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     SiagaKur
@@ -497,7 +497,7 @@ export default function AppTopBar({ pathname, hash }) {
                     setMenuOpen(false);
                     menuBtnRef.current?.focus();
                   }}
-                  className="siaga-glossy-pill inline-flex h-11 items-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold text-[#EEF1F6]"
+                  className="siaga-glossy-pill inline-flex h-11 items-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold text-[#102341]"
                 >
                   <span>Tutup</span>
                   <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-4 w-4">
@@ -507,11 +507,11 @@ export default function AppTopBar({ pathname, hash }) {
               </div>
 
               {user && (
-                <div className="mt-4 rounded-[14px] border border-[#27406B] bg-[#16294A] p-4">
-                  <p className="text-[15px] font-semibold text-[#EEF1F6]">
+                <div className="mt-4 rounded-[14px] border border-[#CFDEEE] bg-[#FFFFFF] p-4">
+                  <p className="text-[15px] font-semibold text-[#102341]">
                     {user.organization_name || user.full_name}
                   </p>
-                  <p className="text-[13px] text-[#8793A8]">{user.email}</p>
+                  <p className="text-[13px] text-[#4F6482]">{user.email}</p>
                   {roleMeta && (
                     <span
                       className={`mt-2 inline-flex h-6 items-center rounded-md px-2.5 text-[12px] font-medium ${roleMeta.badgeClass}`}
@@ -522,17 +522,17 @@ export default function AppTopBar({ pathname, hash }) {
                 </div>
               )}
 
-              <nav aria-label="Menu navigasi ponsel" className="mt-6 flex flex-col divide-y divide-[#27406B]">
+              <nav aria-label="Menu navigasi ponsel" className="mt-6 flex flex-col divide-y divide-[#CFDEEE]">
                 {navItems.map((item) => (
                   <AppLink
                     key={item.to}
                     to={item.to}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[54px] items-center justify-between px-2 text-[22px] font-normal tracking-[0.03em] text-[#EEF1F6] transition-colors hover:text-[#8FB4E3]"
+                    className="flex min-h-[54px] items-center justify-between px-2 text-[22px] font-normal tracking-[0.03em] text-[#102341] transition-colors hover:text-[#1E3E72]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     <span>{item.label}</span>
-                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-[#8FB4E3]">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-[#1E3E72]">
                       <path d="M5 10h10M11 6l4 4-4 4" />
                     </svg>
                   </AppLink>
@@ -570,7 +570,7 @@ export default function AppTopBar({ pathname, hash }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-[#3D1522] px-6 text-[15px] font-medium text-[#FCA5A5]"
+                    className="inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-[#FEE2E2] px-6 text-[15px] font-medium text-[#B91C1C]"
                   >
                     Keluar Akun
                   </button>

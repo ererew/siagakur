@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 export default function SiagaLogo({
-  variant = 'dark',
+  variant = 'light',
   className = 'h-8 w-8',
   title = '',
 }) {
@@ -34,13 +34,13 @@ export default function SiagaLogo({
         <linearGradient id={barGradId} x1="18" y1="88" x2="78" y2="24" gradientUnits="userSpaceOnUse">
           {isDark ? (
             <>
-              <stop offset="0%" stopColor="#6D93C4" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#EEF1F6" stopOpacity="0.98" />
+              <stop offset="0%" stopColor="#9FB1C8" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#EEF4FB" stopOpacity="0.98" />
             </>
           ) : (
             <>
-              <stop offset="0%" stopColor="#0C1B33" />
-              <stop offset="100%" stopColor="#16294A" />
+              <stop offset="0%" stopColor="#102341" />
+              <stop offset="100%" stopColor="#1E3E72" />
             </>
           )}
         </linearGradient>
@@ -48,15 +48,15 @@ export default function SiagaLogo({
         <linearGradient id={sGradId} x1="22" y1="24" x2="68" y2="86" gradientUnits="userSpaceOnUse">
           {isDark ? (
             <>
-              <stop offset="0%" stopColor="#B8D3F4" />
-              <stop offset="55%" stopColor="#8FB4E3" />
-              <stop offset="100%" stopColor="#5C8BC7" />
+              <stop offset="0%" stopColor="#E6EDF5" />
+              <stop offset="55%" stopColor="#C8D4E3" />
+              <stop offset="100%" stopColor="#8DA2BC" />
             </>
           ) : (
             <>
-              <stop offset="0%" stopColor="#5C8BC7" />
-              <stop offset="52%" stopColor="#2A538C" />
-              <stop offset="100%" stopColor="#16294A" />
+              <stop offset="0%" stopColor="#2C5696" />
+              <stop offset="52%" stopColor="#1E3E72" />
+              <stop offset="100%" stopColor="#13294B" />
             </>
           )}
         </linearGradient>
@@ -64,13 +64,13 @@ export default function SiagaLogo({
         <linearGradient id={arrowGradId} x1="45" y1="39" x2="88" y2="8" gradientUnits="userSpaceOnUse">
           {isDark ? (
             <>
-              <stop offset="0%" stopColor="#8FB4E3" />
-              <stop offset="100%" stopColor="#EEF1F6" />
+              <stop offset="0%" stopColor="#C8D4E3" />
+              <stop offset="100%" stopColor="#FFFFFF" />
             </>
           ) : (
             <>
-              <stop offset="0%" stopColor="#16294A" />
-              <stop offset="100%" stopColor="#8FB4E3" />
+              <stop offset="0%" stopColor="#8DA2BC" />
+              <stop offset="100%" stopColor="#C8D4E3" />
             </>
           )}
         </linearGradient>
