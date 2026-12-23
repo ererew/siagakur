@@ -448,8 +448,8 @@ export default function QuickBookkeepingPanel({
                   onClick={() => setActiveFilter(filter.id)}
                   className={`clearday-ease relative inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap rounded-[8px] px-3.5 text-[13px] font-semibold transition-colors duration-150 sm:px-4 ${
                     selected
-                      ? 'text-[#102341]'
-                      : 'text-[#4F6482] hover:bg-[#EEF4FB] hover:text-[#102341]'
+                      ? 'text-[#FFFFFF]'
+                      : 'text-[#4F6482] hover:bg-[#E4EEF8] hover:text-[#102341]'
                   }`}
                 >
                   {selected && (
@@ -457,7 +457,7 @@ export default function QuickBookkeepingPanel({
                       layoutId="filter-active-pill"
                       aria-hidden="true"
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-[8px] bg-[#1E3E72]"
+                      className="absolute inset-0 rounded-[8px] bg-[#1E3E72] shadow-[0_6px_14px_-6px_rgba(16,35,65,0.35)]"
                     />
                   )}
                   <span className="relative z-10 tabular-nums">
