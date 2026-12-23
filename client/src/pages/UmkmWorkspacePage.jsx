@@ -46,7 +46,7 @@ const SEED_BUSINESS_NAMES = new Set([
 const DISTRICTS = ['Coblong', 'Buahbatu', 'Lengkong', 'Cicendo', 'Sukajadi'];
 const TENOR_OPTIONS = [12, 18, 24, 36, 48, 60];
 
-function CleardayFigure({ value, toneClass = 'text-[#0F172A]' }) {
+function CleardayFigure({ value, toneClass = 'text-[#EEF1F6]' }) {
   const parts = formatIdrParts(value);
   return (
     <span className={`inline-flex items-start font-semibold tracking-[-0.03em] tabular-nums ${toneClass}`}>
@@ -223,7 +223,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
       annotation = annotate(accentRef.current, {
         type: 'underline',
-        color: '#2563EB',
+        color: '#8FB4E3',
         strokeWidth: 2,
         iterations: 1,
         padding: [0, 0, 2, 0],
@@ -493,13 +493,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       label: 'Total Omzet Tercatat',
       value: evaluation?.total_income,
       note: evaluation ? `${evaluation.months_recorded} bulan pembukuan` : 'Memuat data',
-      toneClass: 'text-[#0F172A]',
+      toneClass: 'text-[#EEF1F6]',
     },
     {
       label: 'Beban Operasional Usaha',
       value: evaluation?.total_expense,
       note: 'Terpisah dari pengeluaran pribadi',
-      toneClass: 'text-[#0F172A]',
+      toneClass: 'text-[#EEF1F6]',
     },
     {
       label: 'Pengeluaran Pribadi (Prive)',
@@ -510,14 +510,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           : 'Seluruh item telah ditinjau',
       toneClass:
         evaluation && Number(evaluation.unreviewed_flagged_count) > 0
-          ? 'text-[#C5221F]'
-          : 'text-[#0F172A]',
+          ? 'text-[#FCA5A5]'
+          : 'text-[#EEF1F6]',
     },
     {
       label: 'Rata-rata Laba Bersih / Bulan',
       value: evaluation?.monthly_net_profit,
       note: 'Basis perhitungan rasio cicilan (DSR)',
-      toneClass: 'text-[#1249B8]',
+      toneClass: 'text-[#8FB4E3]',
     },
   ];
 
@@ -541,17 +541,17 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
   if (!user || !canAccessWorkspace) {
     return (
       <main id="main-workspace" className="mx-auto max-w-[960px] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
-        <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 text-center sm:p-8">
-          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
+        <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 text-center sm:p-8">
+          <h1 className="text-[28px] font-normal tracking-[0.025em] text-[#EEF1F6]">
             Login Diperlukan untuk Workspace UMKM
           </h1>
-          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
+          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#8793A8]">
             Masuk menggunakan akun Pemilik UMKM (atau Super Admin) untuk mencatat pembukuan,
             meninjau persetujuan berkas, dan mengelola izin akses bank.
           </p>
           <AppLink
             to="/masuk"
-            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-medium"
+            className="clearday-btn-primary mt-6 inline-flex h-12 items-center rounded-[10px] px-6 text-[15px] font-bold"
           >
             Masuk Akun
           </AppLink>
@@ -568,11 +568,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         <div className="min-w-0">
           <h1 className="siaga-page-h1">
             Pembukuan dan Simulasi{' '}
-            <span ref={accentRef} className="inline-block whitespace-nowrap text-[#1D4ED8]">
+            <span ref={accentRef} className="inline-block whitespace-nowrap text-[#8FB4E3]">
               KUR UMKM
             </span>
           </h1>
-          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
+          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#8793A8] sm:text-[16px]">
             Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda
           </p>
         </div>
@@ -582,20 +582,20 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
             <span
               className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${
                 isApiChecking
-                  ? 'bg-[#F4F7FC] text-[#475569]'
+                  ? 'bg-[#16294A] text-[#8793A8] ring-1 ring-[#27406B]'
                   : isApiOk
-                    ? 'bg-[#DFF5E4] text-[#176B39]'
-                    : 'bg-[#FDE7E5] text-[#C5221F]'
+                    ? 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30'
+                    : 'bg-[#3D1522] text-[#FCA5A5] ring-1 ring-[#FCA5A5]/30'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${
                   isApiChecking
-                    ? 'bg-[#475569]'
+                    ? 'bg-[#8793A8]'
                     : isApiOk
-                      ? 'bg-[#176B39]'
-                      : 'bg-[#C5221F]'
+                      ? 'bg-[#6EE7B7]'
+                      : 'bg-[#FCA5A5]'
                 }`}
               />
               {isApiChecking
@@ -607,18 +607,20 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
             <span
               className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-medium ${
-                aiMode === 'GROQ' ? 'bg-[#DFF5E4] text-[#176B39]' : 'bg-[#F4F7FC] text-[#475569]'
+                aiMode === 'GROQ'
+                  ? 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30'
+                  : 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/30'
               }`}
             >
               {aiMode === 'GROQ' ? 'AI Aktif' : 'Mode: Otomatis'}
             </span>
           </div>
 
-          <details className="text-[12px] text-[#475569]">
-            <summary className="inline-flex items-center font-medium text-[#475569] hover:text-[#0F172A]">
+          <details className="text-[12px] text-[#8793A8]">
+            <summary className="inline-flex items-center font-medium text-[#8793A8] hover:text-[#EEF1F6]">
               Detail Teknis
             </summary>
-            <p className="mt-1 rounded-[10px] border border-[#DCE4F0] bg-[#FFFFFF] px-3 py-1.5 text-[12px] text-[#475569]">
+            <p className="mt-1 rounded-[10px] border border-[#27406B] bg-[#16294A] px-3 py-1.5 font-mono text-[12px] text-[#8793A8]">
               Database: PostgreSQL ({health?.db || 'unknown'}) | Parser: {aiMode}
             </p>
           </details>
@@ -633,16 +635,16 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       >
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="truncate text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+            <p className="truncate text-[18px] font-semibold tracking-[-0.015em] text-[#EEF1F6]">
               {profile?.business_name || 'Memuat profil usaha...'}
             </p>
             {profile?.bank_consent && (
-              <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-medium text-[#176B39]">
+              <span className="inline-flex h-6 items-center rounded-full bg-[#0D3B2E] px-2.5 text-[12px] font-medium text-[#6EE7B7] ring-1 ring-[#34D399]/30">
                 Izin Bank Aktif
               </span>
             )}
           </div>
-          <p className="mt-1 text-[13px] tabular-nums text-[#475569]">
+          <p className="mt-1 text-[13px] tabular-nums text-[#8793A8]">
             {profile
               ? `${profile.owner_name} | ${profile.sector} | Kec. ${profile.district} | Target KUR ${formatIdr(profile.target_plafon)} (${profile.target_tenor} bln)`
               : 'Pilih profil usaha atau tambahkan usaha baru.'}
@@ -659,7 +661,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 id="umkm-profile-select"
                 value={String(activeUmkmId)}
                 onChange={(e) => handleSelectProfile(Number(e.target.value))}
-                className="h-11 w-full min-w-0 rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#0F172A] hover:border-[#2563EB]/45 focus:border-2 focus:border-[#2563EB] sm:w-auto sm:min-w-[240px]"
+                className="h-11 w-full min-w-0 rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[14px] font-medium text-[#EEF1F6] hover:border-[#8FB4E3]/55 focus:border-2 focus:border-[#8FB4E3] sm:w-auto sm:min-w-[240px]"
               >
                 {profiles.map((item) => (
                   <option key={item.id} value={String(item.id)}>
@@ -684,7 +686,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               setNewTargetTenor('24');
               setCreateOpen(true);
             }}
-            className="clearday-ease inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#DCE4F0] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A] transition-colors hover:border-[#2563EB]/30 hover:bg-[#E8F1FF] hover:text-[#1249B8] sm:w-auto"
+            className="clearday-ease inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#27406B] bg-[#0C1B33] px-5 text-[14px] font-semibold text-[#EEF1F6] transition-colors hover:border-[#8FB4E3]/50 hover:bg-[#1F3963] hover:text-[#8FB4E3] sm:w-auto"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
               <path d="M8 3.5v9M3.5 8h9" />
@@ -703,15 +705,15 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               maxTilt={4}
               className="siaga-glossy-card h-full min-w-0 rounded-[20px] p-5 sm:p-6"
             >
-              <dt className="text-[13px] font-medium text-[#475569]">{item.label}</dt>
+              <dt className="text-[13px] font-medium text-[#8793A8]">{item.label}</dt>
               <dd className="mt-2">
                 {evaluation ? (
                   <CleardayFigure value={item.value} toneClass={item.toneClass} />
                 ) : (
-                  <span className="text-[24px] font-semibold text-[#475569]">-</span>
+                  <span className="text-[24px] font-semibold text-[#8793A8]">-</span>
                 )}
               </dd>
-              <dd className="mt-2 text-[12px] leading-snug tabular-nums text-[#475569]">{item.note}</dd>
+              <dd className="mt-2 text-[12px] leading-snug tabular-nums text-[#8793A8]">{item.note}</dd>
             </InteractiveTiltCard>
           </ScrollFadeUp>
         ))}
@@ -720,7 +722,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       {/* Sub-Portal Clean Text Tabs */}
       <nav
         aria-label="Sub-menu workspace UMKM"
-        className="no-print mt-8 flex flex-nowrap gap-6 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:overflow-visible"
+        className="no-print mt-8 flex flex-nowrap gap-6 overflow-x-auto border-b border-[#27406B] sm:flex-wrap sm:overflow-visible"
       >
         {[
           { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
@@ -735,8 +737,8 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               aria-current={active ? 'page' : undefined}
               className={`siaga-nav-link-clean -mb-px shrink-0 whitespace-nowrap border-b-2 pb-3 pt-1 text-[14px] ${
                 active
-                  ? 'border-[#2563EB] font-semibold text-[#1249B8]'
-                  : 'border-transparent font-medium text-[#475569] hover:text-[#0F172A]'
+                  ? 'border-[#8FB4E3] font-semibold text-[#8FB4E3]'
+                  : 'border-transparent font-medium text-[#8793A8] hover:text-[#EEF1F6]'
               }`}
             >
               {tab.label}
@@ -748,13 +750,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       {error && (
         <div
           role="alert"
-          className="no-print mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[14px] font-medium text-[#C5221F]"
+          className="no-print mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#FCA5A5]/30 bg-[#3D1522] px-4 py-3 text-[14px] font-medium text-[#FCA5A5]"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => loadWorkspace(activeUmkmId, simPlafon, simTenor)}
-            className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#C5221F] px-4 text-[13px] font-medium text-[#FFFFFF]"
+            className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#FCA5A5] px-4 text-[13px] font-bold text-[#0C1B33]"
           >
             Muat Ulang Data
           </button>
@@ -766,9 +768,9 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           <WorkspaceSkeleton />
         </div>
       ) : !summary ? (
-        <div className="mt-6 rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-10 text-center">
-          <p className="text-[16px] font-semibold text-[#0F172A]">Data UMKM belum tersedia</p>
-          <p className="mt-1.5 text-[14px] text-[#475569]">
+        <div className="mt-6 rounded-[20px] border border-[#27406B] bg-[#16294A] p-10 text-center">
+          <p className="text-[16px] font-semibold text-[#EEF1F6]">Data UMKM belum tersedia</p>
+          <p className="mt-1.5 text-[14px] text-[#8793A8]">
             Pastikan server backend berjalan dan skema database sudah terpasang
           </p>
         </div>
@@ -777,16 +779,16 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           {/* Priority Action Recommendations & Monthly Cashflow Trend */}
           <ScrollFadeUp className="no-print">
             <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
+            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="siaga-section-h2">
                   Langkah Prioritas Peningkatan Skor KUR
                 </h2>
-                <span className="inline-flex h-6 items-center rounded-full bg-[#F4F7FC] px-2.5 text-[12px] font-medium tabular-nums text-[#475569]">
+                <span className="inline-flex h-6 items-center rounded-full border border-[#27406B] bg-[#0C1B33] px-2.5 text-[12px] font-medium tabular-nums text-[#8FB4E3]">
                   Skor Saat Ini: {evaluation.readiness_score}/100
                 </span>
               </div>
-              <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
+              <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#8793A8]">
                 Rekomendasi langkah paling berdampak berdasarkan catatan kas usaha Anda
               </p>
 
@@ -795,23 +797,23 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   {summary.action_items.map((act) => (
                     <div
                       key={act.id}
-                      className="flex flex-col justify-between rounded-[14px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]"
+                      className="flex flex-col justify-between rounded-[14px] bg-[#0C1B33] p-4 ring-1 ring-[#27406B]"
                     >
                       <div>
-                        <span className="inline-flex h-6 items-center rounded-full bg-[#E8F1FF] px-2.5 text-[12px] font-semibold text-[#1249B8]">
+                        <span className="inline-flex h-6 items-center rounded-full border border-[#8FB4E3]/30 bg-[#1F3963] px-2.5 text-[12px] font-semibold text-[#8FB4E3]">
                           {act.impact}
                         </span>
-                        <h3 className="mt-2.5 text-[14px] font-semibold leading-snug text-[#0F172A]">
+                        <h3 className="mt-2.5 text-[15px] font-bold leading-snug text-[#EEF1F6]">
                           {act.title}
                         </h3>
-                        <p className="mt-1.5 text-[12px] leading-relaxed text-[#475569]">
+                        <p className="mt-1.5 text-[12px] leading-relaxed text-[#8793A8]">
                           {act.description}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleActionClick(act)}
-                        className="mt-4 inline-flex min-h-[40px] w-fit items-center rounded-[10px] bg-[#0F172A] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+                        className="mt-4 inline-flex min-h-[40px] w-fit items-center rounded-[10px] bg-[#8FB4E3] px-4 text-[12px] font-bold text-[#0C1B33] transition-colors hover:bg-[#A8C6ED]"
                       >
                         {act.cta_label}
                       </button>
@@ -819,30 +821,30 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   ))}
                 </div>
               ) : (
-                <div className="mt-4 rounded-[14px] bg-[#DFF5E4] p-4 text-[13px] font-medium leading-relaxed text-[#176B39]">
+                <div className="mt-4 rounded-[14px] border border-[#34D399]/30 bg-[#0D3B2E] p-4 text-[13px] font-medium leading-relaxed text-[#6EE7B7]">
                   Seluruh indikator pembukuan, persetujuan pemilik, legalitas, dan izin bank sudah lengkap.
                 </div>
               )}
             </div>
 
             {/* Monthly Cashflow Question-Driven Chart */}
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
+            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8 lg:col-span-5">
               <h2 className="siaga-section-h2">
                 Bagaimana Perbandingan Omzet &amp; Beban per Bulan?
               </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-4 text-[12px] font-medium text-[#475569]">
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-[12px] font-medium text-[#8793A8]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#8FB4E3]" />
                   <span>Omzet Usaha</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#475569]" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#526583]" />
                   <span>Beban Operasional</span>
                 </span>
               </div>
 
               {monthlyTrends.length === 0 ? (
-                <p className="mt-6 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] leading-relaxed text-[#475569]">
+                <p className="mt-6 rounded-[14px] border border-[#27406B] bg-[#0C1B33] p-4 text-[13px] leading-relaxed text-[#8793A8]">
                   Belum ada riwayat transaksi bulanan. Catat transaksi pertama di panel Pembukuan Cepat.
                 </p>
               ) : (
@@ -853,31 +855,31 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     return (
                       <div key={m.month_key} className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2 text-[12px]">
-                          <span className="font-semibold text-[#0F172A]">{m.month_label}</span>
-                          <span className="font-semibold tabular-nums text-[#176B39]">
+                          <span className="font-semibold text-[#EEF1F6]">{m.month_label}</span>
+                          <span className="font-semibold tabular-nums text-[#6EE7B7]">
                             Laba: {formatIdr(m.net_profit)}
                           </span>
                         </div>
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2.5">
-                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#F4F7FC]">
+                            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#0C1B33]">
                               <div
-                                className="h-full rounded-full bg-[#2563EB]"
+                                className="h-full rounded-full bg-[#8FB4E3]"
                                 style={{ width: `${incPct}%` }}
                               />
                             </div>
-                            <span className="w-28 shrink-0 text-right text-[12px] font-medium tabular-nums text-[#0F172A]">
+                            <span className="w-28 shrink-0 text-right text-[12px] font-medium tabular-nums text-[#EEF1F6]">
                               {formatIdr(m.income)}
                             </span>
                           </div>
                           <div className="flex items-center gap-2.5">
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F4F7FC]">
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#0C1B33]">
                               <div
-                                className="h-full rounded-full bg-[#475569]"
+                                className="h-full rounded-full bg-[#526583]"
                                 style={{ width: `${expPct}%` }}
                               />
                             </div>
-                            <span className="w-28 shrink-0 text-right text-[12px] tabular-nums text-[#475569]">
+                            <span className="w-28 shrink-0 text-right text-[12px] tabular-nums text-[#8793A8]">
                               {formatIdr(m.expense)}
                             </span>
                           </div>
@@ -954,13 +956,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         /* TAB 2: LAPORAN LABA RUGI & ESTIMASI PPH FINAL UMKM */
         <ScrollFadeUp className="mt-6 space-y-6 print:mt-0">
           <section className="space-y-6">
-          <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DCE4F0] pb-6">
+          <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8 print:border-0 print:bg-[#FFFFFF] print:p-0">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#27406B] pb-6 print:border-[#DCE4F0]">
               <div>
-                <h2 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
+                <h2 className="text-[22px] font-bold leading-[1.2] tracking-[0.01em] text-[#EEF1F6] print:text-[#0F172A]">
                   Laporan Laba Rugi &amp; Estimasi Pajak UMKM
                 </h2>
-                <p className="mt-1.5 text-[14px] leading-relaxed tabular-nums text-[#475569]">
+                <p className="mt-1.5 text-[14px] leading-relaxed tabular-nums text-[#8793A8] print:text-[#475569]">
                   {profile.business_name} | Pemilik: {profile.owner_name} | Periode tercatat:{' '}
                   {evaluation.months_recorded} bulan ({evaluation.total_transactions} transaksi)
                 </p>
@@ -968,7 +970,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="no-print clearday-btn-primary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] px-5 text-[14px] font-medium"
+                className="no-print clearday-btn-primary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] px-5 text-[14px] font-bold"
               >
                 Cetak / Simpan PDF Laporan
               </button>
@@ -976,50 +978,50 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-7">
-                <h3 className="text-[15px] font-semibold text-[#0F172A]">
+                <h3 className="text-[16px] font-bold text-[#EEF1F6] print:text-[#0F172A]">
                   Ringkasan Laba Rugi Operasional
                 </h3>
-                <dl className="print-avoid-break divide-y divide-[#DCE4F0] rounded-[16px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]">
+                <dl className="print-avoid-break divide-y divide-[#27406B] rounded-[16px] bg-[#0C1B33] p-4 ring-1 ring-[#27406B] print:divide-[#DCE4F0] print:bg-[#F4F7FC] print:ring-[#DCE4F0]">
                   <div className="flex items-center justify-between py-2.5 text-[14px]">
-                    <dt className="text-[#475569]">Total Pendapatan / Omzet Usaha</dt>
-                    <dd className="font-semibold tabular-nums text-[#0F172A]">
+                    <dt className="text-[#8793A8] print:text-[#475569]">Total Pendapatan / Omzet Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                       {formatIdr(evaluation.total_income)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[14px]">
-                    <dt className="text-[#475569]">Total Beban Operasional Usaha</dt>
-                    <dd className="font-semibold tabular-nums text-[#0F172A]">
+                    <dt className="text-[#8793A8] print:text-[#475569]">Total Beban Operasional Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                       ({formatIdr(evaluation.total_expense)})
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-3 text-[15px]">
-                    <dt className="font-semibold text-[#0F172A]">Laba Bersih Operasional</dt>
-                    <dd className="font-semibold tabular-nums text-[#176B39]">
+                    <dt className="font-semibold text-[#EEF1F6] print:text-[#0F172A]">Laba Bersih Operasional</dt>
+                    <dd className="font-semibold tabular-nums text-[#6EE7B7] print:text-[#176B39]">
                       {formatIdr(evaluation.net_profit)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[14px]">
-                    <dt className="text-[#475569]">Margin Laba Bersih Usaha</dt>
-                    <dd className="font-semibold tabular-nums text-[#1249B8]">
+                    <dt className="text-[#8793A8] print:text-[#475569]">Margin Laba Bersih Usaha</dt>
+                    <dd className="font-semibold tabular-nums text-[#8FB4E3] print:text-[#1249B8]">
                       {formatPercent(evaluation.profit_margin_percent)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[14px]">
-                    <dt className="text-[#475569]">
+                    <dt className="text-[#8793A8] print:text-[#475569]">
                       Pengeluaran Pribadi / Prive (Dipisahkan dari Beban Usaha)
                     </dt>
-                    <dd className="font-semibold tabular-nums text-[#C5221F]">
+                    <dd className="font-semibold tabular-nums text-[#FCA5A5] print:text-[#C5221F]">
                       {formatIdr(evaluation.total_prive)}
                     </dd>
                   </div>
                 </dl>
 
                 {/* Top Categories */}
-                <h3 className="pt-3 text-[15px] font-semibold text-[#0F172A]">
+                <h3 className="pt-3 text-[16px] font-bold text-[#EEF1F6] print:text-[#0F172A]">
                   Komposisi Kategori Kas Terbesar
                 </h3>
                 {summary.top_categories && summary.top_categories.length > 0 ? (
-                  <div className="divide-y divide-[#DCE4F0] rounded-[16px] border border-[#DCE4F0] bg-[#FFFFFF]">
+                  <div className="divide-y divide-[#27406B] rounded-[16px] border border-[#27406B] bg-[#0C1B33] print:divide-[#DCE4F0] print:border-[#DCE4F0] print:bg-[#FFFFFF]">
                     {summary.top_categories.map((cat) => {
                       const meta = TX_TYPE_META[cat.tx_type] || TX_TYPE_META.EXPENSE;
                       return (
@@ -1031,10 +1033,10 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                             <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${meta.badgeClass}`}>
                               {meta.label}
                             </span>
-                            <span className="font-medium text-[#0F172A]">{cat.category}</span>
-                            <span className="tabular-nums text-[#475569]">({cat.tx_count}x)</span>
+                            <span className="font-medium text-[#EEF1F6] print:text-[#0F172A]">{cat.category}</span>
+                            <span className="tabular-nums text-[#8793A8] print:text-[#475569]">({cat.tx_count}x)</span>
                           </div>
-                          <span className="font-semibold tabular-nums text-[#0F172A]">
+                          <span className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                             {formatIdr(cat.total_amount)}
                           </span>
                         </div>
@@ -1042,18 +1044,18 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     })}
                   </div>
                 ) : (
-                  <p className="text-[13px] text-[#475569]">Belum ada rincian kategori transaksi.</p>
+                  <p className="text-[13px] text-[#8793A8]">Belum ada rincian kategori transaksi.</p>
                 )}
               </div>
 
               {/* PPh Final UMKM 0.5% Card */}
               <div className="lg:col-span-5">
-                <div className="print-avoid-break rounded-[20px] bg-[#F4F7FC] p-6">
+                <div className="print-avoid-break rounded-[20px] border border-[#27406B] bg-[#0C1B33] p-6 print:border-[#DCE4F0] print:bg-[#F4F7FC]">
                   <span
                     className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${
                       Number(evaluation.estimated_pph_final) > 0
-                        ? 'bg-[#E8F1FF] text-[#1249B8]'
-                        : 'bg-[#DFF5E4] text-[#176B39]'
+                        ? 'bg-[#1F3963] text-[#8FB4E3] ring-1 ring-[#8FB4E3]/30'
+                        : 'bg-[#0D3B2E] text-[#6EE7B7] ring-1 ring-[#34D399]/30'
                     }`}
                   >
                     {Number(evaluation.estimated_pph_final) > 0
@@ -1061,43 +1063,43 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       : 'Bebas PPh Final (Di Bawah Ambang)'}
                   </span>
 
-                  <h3 className="mt-3 text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#0F172A]">
+                  <h3 className="mt-3 text-[18px] font-bold leading-[1.2] tracking-[0.01em] text-[#EEF1F6] print:text-[#0F172A]">
                     Estimasi PPh Final UMKM 0,5% (PP 55/2022)
                   </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#8793A8] print:text-[#475569]">
                     Wajib Pajak Orang Pribadi UMKM mendapat fasilitas bebas PPh Final untuk peredaran
                     bruto (omzet) sampai Rp 500.000.000 per tahun. Pajak 0,5% hanya dihitung atas
                     selisih di atas ambang tersebut.
                   </p>
 
-                  <dl className="mt-4 space-y-2.5 rounded-[14px] bg-[#FFFFFF] p-4 text-[13px]">
+                  <dl className="mt-4 space-y-2.5 rounded-[14px] border border-[#27406B] bg-[#16294A] p-4 text-[13px] print:border-[#DCE4F0] print:bg-[#FFFFFF]">
                     <div className="flex items-center justify-between">
-                      <dt className="text-[#475569]">Kategori Wajib Pajak</dt>
-                      <dd className="font-semibold text-[#0F172A]">
+                      <dt className="text-[#8793A8] print:text-[#475569]">Kategori Wajib Pajak</dt>
+                      <dd className="font-semibold text-[#EEF1F6] print:text-[#0F172A]">
                         {profile.taxpayer_type === 'BADAN_USAHA' ? 'Badan Usaha' : 'Orang Pribadi'}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-[#475569]">Omzet Tahun Berjalan</dt>
-                      <dd className="font-semibold tabular-nums text-[#0F172A]">
+                      <dt className="text-[#8793A8] print:text-[#475569]">Omzet Tahun Berjalan</dt>
+                      <dd className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                         {formatIdr(evaluation.current_year_income)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-[#475569]">Ambang Bebas Pajak</dt>
-                      <dd className="font-semibold tabular-nums text-[#0F172A]">
+                      <dt className="text-[#8793A8] print:text-[#475569]">Ambang Bebas Pajak</dt>
+                      <dd className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                         {formatIdr(evaluation.tax_exempt_threshold)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-[#475569]">Dasar Omzet Kena Pajak</dt>
-                      <dd className="font-semibold tabular-nums text-[#0F172A]">
+                      <dt className="text-[#8793A8] print:text-[#475569]">Dasar Omzet Kena Pajak</dt>
+                      <dd className="font-semibold tabular-nums text-[#EEF1F6] print:text-[#0F172A]">
                         {formatIdr(evaluation.taxable_income)}
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between border-t border-[#DCE4F0] pt-2.5 text-[15px]">
-                      <dt className="font-semibold text-[#0F172A]">Estimasi PPh Final (0,5%)</dt>
-                      <dd className="font-semibold tabular-nums text-[#1249B8]">
+                    <div className="flex items-center justify-between border-t border-[#27406B] pt-2.5 text-[15px] print:border-[#DCE4F0]">
+                      <dt className="font-semibold text-[#EEF1F6] print:text-[#0F172A]">Estimasi PPh Final (0,5%)</dt>
+                      <dd className="font-semibold tabular-nums text-[#8FB4E3] print:text-[#1249B8]">
                         {formatIdr(evaluation.estimated_pph_final)}
                       </dd>
                     </div>
@@ -1114,12 +1116,12 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <form
             onSubmit={handleSaveSettings}
-            className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7"
+            className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8 lg:col-span-7"
           >
             <h2 className="siaga-section-h2">
               Identitas Usaha, Pajak &amp; Izin Berbagi ke Bank
             </h2>
-            <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
+            <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#8793A8]">
               Informasi ini digunakan pada Dossier KUR Siap-Bank, pemetaan kecamatan Pembina UMKM, dan pengaturan akses mitra bank.
             </p>
 
@@ -1127,7 +1129,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               <div className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="set-business" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-business" className="text-[13px] font-medium text-[#EEF1F6]">
                       Nama Usaha
                     </label>
                     <input
@@ -1138,11 +1140,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, business_name: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="set-owner" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-owner" className="text-[13px] font-medium text-[#EEF1F6]">
                       Nama Pemilik
                     </label>
                     <input
@@ -1153,14 +1155,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, owner_name: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="set-sector" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-sector" className="text-[13px] font-medium text-[#EEF1F6]">
                       Kategori / Sektor Usaha
                     </label>
                     <input
@@ -1171,11 +1173,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, sector: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="set-district" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-district" className="text-[13px] font-medium text-[#EEF1F6]">
                       Kecamatan Wilayah Usaha
                     </label>
                     <select
@@ -1184,7 +1186,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, district: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     >
                       {DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -1197,7 +1199,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="set-address" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-address" className="text-[13px] font-medium text-[#EEF1F6]">
                       Alamat Tempat Usaha
                     </label>
                     <input
@@ -1208,11 +1210,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                         setSettingsDraft((prev) => ({ ...prev, address: e.target.value }))
                       }
                       placeholder="Contoh: Jl. Tubagus Ismail No. 24"
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] placeholder:text-[#8793A8] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="set-phone" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-phone" className="text-[13px] font-medium text-[#EEF1F6]">
                       Nomor Telepon / WhatsApp Usaha
                     </label>
                     <input
@@ -1223,14 +1225,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                         setSettingsDraft((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="0812xxxxxxxx"
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] placeholder:text-[#8793A8] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
-                    <label htmlFor="set-taxpayer" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-taxpayer" className="text-[13px] font-medium text-[#EEF1F6]">
                       Kategori Wajib Pajak
                     </label>
                     <select
@@ -1239,14 +1241,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, taxpayer_type: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     >
                       <option value="ORANG_PRIBADI">Orang Pribadi</option>
                       <option value="BADAN_USAHA">Badan Usaha (CV/PT)</option>
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="set-plafon" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-plafon" className="text-[13px] font-medium text-[#EEF1F6]">
                       Target Plafon KUR (Rp)
                     </label>
                     <input
@@ -1260,11 +1262,11 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, target_plafon: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] tabular-nums text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="set-tenor" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="set-tenor" className="text-[13px] font-medium text-[#EEF1F6]">
                       Tenor Rencana
                     </label>
                     <select
@@ -1273,7 +1275,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, target_tenor: e.target.value }))
                       }
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     >
                       {TENOR_OPTIONS.map((m) => (
                         <option key={m} value={String(m)}>
@@ -1285,8 +1287,8 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </div>
 
                 {/* Legalitas Checklist */}
-                <fieldset className="rounded-[16px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]">
-                  <legend className="px-1 text-[13px] font-semibold text-[#0F172A]">
+                <fieldset className="rounded-[16px] bg-[#0C1B33] p-4 ring-1 ring-[#27406B]">
+                  <legend className="px-1 text-[13px] font-semibold text-[#EEF1F6]">
                     Kelengkapan Legalitas Usaha
                   </legend>
                   <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -1297,7 +1299,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     ].map((doc) => (
                       <label
                         key={doc.key}
-                        className="flex min-h-[44px] items-center gap-2.5 rounded-[12px] bg-[#FFFFFF] px-3 py-2 text-[13px] font-medium text-[#0F172A] ring-1 ring-[#DCE4F0]"
+                        className="flex min-h-[44px] items-center gap-2.5 rounded-[12px] bg-[#16294A] px-3 py-2 text-[13px] font-medium text-[#EEF1F6] ring-1 ring-[#27406B]"
                       >
                         <input
                           type="checkbox"
@@ -1308,7 +1310,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                               [doc.key]: e.target.checked,
                             }))
                           }
-                          className="h-4 w-4 accent-[#2563EB]"
+                          className="h-4 w-4 accent-[#8FB4E3]"
                         />
                         <span>{doc.label}</span>
                       </label>
@@ -1317,7 +1319,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </fieldset>
 
                 {/* Bank Consent Toggle */}
-                <div className="rounded-[18px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-4">
+                <div className="rounded-[18px] border border-[#8FB4E3]/35 bg-[#1F3963]/85 p-4">
                   <label className="flex min-h-[44px] items-start gap-3">
                     <input
                       type="checkbox"
@@ -1325,13 +1327,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       onChange={(e) =>
                         setSettingsDraft((prev) => ({ ...prev, bank_consent: e.target.checked }))
                       }
-                      className="mt-1 h-5 w-5 shrink-0 accent-[#2563EB]"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[#8FB4E3]"
                     />
                     <span>
-                      <span className="block text-[14px] font-semibold text-[#0F172A]">
-                        Izinkan Mitra Bank Penyalur KUR meninjau profil kelayakan & Dossier KUR usaha saya
+                      <span className="block text-[14px] font-semibold text-[#EEF1F6]">
+                        Izinkan Mitra Bank Penyalur KUR meninjau profil kelayakan &amp; Dossier KUR usaha saya
                       </span>
-                      <span className="mt-1 block text-[12px] leading-relaxed text-[#475569]">
+                      <span className="mt-1 block text-[12px] leading-relaxed text-[#8793A8]">
                         Analis bank hanya melihat identitas usaha, skor kelayakan, dan ringkasan
                         Dossier KUR Anda. Catatan transaksi harian mentah tidak pernah dibagikan.
                       </span>
@@ -1343,7 +1345,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[15px] font-medium"
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[15px] font-bold"
                   >
                     {savingSettings ? 'Menyimpan Perubahan' : 'Simpan Profil & Pengaturan Izin'}
                   </button>
@@ -1354,21 +1356,21 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
           {/* Bank Review Status Side Card */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
+            <div className="rounded-[20px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8">
               <h3 className="siaga-section-h2">
                 Status Peninjauan Mitra Bank
               </h3>
-              <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-[#475569]">
+              <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-[#8793A8]">
                 Pembaruan langsung dari meja analis KUR perbankan atas berkas yang Anda izinkan.
               </p>
 
               {!profile.bank_consent ? (
-                <div className="mt-4 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] leading-relaxed text-[#475569]">
-                  Izin berbagi berkas ke mitra bank saat ini <strong>Nonaktif</strong>. Usaha Anda
+                <div className="mt-4 rounded-[14px] border border-[#27406B] bg-[#0C1B33] p-4 text-[13px] leading-relaxed text-[#8793A8]">
+                  Izin berbagi berkas ke mitra bank saat ini <strong className="text-[#EEF1F6]">Nonaktif</strong>. Usaha Anda
                   tidak ditampilkan di daftar pengajuan Portal Mitra Bank.
                 </div>
               ) : summary.bank_review ? (
-                <div className="mt-4 space-y-3 rounded-[14px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]">
+                <div className="mt-4 space-y-3 rounded-[14px] bg-[#0C1B33] p-4 ring-1 ring-[#27406B]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     {bankReviewMeta && (
                       <span className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${bankReviewMeta.badgeClass}`}>
@@ -1376,29 +1378,29 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       </span>
                     )}
                     {summary.bank_review.reviewed_at && (
-                      <span className="text-[12px] text-[#475569]">
+                      <span className="text-[12px] text-[#8793A8]">
                         {formatDateTimeId(summary.bank_review.reviewed_at)}
                       </span>
                     )}
                   </div>
                   {summary.bank_review.reviewed_plafon && (
-                    <p className="text-[14px] font-semibold tabular-nums text-[#0F172A]">
+                    <p className="text-[14px] font-semibold tabular-nums text-[#EEF1F6]">
                       Plafon Ditinjau: {formatIdr(summary.bank_review.reviewed_plafon)} (
                       {summary.bank_review.reviewed_tenor} bulan)
                     </p>
                   )}
-                  <p className="text-[13px] text-[#475569]">
+                  <p className="text-[13px] text-[#8793A8]">
                     {summary.bank_review.reviewer_note ||
                       'Berkas Anda sudah masuk antrean peninjauan analis KUR mitra bank.'}
                   </p>
                   {summary.bank_review.reviewer_name && (
-                    <p className="text-[12px] font-medium text-[#0F172A]">
+                    <p className="text-[12px] font-medium text-[#EEF1F6]">
                       Analis: {summary.bank_review.reviewer_name}
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="mt-4 rounded-[16px] bg-[#E8F1FF] p-4 text-[13px] text-[#1249B8]">
+                <div className="mt-4 rounded-[14px] border border-[#8FB4E3]/30 bg-[#1F3963] p-4 text-[13px] text-[#8FB4E3]">
                   Izin akses mitra bank aktif. Menunggu peninjauan dari analis KUR mitra perbankan.
                 </div>
               )}
@@ -1426,25 +1428,25 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 newProfileBtnRef.current?.focus();
               }
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1328]/50 px-4 py-6 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#060E1C]/75 px-4 py-6 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.985 }}
               transition={{ duration: 0.22 }}
-              className="clearday-float-shadow w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8"
+              className="clearday-float-shadow w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#27406B] bg-[#16294A] p-6 sm:p-8"
               style={{ maxHeight: 'calc(100vh - 2rem)' }}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2
                     id="new-profile-modal-title"
-                    className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-[22px]"
+                    className="text-[22px] font-bold leading-[1.2] tracking-[0.01em] text-[#EEF1F6]"
                   >
                     Buat Profil Usaha Baru
                   </h2>
-                  <p className="mt-1.5 max-w-[55ch] text-[14px] leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 max-w-[55ch] text-[14px] leading-relaxed text-[#8793A8]">
                     Tambahkan unit usaha baru untuk pembukuan terpisah dan simulasi KUR.
                   </p>
                 </div>
@@ -1456,7 +1458,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     newProfileBtnRef.current?.focus();
                   }}
                   aria-label="Tutup form profil baru"
-                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] bg-[#F4F7FC] text-[#0F172A]"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[10px] border border-[#27406B] bg-[#0C1B33] text-[#EEF1F6] hover:bg-[#1F3963]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="h-4 w-4">
                     <path d="M4 4l8 8M12 4l-8 8" />
@@ -1466,7 +1468,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
               <form onSubmit={handleSubmitNewProfile} className="mt-5 space-y-4">
                 <div>
-                  <label htmlFor="new-business-name" className="text-[13px] font-medium text-[#0F172A]">
+                  <label htmlFor="new-business-name" className="text-[13px] font-medium text-[#EEF1F6]">
                     Nama Usaha
                   </label>
                   <input
@@ -1478,13 +1480,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     value={newBusinessName}
                     onChange={(e) => setNewBusinessName(e.target.value)}
                     placeholder="Contoh: Warung Kopi Nusantara"
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] placeholder:text-[#8793A8] focus:border-2 focus:border-[#8FB4E3]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="new-owner-name" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="new-owner-name" className="text-[13px] font-medium text-[#EEF1F6]">
                       Nama Pemilik
                     </label>
                     <input
@@ -1495,18 +1497,18 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       value={newOwnerName}
                       onChange={(e) => setNewOwnerName(e.target.value)}
                       placeholder="Contoh: Bapak Andi Pratama"
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] placeholder:text-[#8793A8] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="new-district" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="new-district" className="text-[13px] font-medium text-[#EEF1F6]">
                       Kecamatan
                     </label>
                     <select
                       id="new-district"
                       value={newDistrict}
                       onChange={(e) => setNewDistrict(e.target.value)}
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     >
                       {DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -1518,7 +1520,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </div>
 
                 <div>
-                  <label htmlFor="new-business-sector" className="text-[13px] font-medium text-[#0F172A]">
+                  <label htmlFor="new-business-sector" className="text-[13px] font-medium text-[#EEF1F6]">
                     Sektor Usaha
                   </label>
                   <input
@@ -1529,13 +1531,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                     value={newSector}
                     onChange={(e) => setNewSector(e.target.value)}
                     placeholder="Contoh: Kuliner & Minuman"
-                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                    className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] placeholder:text-[#8793A8] focus:border-2 focus:border-[#8FB4E3]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="new-target-plafon" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="new-target-plafon" className="text-[13px] font-medium text-[#EEF1F6]">
                       Target Plafon KUR (Rp)
                     </label>
                     <input
@@ -1547,18 +1549,18 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       required
                       value={newTargetPlafon}
                       onChange={(e) => setNewTargetPlafon(e.target.value)}
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] tabular-nums text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] tabular-nums text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="new-target-tenor" className="text-[13px] font-medium text-[#0F172A]">
+                    <label htmlFor="new-target-tenor" className="text-[13px] font-medium text-[#EEF1F6]">
                       Tenor Rencana
                     </label>
                     <select
                       id="new-target-tenor"
                       value={newTargetTenor}
                       onChange={(e) => setNewTargetTenor(e.target.value)}
-                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#DCE4F0] bg-[#FFFFFF] px-4 text-[16px] text-[#0F172A] focus:border-2 focus:border-[#2563EB]"
+                      className="mt-1.5 h-12 w-full rounded-[14px] border border-[#27406B] bg-[#0C1B33] px-4 text-[16px] text-[#EEF1F6] focus:border-2 focus:border-[#8FB4E3]"
                     >
                       {TENOR_OPTIONS.map((months) => (
                         <option key={months} value={String(months)}>
@@ -1570,7 +1572,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                 </div>
 
                 {formError && (
-                  <div role="alert" className="rounded-[14px] bg-[#FDE7E5] px-4 py-3 text-[13px] font-medium text-[#C5221F]">
+                  <div role="alert" className="rounded-[14px] border border-[#FCA5A5]/30 bg-[#3D1522] px-4 py-3 text-[13px] font-medium text-[#FCA5A5]">
                     {formError}
                   </div>
                 )}
@@ -1582,14 +1584,14 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       setCreateOpen(false);
                       newProfileBtnRef.current?.focus();
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#F4F7FC] px-5 text-[14px] font-medium text-[#0F172A]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[#27406B] bg-[#0C1B33] px-5 text-[14px] font-medium text-[#EEF1F6] hover:bg-[#1F3963]"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={creatingProfile}
-                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[14px] font-medium"
+                    className="clearday-btn-primary inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[14px] font-bold"
                   >
                     {creatingProfile ? 'Menyimpan' : 'Simpan & Aktifkan Profil'}
                   </button>

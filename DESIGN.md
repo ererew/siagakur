@@ -1,42 +1,50 @@
-# DESIGN.md - SiagaKur Design System (Clean Blue Fintech)
+# DESIGN.md - SiagaKur Design System (Midnight Navy — Palet 04)
 
-Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (sticky header, *color-blocking* selang-seling, tipografi **Satoshi + Inter**, dan *layered-micro shadows*) dengan palet **Clean Fintech Blue** yang bersih, terpercaya, dan berkontras tinggi.
+Spesifikasi sistem desain resmi frontend **SiagaKur** (`client/`), memadukan arsitektur layout modern (floating Liquid Glass header gelap, *color-blocking* 60/30/10, sistem tipografi 4-lapis **Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono**, dan *layered-micro shadows*) dengan palet **Midnight Navy (Navy & Biru Perak)** yang tenang, aman, dan berwibawa ala institusi finansial B2B.
 
 ## 1. Filosofi Visual
-- **Atmosfer:** Bersih, modern, tenang, dan profesional ala aplikasi perbankan digital. Menggunakan kanvas putih bersih (`#FFFFFF`), lapisan biru-abu lembut (`#F4F7FC`, `#EBF2FE`), aksen biru kobalt (`#2563EB`), dan tinta biru-slate gelap (`#0F172A`, `#1E293B`).
-- **Strategi Kedalaman (*Layered-Micro*):** Hirarki dibentuk lewat *color-blocking* (`#FFFFFF` -> `#F4F7FC` -> `#EBF2FE` -> `#0B1328` footer) ditambah bayangan mikro lembut berbasis slate gelap (`rgba(15, 23, 42, ...)`).
-- **Tipografi:** **Satoshi** (Display, Heading, Nav, Tombol, Body) dengan *tight negative letter-spacing* (`-0.025em` s/d `-0.035em`) pada judul besar, dipadukan **Inter** untuk caption, label sekunder, dan angka finansial (`tabular-nums`).
+- **Atmosfer:** Biru tua pekat (`#0C1B33`) memberi rasa aman dan profesional, permukaan kartu navy (`#16294A`) menjaga kedalaman visual tanpa kebisingan, dan aksen biru perak dingin (`#8FB4E3`) menjaga tampilan tetap bersih, modern, dan berkontras tinggi.
+- **Proporsi 60 / 30 / 10:** 60% Latar `#0C1B33` -> 30% Permukaan `#16294A` -> 10% Aksen `#8FB4E3` (CTA utama dengan teks gelap `#0C1B33`, rasio kontras 9,6:1 WCAG AAA).
+- **Tipografi 4-Lapis:** **Bebas Neue** (Display utama H1 & Hero), **Barlow Condensed** (Subjudul H2/H3, tombol CTA, & tautan navigasi), **Barlow** (Paragraf isi, formulir, daftar, dan prosa umum), serta **JetBrains Mono** (Kode, rute RBAC, dan detail teknis monospace).
 
-## 2. Token Warna Clean Blue
+## 2. Token Warna Midnight Navy (Palet 04)
 | Peran | Hex | Penggunaan |
 |---|---|---|
-| `canvas` | `#FFFFFF` | Latar halaman utama dan kartu besar |
-| `surface` | `#F4F7FC` | Kartu fitur, panel, dan blok informasi |
-| `surface-alt` | `#EBF2FE` | Pita *color-blocking* selang-seling |
-| `primary` | `#E8F1FF` | Isi tombol kapsul primer dan highlight aktif |
-| `on-primary` | `#1249B8` | Teks kontras tinggi di atas `primary` (7,1:1 WCAG AA) |
-| `accent-1` | `#2563EB` | Aksen CTA, hover link, garis progres, fokus |
-| `accent-hover` | `#1D4ED8` | Hover tombol dan focus outline |
-| `accent-2` | `#1E293B` | Tombol solid sekunder |
-| `ink` | `#0F172A` | Judul utama, display, dan tombol solid gelap |
-| `body` | `#1E293B` | Teks paragraf utama |
-| `muted` | `#475569` | Teks sekunder & caption |
-| `faint` | `#64748B` | Placeholder & label tersier |
-| `border` | `#DCE4F0` | Border halus 1px pada kartu & input |
-| `footer-bg` | `#0B1328` | Latar penuh footer gelap midnight navy |
-| `footer-fg` | `#F8FAFC` | Teks utama footer gelap |
-| `success` | `#176B39` / `#DFF5E4` | Status terverifikasi / pemasukan / disetujui |
-| `error` | `#C5221F` / `#FDE7E5` | Status prive / peringatan / ditolak |
+| `canvas` (Latar 60%) | `#0C1B33` | Latar halaman utama, kanvas body, input, well dalam |
+| `surface` (Permukaan 30%) | `#16294A` | Kartu, panel, modal, tabel, navbar Liquid Glass gelap |
+| `surface-alt` | `#10223F` / `#1B3259` | Pita *color-blocking*, header tabel, hover baris |
+| `ink` (Teks Utama) | `#EEF1F6` | Judul, isi utama, angka finansial (`tabular-nums`) |
+| `accent` (Aksen 10%) | `#8FB4E3` | Tombol CTA utama (teks `#0C1B33`), link aktif, progres, fokus |
+| `accent-hover` | `#A8C6ED` | Hover tombol CTA & highlight interaktif |
+| `muted` (Redup) | `#8793A8` | Subteks, caption, label sekunder, placeholder |
+| `border` | `#27406B` | Border halus 1px pada kartu, input, & divider |
+| `footer-bg` | `#081326` | Latar penuh footer gelap |
+| `success` | `#6EE7B7` / `#0D3B2E` | Status terverifikasi / pemasukan / disetujui |
+| `warning` | `#FCD34D` / `#3B2B10` | Status perlu revisi / perlu tinjauan |
+| `error` | `#FCA5A5` / `#3D1522` | Status prive / peringatan / ditolak |
 
-## 3. Tipografi Terukur (Satoshi + Inter)
-| Kelas | Ukuran (Mobile -> Desktop) | Weight | Line Height | Letter Spacing | Penggunaan |
-|---|---|---|---|---|---|
-| `.nera-display-xxl` | `clamp(56px, 13.5vw, 172.8px)` | `800` | `0.92` | `-0.075em` (`-12.96px` @172.8px) | Wordmark raksasa di footer |
-| `.nera-display-xl` | `40px` -> `clamp(54px, 5.4vw, 78px)` | `700` | `0.96` | `-1.4px` -> `-2.73px` | Judul utama Hero |
-| `.nera-display-sm` | `34px` -> `59px` | `700` | `1.08` | `-1.1px` -> `-2.07px` | Judul section utama |
-| `.nera-heading-sm` | `22px` -> `26px` | `700` | `1.25` | `-0.44px` -> `-0.52px` | Judul kartu |
-| `.nera-link-xl` | `22px` -> `28.8px` | `500` | `1.15` | `-0.66px` -> `-0.86px` | Tautan editorial besar band gelap |
-| Navigasi | `14px` | `400` | `1.5` | `0px` | Link menu navbar (`hover: scale(1.06)`) |
+## 3. Aturan Tipografi (Bebas Neue + Barlow Condensed + Barlow + JetBrains Mono)
+
+### Hierarki Font & Token CSS
+| Peran | Font Utama (Google Fonts) | Tumpukan Cadangan (*Fallback Stack*) | Token CSS | Penggunaan & Karakteristik |
+|---|---|---|---|---|
+| **Tampilan Utama** | **Bebas Neue** (`400`) | `'Bebas Neue', 'Arial Black', sans-serif` | `--font-display` | Judul Hero (`.nera-display-xl`), judul section besar (`.nera-display-sm`), judul halaman portal (`.siaga-page-h1`), wordmark footer (`.nera-display-xxl`). Display kapital tegas tanpa faux-bold (`weight: 400`), tracking positif `0.02em`–`0.04em`. |
+| **Font Sekunder** | **Barlow Condensed** (`500;600;700`) | `'Barlow Condensed', 'Helvetica Condensed', sans-serif` | `--font-secondary` | Subjudul section (`.siaga-section-h2`), judul kartu (`.nera-heading-sm`, `h2`/`h3`), tombol CTA utama, dan tautan navigasi. Sempit, ramah kapital semua, presisi tinggi. |
+| **Teks & Prosa** | **Barlow** (`400;500;600;700`) | `'Barlow', 'Helvetica', sans-serif` | `--font-sans` | Paragraf isi, daftar, formulir, tabel, dan prosa umum (`max-w-[65ch]`, `leading-relaxed`). Kepribadian terbuka, netral, dan mudah dipahami. |
+| **Monospace / Kode** | **JetBrains Mono** (`400;500;600;700`) | `'JetBrains Mono', 'Courier New', monospace` | `--font-mono` | Elemen `code`, `pre`, pill rute RBAC (`/workspace`, `/pembina`, `/bank`, `/admin`), path log error, dan detail teknis. Lebar tetap dengan x-height tinggi. |
+
+### Skala Terukur
+| Kelas | Font | Ukuran (Mobile -> Desktop) | Weight | Line Height | Letter Spacing | Penggunaan |
+|---|---|---|---|---|---|---|
+| `.nera-display-xxl` | Bebas Neue | `clamp(64px, 15vw, 196px)` | `400` | `0.88` | `0.04em` | Wordmark raksasa di footer |
+| `.nera-display-xl` | Bebas Neue | `48px` -> `clamp(64px, 6.4vw, 90px)` | `400` | `0.96` | `0.03em` -> `0.025em` | Judul utama Hero |
+| `.nera-display-sm` | Bebas Neue | `40px` -> `62px` | `400` | `1.02` | `0.025em` -> `0.02em` | Judul section utama |
+| `.siaga-page-h1` | Bebas Neue | `clamp(2.25rem, 3.4vw, 3rem)` | `400` | `1.02` | `0.025em` | Judul halaman portal (Auth, UMKM, Pembina, Bank, Admin) |
+| `.siaga-section-h2` | Barlow Condensed | `clamp(1.375rem, 1.8vw, 1.625rem)` | `700` | `1.18` | `0.01em` | Subjudul panel & section dashboard |
+| `.nera-heading-sm` | Barlow Condensed | `24px` -> `28px` | `700` | `1.18` | `0.01em` -> `0.008em` | Judul kartu fitur |
+| `.nera-link-xl` | Barlow Condensed | `24px` -> `30px` | `600` | `1.15` | `0.01em` -> `0.008em` | Tautan editorial besar band gelap |
+| Prosa & Tabel | Barlow | `14px`–`16px` (min `12px` label) | `400`–`600` | `1.55`–`1.65` | `0` | Paragraf isi (`max-w-[65ch]`) & angka `tabular-nums` |
+| Kode & Rute | JetBrains Mono | `12px`–`13px` | `500`–`600` | `1.5` | `0` | Rute RBAC, log server, dan detail teknis |
 
 ## 4. Gradien, Komponen & Elevasi
 - **Hero Clean Sky Gradient (`179.422deg`):** `linear-gradient(179.422deg, #1249B8 0.63975%, #2563EB 68%, #93C5FD 223.79%)`
