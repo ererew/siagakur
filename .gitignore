@@ -35,3 +35,11 @@ Thumbs.db
 .vercel
 client/.vercel
 server/.vercel
+
+# Demo credentials & local media recordings
+AKUN_DEMO_SIAGAKUR.txt
+*.mp4
+*.mov
+*.webm
+videos/
+recordings/

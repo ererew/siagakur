@@ -149,8 +149,8 @@ export default function AgentHitlPanel({
       setPanelError('Plafon persetujuan harus angka positif.');
       return;
     }
-    if (!Number.isInteger(numericTenor) || numericTenor < 6 || numericTenor > 60) {
-      setPanelError('Tenor persetujuan harus antara 6 hingga 60 bulan.');
+    if (!Number.isInteger(numericTenor) || numericTenor < 12 || numericTenor > 60) {
+      setPanelError('Tenor persetujuan harus antara 12 hingga 60 bulan.');
       return;
     }
 
@@ -518,7 +518,7 @@ export default function AgentHitlPanel({
                     </button>
                     <AppLink
                       to="/workspace/profil"
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] border border-[#6EE7B7]/35 bg-[#EEF4FB] px-4 text-[13px] font-semibold text-[#0F6B4A] transition-colors hover:bg-[#EEF4FB]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] border border-[#A7DFC7] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#0F6B4A] transition-colors hover:bg-[#DCE5F0] hover:text-[#102341]"
                     >
                       Atur Izin Akses Bank
                     </AppLink>

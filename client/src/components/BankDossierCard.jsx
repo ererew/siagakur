@@ -389,7 +389,7 @@ export default function BankDossierCard({
 
                     <div className="rounded-[12px] border border-[#CFDEEE] bg-[#FFFFFF] p-3">
                       <p className="text-[12px] font-semibold text-[#102341]">
-                        B. Pengajuan KUR & Rasio DSR
+                        B. Pengajuan KUR &amp; Rasio Cicilan (DSR)
                       </p>
                       <dl className="mt-1.5 divide-y divide-[#CFDEEE] text-[13px]">
                         <div className="flex items-center justify-between gap-2 py-1.5">
@@ -411,7 +411,7 @@ export default function BankDossierCard({
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2 pt-2">
-                          <dt className="font-semibold text-[#102341]">Rasio DSR (Maks. 35%)</dt>
+                          <dt className="font-semibold text-[#102341]">Rasio Cicilan / DSR (Maks. 35%)</dt>
                           <dd
                             className={`font-bold tabular-nums ${
                               Number(dossier.dsr_percent) <= 35 ? 'text-[#0F6B4A]' : 'text-[#B91C1C]'

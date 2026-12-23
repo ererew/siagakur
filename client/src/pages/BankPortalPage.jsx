@@ -12,7 +12,7 @@ import {
   formatPercent,
 } from '../utils/formatters.js';
 
-const TENOR_OPTIONS = [6, 12, 18, 24, 36, 48, 60];
+const TENOR_OPTIONS = [12, 18, 24, 36, 48, 60];
 
 export default function BankPortalPage({ onNotify }) {
   const { user } = useAuth();

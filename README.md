@@ -29,51 +29,57 @@ Buka aplikasi melalui **Link Live Deployment** (`https://siagakur.vercel.app`) a
 
 | Peran | Email | Usaha / Instansi | Fokus Skenario Pengujian |
 | :--- | :--- | :--- | :--- |
-| **Pemilik UMKM** | `sari.katering@siagakur.id` | **Dapur Katering Ibu Sari** (Coblong) | **Demo Utama HITL:** 15 transaksi, 4 item *prive*/anomali menunggu verifikasi (`78/100`, DSR `25,77%`) |
-| **Pemilik UMKM** | `rahmat.sembako@siagakur.id` | **Toko Sembako Berkah Jaya** (Buahbatu) | Sudah menyalakan **Bank Consent**, Dossier `APPROVED`, dan berstatus **`DISETUJUI_BANK`** |
+| **Pemilik UMKM** | `sari.katering@siagakur.id` | **Dapur Katering Ibu Sari** (Coblong) | **Demo Utama HITL:** 15 transaksi, 4 item pengeluaran pribadi (*prive*)/anomali menunggu verifikasi (`78/100`, rasio cicilan/DSR `25,77%`) |
+| **Pemilik UMKM** | `rahmat.sembako@siagakur.id` | **Toko Sembako Berkah Jaya** (Buahbatu) | Sudah menyalakan **Izin Berbagi Berkas ke Bank (Bank Consent)**, Dossier `APPROVED`, dan berstatus **`DISETUJUI_BANK`** |
 | **Pemilik UMKM** | `rina.batik@siagakur.id` | **Galeri Tenun & Batik Priangan** (Lengkong) | Omzet tahun berjalan `Rp 542.000.000` (> ambang bebas `Rp 500 juta`) untuk uji **PPh Final 0,5%** + antrean review Bank |
-| **Pemilik UMKM** | `reza.kopi@siagakur.id` | **Kedai Kopi & Kudapan Braga** (Cicendo) | Transaksi harian aktif dengan 3 pengeluaran *prive* yang perlu pendampingan (`58/100`) |
+| **Pemilik UMKM** | `reza.kopi@siagakur.id` | **Kedai Kopi & Kudapan Braga** (Cicendo) | Transaksi harian aktif dengan 3 Pengeluaran Pribadi (Prive) yang perlu pendampingan (`58/100`) |
 | **Pemilik UMKM** | `usaha.baru@siagakur.id` | **Warung Harian Mekar Baru** (Sukajadi) | Akun baru terdaftar dengan 2 transaksi awal (uji tampilan *Belum Siap* & prioritas pendampingan Tinggi) |
 | **Pembina UMKM** | `pembina@siagakur.id` | **Dinas Koperasi & Usaha Kecil** | `/pembina` (persebaran kelayakan per kecamatan), `/pembina/prioritas`, dan `/pembina/aktivitas` |
-| **Mitra Bank KUR** | `analis.bank@siagakur.id` | **Unit Analis KUR Mitra Perbankan** | `/bank` (hanya melihat UMKM yang menyalakan **Bank Consent** dan menetapkan keputusan review KUR) |
+| **Mitra Bank KUR** | `analis.bank@siagakur.id` | **Unit Analis KUR Mitra Perbankan** | `/bank` (hanya melihat UMKM yang menyalakan **Izin Berbagi Berkas ke Bank (Bank Consent)** dan menetapkan keputusan review KUR) |
 | **Super Admin** | `admin@siagakur.id` | **Administrator Sistem SiagaKur** | Akses penuh lintas portal + `/admin/pengguna` (ubah peran akun) + `/admin/sistem` (ukuran DB, telemetri AI, error log) |
 
 ---
 
 ## 1. Masalah UMKM & Solusi SiagaKur
 
-1. **Pencampuran uang usaha dengan keperluan pribadi (*prive*):** Pengeluaran rumah tangga atau transfer tanpa keterangan jelas mengaburkan laba bersih usaha saat dinilai analis kredit.
-2. **Risiko halusinasi angka pada LLM:** Membiarkan model bahasa menghitung cicilan, DSR, skor kredit, atau pajak rawan salah hitung. SiagaKur mengeksekusi 100% perhitungan di PostgreSQL Stored Functions.
-3. **Ketiadaan kendali privasi saat berbagi berkas ke bank & pembina:** Melalui gerbang **HITL (`PENDING_HUMAN -> APPROVED`)** dan saklar **Bank Consent**, pemilik UMKM hanya membagikan ringkasan Dossier KUR yang telah disetujui tanpa pernah mengekspos riwayat transaksi mentah.
+1. **Pencampuran uang usaha dengan Pengeluaran Pribadi (Prive):** Pengeluaran rumah tangga atau transfer tanpa keterangan jelas mengaburkan laba bersih usaha saat dinilai analis kredit.
+2. **Risiko halusinasi angka pada LLM:** Membiarkan model bahasa menghitung cicilan, rasio cicilan (DSR), skor kredit, atau pajak rawan salah hitung. SiagaKur mengeksekusi 100% perhitungan di PostgreSQL Stored Functions.
+3. **Ketiadaan kendali privasi saat berbagi berkas ke bank & pembina:** Melalui gerbang **HITL (`PENDING_HUMAN -> APPROVED`)** dan saklar **Izin Berbagi Berkas ke Bank (Bank Consent)**, pemilik UMKM hanya membagikan ringkasan Dossier KUR yang telah disetujui tanpa pernah mengekspos riwayat transaksi mentah.
 
 ---
 
 ## 2. Arsitektur Sistem & Batas Tanggung Jawab
 
 ```text
-+-------------------------------------------------------------------------+
-|   Frontend Clearday Multi-Portal (Vercel: https://siagakur.vercel.app)  |
-|   React 19 + Vite + Tailwind v4 + Asisten Siaga + Cetak PDF Dossier KUR |
-|   Beranda (/) | Masuk & Mode Cepat UMKM (/masuk) | Workspace (/workspace)|
-|   Portal Pembina (/pembina*) | Mitra Bank (/bank) | Super Admin (/admin*)|
-+------------------------------------+------------------------------------+
-                                     | REST API + Bearer JWT (/api/*)
-                                     v
-+-------------------------------------------------------------------------+
-| Backend Express Modular + RBAC (Vercel: https://siagakur-api.vercel.app)|
-| routes/ -> services/ -> agent/kurOrchestrator.js -> lib/{db,security}   |
-+------------------+-------------------------------------+----------------+
-                   |                                     |
-                   v                                     v
-+-------------------------------------+  +--------------------------------+
-| Neon PostgreSQL (aws-ap-southeast-1)|  | Groq API (5000ms AbortTimeout) |
-| Project: summer-heart-72607811      |  | + Rule-Based Fallback          |
-| - fn_calculate_kur_installment      |  |   (ruleFallback.js)            |
-| - fn_evaluate_kur_readiness         |  | (Hanya Parse Teks, Narasi &    |
-| - fn_pembina_aggregate_stats        |  |  Asisten Siaga + Telemetri AI) |
-| (100% Angka, Skor, DSR & PPh Final) |  |                                |
-+-------------------------------------+  +--------------------------------+
++--------------------------------------------------------------------------------+
+| Frontend Multi-Portal: Ice Blue · Ocean · Silver (https://siagakur.vercel.app) |
+| React 19 + Vite + Tailwind v4 + Liquid Glass Navbar + Cetak PDF Dossier KUR    |
+| Beranda (/) | Masuk & Mode Cepat UMKM (/masuk) | Workspace (/workspace)        |
+| Portal Pembina (/pembina*) | Mitra Bank (/bank) | Super Admin (/admin*)        |
++---------------------------------------+----------------------------------------+
+                                        | REST API + Bearer JWT (/api/*)
+                                        v
++--------------------------------------------------------------------------------+
+| Backend Express Modular + RBAC (https://siagakur-api.vercel.app/api/health)    |
+| routes/ -> services/ -> agent/kurOrchestrator.js -> lib/{db,security}          |
++--------------------+-------------------------------------+---------------------+
+                     |                                     |
+                     v                                     v
++--------------------------------------+  +--------------------------------------+
+| Neon PostgreSQL (aws-ap-southeast-1) |  | Groq API (5000ms AbortTimeout)       |
+| Project: summer-heart-72607811       |  | + Rule-Based Fallback                |
+| - fn_calculate_kur_installment       |  |   (ruleFallback.js)                  |
+| - fn_evaluate_kur_readiness          |  | (Hanya Parse Teks, Narasi &          |
+| - fn_pembina_aggregate_stats         |  |  Asisten Siaga + Telemetri AI)       |
+| (100% Angka, Skor, DSR & PPh Final)  |  |                                      |
++--------------------------------------+  +--------------------------------------+
 ```
+
+### Sistem Desain Visual & Kualitas Aksesibilitas
+
+- **Palet 60/30/10:** Dominan **Ice Blue (`#EEF4FB`)** sebagai kanvas bersih, **Ocean (`#1E3E72`)** sebagai warna otoritas perbankan/aksi utama, dan **Silver (`#C8D4E3`)** sebagai aksen bingkai & permukaan netral, dilengkapi **Liquid Glass Navbar** yang responsif.
+- **Tipografi Editorial:** **The Seasons / Cormorant Garamond** untuk judul editorial, **Plus Jakarta Sans** untuk antarmuka utama, dan **JetBrains Mono** untuk angka finansial tabular (`tabular-nums`).
+- **Standar Kualitas Live (Lighthouse):** **Accessibility 100**, **SEO 100**, kontras WCAG AA, dan **0 console error** pada seluruh jalur utama produksi.
 
 ### Pemisahan Tugas AI vs PostgreSQL (Zero Financial Hallucination)
 
@@ -85,9 +91,9 @@ Buka aplikasi melalui **Link Live Deployment** (`https://siagakur.vercel.app`) a
 
 ---
 
-## 3. Alur Human-in-the-Loop (HITL) & Bank Consent
+## 3. Alur Human-in-the-Loop (HITL) & Izin Berbagi Berkas ke Bank (Bank Consent)
 
-1. **Input Kas & Deteksi Prive:** Pengguna mencatat transaksi bahasa alami (`POST /api/transactions/parse` -> `POST /api/transactions`). Indikasi *prive* atau transfer ambigu otomatis ditandai `is_flagged = TRUE`.
+1. **Input Kas & Deteksi Pengeluaran Pribadi (Prive):** Pengguna mencatat transaksi bahasa alami (`POST /api/transactions/parse` -> `POST /api/transactions`). Indikasi Pengeluaran Pribadi (Prive) atau transfer ambigu otomatis ditandai `is_flagged = TRUE`.
 2. **Audit Agen Berhenti di `PENDING_HUMAN`:** Tombol **Jalankan Audit KUR** (`POST /api/agent/audit`) mengeksekusi `fn_evaluate_kur_readiness()`, memeriksa anomali, menyusun narasi, mencatat ke `agent_audit_logs`, dan **wajib berhenti di `PENDING_HUMAN`** (tanpa *auto-approve*).
 3. **Verifikasi & Persetujuan Pemilik (`APPROVED`):** Pemilik meninjau/mereklasifikasi transaksi meragukan (`PATCH /api/transactions/:id`), lalu menekan **Setujui Dossier KUR** (`POST /api/agent/approve/:id`) yang memicu kalkulasi ulang SQL dan membuka **Dossier KUR Siap-Bank**.
 4. **Cetak PDF Paket Dokumen Pengajuan KUR (A4 Multi-Halaman):** Setelah Dossier terbuka, pemilik usaha dapat mencetak atau menyimpan **Paket Dokumen Pengajuan KUR** (`client/src/components/BankDossierCard.jsx`) yang mencakup:
@@ -95,13 +101,13 @@ Buka aplikasi melalui **Link Live Deployment** (`https://siagakur.vercel.app`) a
    - Pemisahan tegas antara **Status Verifikasi Dokumen** (*Disetujui Pemilik Usaha* beserta waktu persetujuan) dan **Status Kelayakan Kapasitas** (*Layak / Perlu Evaluasi Ulang / Belum Memenuhi Ambang DSR*).
    - Ringkasan profil, legalitas (`NIB`, `P-IRT`, `Halal`), arus kas terpisah dari *prive*, simulasi angsuran/DSR, serta **Lampiran Tabel Rincian Transaksi Tercatat** multi-halaman dengan header tabel berulang (`thead`).
    - Blok persetujuan pemilik dan **Catatan Keterbukaan / Disclaimer** eksplisit bahwa dokumen adalah evaluasi mandiri SiagaKur, bukan keputusan kredit resmi bank penyalur KUR maupun pengesahan/sertifikasi resmi OJK.
-5. **Bank Consent & Verifikasi Analis Bank:** Saat pemilik menyalakan saklar **Bank Consent** (`PATCH /api/umkm/:id/settings`), barulah profil kelayakan & Dossier muncul di **Portal Mitra Bank** (`GET /api/bank/submissions`) untuk diberi keputusan verifikasi (`PATCH /api/bank/submissions/:umkmId/review`).
+5. **Izin Berbagi Berkas ke Bank (Bank Consent) & Verifikasi Analis Bank:** Saat pemilik menyalakan saklar **Izin Berbagi Berkas ke Bank (Bank Consent)** (`PATCH /api/umkm/:id/settings`), barulah profil kelayakan & Dossier muncul di **Portal Mitra Bank** (`GET /api/bank/submissions`) untuk diberi keputusan verifikasi (`PATCH /api/bank/submissions/:umkmId/review`).
 
 ---
 
 ## 4. Tech Stack & Struktur Folder Modular
 
-- **Frontend (`client/`):** React 19, Vite 6, Tailwind CSS v4, GSAP, Motion, Rough Notation
+- **Frontend (`client/`):** React 19, Vite 6, Tailwind CSS v4, GSAP, Motion, Rough Notation, Lottie (`lottie-web`); sistem desain **Ice Blue (`#EEF4FB`) · Ocean (`#1E3E72`) · Silver (`#C8D4E3`)** dengan tipografi **The Seasons / Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono**, Liquid Glass navbar, dan skor Lighthouse (**Accessibility 100**, **SEO 100**, **0 console error**)
 - **Backend (`server/`):** Node.js 20+ (ESM, built-in `node:crypto` `scrypt` + HMAC-SHA256 JWT), Express 4, `pg`, `dotenv`, `cors`
 - **Database:** PostgreSQL 18 (lokal `siagakur_db`) / Neon PostgreSQL produksi (`summer-heart-72607811`, region `aws-ap-southeast-1`)
 - **AI & Fallback:** Groq Chat Completions API (`llama-3.3-70b-versatile`) + `ruleFallback.js`
@@ -245,7 +251,7 @@ npm run test:ai --prefix server
 
 ## 7. Panduan Deployment Produksi (Vercel Full-Stack + Neon PostgreSQL)
 
-Deployment produksi aktif SiagaKur berjalan di **Vercel** untuk frontend (`client/` -> `https://siagakur.vercel.app`) dan backend Express Serverless (`server/` -> `https://siagakur-api.vercel.app`) yang terhubung ke **Neon PostgreSQL** (`summer-heart-72607811`, `aws-ap-southeast-1`). Seluruh konfigurasi produksi (`pg` SSL otomatis, security headers, `CLIENT_ORIGIN` multi-origin, `client/vercel.json`, `server/vercel.json`, `server/api/index.js`, serta opsi alternatif `render.yaml`) disiapkan tanpa menyimpan kredensial asli di repositori.
+Deployment produksi aktif SiagaKur berjalan di **Vercel** untuk frontend (`client/` -> `https://siagakur.vercel.app`) dan backend Express Serverless (`server/` -> `https://siagakur-api.vercel.app/api/health`) yang terhubung ke **Neon PostgreSQL** (`summer-heart-72607811`, `aws-ap-southeast-1`). Seluruh konfigurasi produksi (`pg` SSL otomatis, security headers, `CLIENT_ORIGIN` multi-origin, `client/vercel.json`, `server/vercel.json`, `server/api/index.js`, serta opsi alternatif `render.yaml`) disiapkan tanpa menyimpan kredensial asli di repositori.
 
 ### 7.1. Migrasi Skema & Seed ke Neon PostgreSQL (PowerShell Windows)
 
@@ -262,7 +268,7 @@ Deployment produksi aktif SiagaKur berjalan di **Vercel** untuk frontend (`clien
 
 Backend `server/` berjalan sebagai Vercel Serverless Express API melalui `server/api/index.js` dan rewrite `server/vercel.json`:
 
-- **Live URL Produksi:** `https://siagakur-api.vercel.app` (Health check: `https://siagakur-api.vercel.app/api/health`)
+- **Live URL Produksi (Health Check):** https://siagakur-api.vercel.app/api/health (Base API: `https://siagakur-api.vercel.app/api`)
 - **Root Directory:** `server`
 - **Framework Preset:** `Other`
 

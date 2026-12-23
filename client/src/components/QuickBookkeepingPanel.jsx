@@ -43,7 +43,7 @@ const FILTERS = [
   { id: 'FLAGGED', label: 'Perlu Ditinjau' },
   { id: 'INCOME', label: 'Pemasukan' },
   { id: 'EXPENSE', label: 'Beban' },
-  { id: 'PRIVE', label: 'Prive' },
+  { id: 'PRIVE', label: 'Pribadi (Prive)' },
 ];
 
 function ArrowGlyph() {

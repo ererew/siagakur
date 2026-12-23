@@ -756,7 +756,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           <button
             type="button"
             onClick={() => loadWorkspace(activeUmkmId, simPlafon, simTenor)}
-            className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#B91C1C] px-4 text-[13px] font-bold text-[#102341]"
+            className="inline-flex min-h-[42px] items-center rounded-[10px] bg-[#B91C1C] px-4 text-[13px] font-bold text-[#FFFFFF] transition-colors hover:bg-[#991B1B]"
           >
             Muat Ulang Data
           </button>

@@ -190,7 +190,7 @@ export default function PembinaPortalPage({ pathname }) {
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex min-h-[40px] items-center rounded-[10px] bg-[#B91C1C] px-4 text-[13px] font-bold text-[#102341]"
+            className="inline-flex min-h-[40px] items-center rounded-[10px] bg-[#B91C1C] px-4 text-[13px] font-bold text-[#FFFFFF] transition-colors hover:bg-[#991B1B]"
           >
             Coba Lagi
           </button>
