@@ -218,7 +218,7 @@ export default function KurSimulationPanel({
 
       {/* Panel Simulator Plafon & Tenor (Glossy Card without tilt for steady slider dragging) */}
       <ScrollFadeUp delay={0.08}>
-      <div className="siaga-glossy-card siaga-spotlight relative overflow-hidden rounded-[20px] p-5 sm:p-6">
+      <div className="siaga-glossy-card siaga-spotlight relative overflow-hidden rounded-[20px] p-6 sm:p-8">
         {simulating && (
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-[#E8F1FF]">
             <div className="clearday-progress-bar h-full w-1/3 rounded-full bg-[#2563EB]" />
@@ -226,7 +226,7 @@ export default function KurSimulationPanel({
         )}
 
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[16px] font-bold text-[#0F172A]">
+          <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#0F172A]">
             Simulator Plafon dan Tenor
           </h3>
           {simulating && (
@@ -266,12 +266,12 @@ export default function KurSimulationPanel({
           </div>
         </div>
 
-        <div className="mt-5">
+        <div className="mt-6">
           <span className="block text-[14px] font-medium text-[#0F172A]">Pilih Tenor Angsuran</span>
           <div
             role="group"
             aria-label="Pilihan tenor KUR"
-            className="mt-2 grid grid-cols-3 gap-1 rounded-[14px] bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]"
+            className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-[14px] bg-[#F4F7FC] p-1.5 ring-1 ring-[#DCE4F0]"
           >
             {TENOR_CHOICES.map((tenor) => {
               const selected = Number(simTenor) === tenor;
@@ -281,7 +281,7 @@ export default function KurSimulationPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChangeSimulation(simPlafon, tenor)}
-                  className={`clearday-ease relative inline-flex min-h-[42px] items-center justify-center rounded-[9px] px-2 text-[13px] font-semibold transition-colors duration-150 ${
+                  className={`clearday-ease relative inline-flex min-h-[42px] items-center justify-center rounded-[10px] px-2 text-[13px] font-semibold tabular-nums transition-colors duration-150 ${
                     selected
                       ? 'text-[#1249B8]'
                       : 'text-[#475569] hover:text-[#0F172A]'
@@ -292,7 +292,7 @@ export default function KurSimulationPanel({
                       layoutId="tenor-active-pill"
                       aria-hidden="true"
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-[9px] bg-[#E8F1FF] ring-1 ring-[#2563EB]/35"
+                      className="absolute inset-0 rounded-[10px] bg-[#E8F1FF] ring-1 ring-[#2563EB]/35"
                     />
                   )}
                   <span className="relative z-10">{tenor} Bulan</span>

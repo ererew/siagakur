@@ -94,12 +94,12 @@ export default function PembinaPortalPage({ pathname }) {
 
   if (!canViewAggregate || ((view === 'PRIORITAS' || view === 'AKTIVITAS') && !canViewMentorship)) {
     return (
-      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-12 md:px-8">
-        <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center">
-          <h1 className="text-[24px] font-medium text-[#0F172A]">
-            Akses Khusus Pembina UMKM & Dinas Koperasi
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 text-center sm:p-8">
+          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
+            Akses Khusus Pembina UMKM &amp; Dinas Koperasi
           </h1>
-          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#475569]">
+          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
             Halaman ini hanya dapat diakses menggunakan akun Pembina UMKM (atau Mitra Bank untuk
             statistik kelayakan wilayah) dan Super Admin.
           </p>
@@ -125,17 +125,18 @@ export default function PembinaPortalPage({ pathname }) {
   );
 
   return (
-    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
+    <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:px-8">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0F172A] md:text-[36px]">
+          <h1 className="siaga-page-h1">
             {view === 'PRIORITAS'
               ? 'Prioritas Pendampingan UMKM Binaan'
               : view === 'AKTIVITAS'
                 ? 'Pemantauan Aktivitas Pengguna'
                 : 'Persebaran Kelayakan KUR Wilayah'}
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#475569]">
+          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
             {view === 'AKTIVITAS'
               ? 'Pantau aktivitas terbaru pengguna di seluruh portal'
               : 'Ringkasan kesiapan KUR per wilayah tanpa membuka catatan transaksi individu'}
@@ -201,48 +202,48 @@ export default function PembinaPortalPage({ pathname }) {
           Memuat ringkasan wilayah...
         </div>
       ) : view === 'AGREGAT' && aggregate ? (
-        <ScrollFadeUp className="mt-6 space-y-6">
-          <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-5">
+        <ScrollFadeUp className="mt-8 space-y-6">
+          <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-6">
             <p className="text-[13px] font-semibold text-[#1249B8]">
               Ringkasan wilayah
             </p>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#0F172A]">
+            <p className="mt-1.5 max-w-[65ch] text-[14px] leading-relaxed text-[#0F172A]">
               {aggregate.summary_note}
             </p>
           </div>
 
           {/* 4 Aggregate KPIs */}
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">UMKM Terhubung</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {aggregate.total_umkm}
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">Seluruh profil terdaftar</dd>
+              <dd className="mt-1.5 text-[12px] text-[#475569]">Seluruh profil terdaftar</dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Rata-rata Skor Kesiapan</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1249B8]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#1249B8]">
                 {aggregate.avg_score}
-                <span className="text-[15px] font-normal text-[#475569]">/100</span>
+                <span className="text-[15px] font-medium text-[#475569]">/100</span>
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">Rata-rata seluruh UMKM binaan</dd>
+              <dd className="mt-1.5 text-[12px] text-[#475569]">Rata-rata seluruh UMKM binaan</dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Proporsi Siap KUR</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#176B39]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#176B39]">
                 {aggregate.ready_percent}%
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">
+              <dd className="mt-1.5 text-[12px] tabular-nums text-[#475569]">
                 {aggregate.ready_count} UMKM dengan skor &gt;= 65
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Dossier KUR Disetujui</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {aggregate.approved_dossier_count}
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">
+              <dd className="mt-1.5 text-[12px] tabular-nums text-[#475569]">
                 {aggregate.consented_bank_count} mengaktifkan izin bank
               </dd>
             </div>
@@ -250,11 +251,11 @@ export default function PembinaPortalPage({ pathname }) {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* District Score Bar Chart */}
-            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 lg:col-span-7">
-              <h2 className="text-[18px] font-semibold text-[#0F172A]">
+            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
+              <h2 className="siaga-section-h2">
                 Kecamatan Mana yang Paling Membutuhkan Pendampingan?
               </h2>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
                 Skor kesiapan KUR rata-rata per kecamatan (skala 0 sampai 100).
               </p>
 
@@ -285,11 +286,11 @@ export default function PembinaPortalPage({ pathname }) {
             </section>
 
             {/* Monthly Active UMKM Column Chart */}
-            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 lg:col-span-5">
-              <h2 className="text-[18px] font-semibold text-[#0F172A]">
+            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
+              <h2 className="siaga-section-h2">
                 Berapa UMKM Aktif Mencatat Kas Tiap Bulan?
               </h2>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-[#475569]">
                 Tren keaktifan pembukuan dalam 6 bulan terakhir.
               </p>
 
@@ -313,7 +314,7 @@ export default function PembinaPortalPage({ pathname }) {
                             style={{ height: `${heightPct}%` }}
                           />
                         </div>
-                        <span className="text-[11px] font-medium text-[#475569]">
+                        <span className="text-[12px] font-medium text-[#475569]">
                           {String(m.month_label || '').split(' ')[0]}
                         </span>
                       </div>
@@ -326,30 +327,30 @@ export default function PembinaPortalPage({ pathname }) {
         </ScrollFadeUp>
       ) : view === 'PRIORITAS' ? (
         /* TAB 2: PRIORITAS PENDAMPINGAN UMKM */
-        <div className="mt-6 space-y-6">
+        <div className="mt-8 space-y-6">
           {aggregate && (
-            <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 sm:p-5">
-                <dt className="text-[13px] text-[#475569]">Total UMKM Binaan</dt>
-                <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[#0F172A]">
+            <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+              <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
+                <dt className="text-[13px] font-medium text-[#475569]">Total UMKM Binaan</dt>
+                <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                   {aggregate.total_umkm}
                 </dd>
               </div>
-              <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 sm:p-5">
-                <dt className="text-[13px] text-[#475569]">Skor Rata-rata</dt>
-                <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[#1249B8]">
+              <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
+                <dt className="text-[13px] font-medium text-[#475569]">Skor Rata-rata</dt>
+                <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#1249B8]">
                   {aggregate.avg_score}/100
                 </dd>
               </div>
-              <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 sm:p-5">
-                <dt className="text-[13px] text-[#475569]">Persentase Layak KUR</dt>
-                <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[#176B39]">
+              <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
+                <dt className="text-[13px] font-medium text-[#475569]">Persentase Layak KUR</dt>
+                <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#176B39]">
                   {aggregate.ready_percent}%
                 </dd>
               </div>
-              <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-4 sm:p-5">
-                <dt className="text-[13px] text-[#475569]">Dossier KUR Terbit</dt>
-                <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[#0F172A]">
+              <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
+                <dt className="text-[13px] font-medium text-[#475569]">Dossier KUR Terbit</dt>
+                <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                   {aggregate.approved_dossier_count}
                 </dd>
               </div>
@@ -402,13 +403,13 @@ export default function PembinaPortalPage({ pathname }) {
             <div className="overflow-x-auto rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF]">
               <table className="w-full min-w-[720px] border-collapse text-left text-[14px]">
                 <thead>
-                  <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold uppercase tracking-wide text-[#475569]">
-                    <th className="px-5 py-3.5">Nama Usaha & Pemilik</th>
-                    <th className="px-4 py-3.5">Kecamatan & Sektor</th>
-                    <th className="px-4 py-3.5">Skor & Status KUR</th>
+                  <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold text-[#475569]">
+                    <th className="px-6 py-3.5">Nama Usaha &amp; Pemilik</th>
+                    <th className="px-4 py-3.5">Kecamatan &amp; Sektor</th>
+                    <th className="px-4 py-3.5">Skor &amp; Status KUR</th>
                     <th className="px-4 py-3.5">Prioritas Binaan</th>
                     <th className="px-4 py-3.5">Transaksi Terakhir</th>
-                    <th className="px-5 py-3.5 text-right">Tindakan</th>
+                    <th className="px-6 py-3.5 text-right">Tindakan</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DCE4F0]">
@@ -418,20 +419,20 @@ export default function PembinaPortalPage({ pathname }) {
                       READINESS_GRADE_META[item.readiness_grade] || READINESS_GRADE_META.BELUM_SIAP;
                     return (
                       <tr key={item.id} className="hover:bg-[#F4F7FC]">
-                        <td className="px-5 py-4">
+                        <td className="px-6 py-4">
                           <p className="font-semibold text-[#0F172A]">{item.business_name}</p>
-                          <p className="text-[12px] text-[#475569]">{item.owner_name}</p>
+                          <p className="mt-0.5 text-[12px] text-[#475569]">{item.owner_name}</p>
                         </td>
                         <td className="px-4 py-4">
                           <p className="font-medium text-[#0F172A]">{item.district}</p>
-                          <p className="text-[12px] text-[#475569]">{item.sector}</p>
+                          <p className="mt-0.5 text-[12px] text-[#475569]">{item.sector}</p>
                         </td>
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-2">
                             <span className="font-semibold tabular-nums text-[#0F172A]">
                               {item.readiness_score}/100
                             </span>
-                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${gradeMeta.lightBadgeClass}`}>
+                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${gradeMeta.lightBadgeClass}`}>
                               {gradeMeta.label}
                             </span>
                           </div>
@@ -441,10 +442,10 @@ export default function PembinaPortalPage({ pathname }) {
                             {prioMeta.label}
                           </span>
                         </td>
-                        <td className="px-4 py-4 text-[13px] text-[#475569]">
+                        <td className="px-4 py-4 text-[13px] tabular-nums text-[#475569]">
                           {formatDateId(item.last_tx_date)}
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-6 py-4 text-right">
                           <button
                             type="button"
                             onClick={() => setSelectedUmkm(item)}
@@ -463,26 +464,26 @@ export default function PembinaPortalPage({ pathname }) {
         </div>
       ) : activities ? (
         /* TAB 3: MONITORING AKTIVITAS */
-        <div className="mt-6 space-y-6">
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:max-w-xl">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+        <div className="mt-8 space-y-6">
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:max-w-xl lg:gap-6">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Pengguna Aktif (24 Jam)</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1249B8]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#1249B8]">
                 {activities.active_users_24h}
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">Akun tercatat beraktivitas</dd>
+              <dd className="mt-1.5 text-[12px] text-[#475569]">Akun tercatat beraktivitas</dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Aktivitas Hari Ini</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {activities.actions_today}
               </dd>
-              <dd className="mt-1 text-[12px] text-[#475569]">Sejak pukul 00.00 waktu lokal</dd>
+              <dd className="mt-1.5 text-[12px] text-[#475569]">Sejak pukul 00.00 waktu lokal</dd>
             </div>
           </dl>
 
-          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 sm:p-6">
-            <h2 className="text-[16px] font-semibold text-[#0F172A]">
+          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
+            <h2 className="siaga-section-h2">
               Rincian Jenis Aktivitas Hari Ini
             </h2>
             {activities.today_breakdown.length === 0 ? (
@@ -502,8 +503,8 @@ export default function PembinaPortalPage({ pathname }) {
             )}
           </section>
 
-          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 sm:p-6">
-            <h2 className="text-[16px] font-semibold text-[#0F172A]">
+          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
+            <h2 className="siaga-section-h2">
               Peran Mana yang Paling Aktif dalam 30 Hari Terakhir?
             </h2>
             <div className="mt-4 space-y-3">
@@ -531,11 +532,11 @@ export default function PembinaPortalPage({ pathname }) {
           <section className="overflow-x-auto rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF]">
             <table className="w-full min-w-[680px] border-collapse text-left text-[14px]">
               <thead>
-                <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold uppercase tracking-wide text-[#475569]">
-                  <th className="px-5 py-3.5">Waktu</th>
+                <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold text-[#475569]">
+                  <th className="px-6 py-3.5">Waktu</th>
                   <th className="px-4 py-3.5">Pelaku / Organisasi</th>
                   <th className="px-4 py-3.5">Peran</th>
-                  <th className="px-5 py-3.5">Rincian Aktivitas</th>
+                  <th className="px-6 py-3.5">Rincian Aktivitas</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#DCE4F0]">
@@ -543,16 +544,16 @@ export default function PembinaPortalPage({ pathname }) {
                   const rMeta = ROLE_META[act.actor_role] || ROLE_META.UMKM_OWNER;
                   return (
                     <tr key={act.id} className="hover:bg-[#F4F7FC]">
-                      <td className="whitespace-nowrap px-5 py-3.5 text-[13px] text-[#475569]">
+                      <td className="whitespace-nowrap px-6 py-3.5 text-[13px] tabular-nums text-[#475569]">
                         {formatRelativeTimeId(act.created_at)}
                       </td>
                       <td className="px-4 py-3.5 font-semibold text-[#0F172A]">{act.actor_name}</td>
                       <td className="px-4 py-3.5">
-                        <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${rMeta.badgeClass}`}>
+                        <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${rMeta.badgeClass}`}>
                           {rMeta.shortLabel}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-[13px] text-[#475569]">{act.action_detail}</td>
+                      <td className="px-6 py-3.5 text-[13px] leading-relaxed text-[#475569]">{act.action_detail}</td>
                     </tr>
                   );
                 })}
@@ -581,17 +582,17 @@ export default function PembinaPortalPage({ pathname }) {
               initial={{ opacity: 0, y: 10, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.985 }}
-              className="clearday-float-shadow w-full max-w-lg rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6"
+              className="clearday-float-shadow w-full max-w-lg rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-semibold ${(PRIORITY_META[selectedUmkm.priority] || PRIORITY_META.SEDANG).badgeClass}`}>
                     {(PRIORITY_META[selectedUmkm.priority] || PRIORITY_META.SEDANG).label}
                   </span>
-                  <h2 id="mentorship-modal-title" className="mt-2 text-[20px] font-semibold text-[#0F172A]">
+                  <h2 id="mentorship-modal-title" className="mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A]">
                     {selectedUmkm.business_name}
                   </h2>
-                  <p className="text-[13px] text-[#475569]">
+                  <p className="mt-1 text-[13px] text-[#475569]">
                     Pemilik: {selectedUmkm.owner_name} | Kec. {selectedUmkm.district}
                   </p>
                 </div>
@@ -607,38 +608,38 @@ export default function PembinaPortalPage({ pathname }) {
                 </button>
               </div>
 
-              <div className="mt-4 rounded-[16px] bg-[#F4F7FC] p-4 text-[13px] text-[#0F172A]">
+              <div className="mt-4 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] leading-relaxed text-[#0F172A]">
                 <strong>Catatan Pendampingan:</strong> {selectedUmkm.priority_reason}
               </div>
 
-              <dl className="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+              <dl className="mt-4 grid grid-cols-2 gap-4 text-[13px]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Skor Kesiapan</dt>
-                  <dd className="mt-1 text-[18px] font-semibold tabular-nums text-[#1249B8]">
+                  <dd className="mt-1 text-[18px] font-bold tracking-[-0.02em] tabular-nums text-[#1249B8]">
                     {selectedUmkm.readiness_score}/100
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Rasio DSR</dt>
-                  <dd className="mt-1 text-[18px] font-semibold tabular-nums text-[#0F172A]">
+                  <dd className="mt-1 text-[18px] font-bold tracking-[-0.02em] tabular-nums text-[#0F172A]">
                     {formatPercent(selectedUmkm.dsr_percent)}
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Rata-rata Laba / Bulan</dt>
                   <dd className="mt-1 font-semibold tabular-nums text-[#176B39]">
                     {formatIdr(selectedUmkm.monthly_net_profit)}
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Kelengkapan Legalitas</dt>
-                  <dd className="mt-1 font-semibold text-[#0F172A]">
+                  <dd className="mt-1 font-semibold tabular-nums text-[#0F172A]">
                     {selectedUmkm.legal_completeness_count}/3 Dokumen
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-5 flex justify-end">
+              <div className="mt-6 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setSelectedUmkm(null)}
@@ -652,5 +653,6 @@ export default function PembinaPortalPage({ pathname }) {
         )}
       </AnimatePresence>
     </main>
+    </div>
   );
 }

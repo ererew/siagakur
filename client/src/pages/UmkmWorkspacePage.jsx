@@ -540,12 +540,12 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
   if (!user || !canAccessWorkspace) {
     return (
-      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-12 md:px-8">
-        <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center">
-          <h1 className="text-[24px] font-medium text-[#0F172A]">
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 text-center sm:p-8">
+          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
             Login Diperlukan untuk Workspace UMKM
           </h1>
-          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#475569]">
+          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
             Masuk menggunakan akun Pemilik UMKM (atau Super Admin) untuk mencatat pembukuan,
             meninjau persetujuan berkas, dan mengelola izin akses bank.
           </p>
@@ -562,17 +562,17 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
   return (
     <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
-    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:px-8">
       {/* Header & SQL Status */}
       <div id="top-dashboard" className="no-print flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] md:text-[40px]">
+          <h1 className="siaga-page-h1">
             Pembukuan dan Simulasi{' '}
             <span ref={accentRef} className="inline-block whitespace-nowrap text-[#1D4ED8]">
               KUR UMKM
             </span>
           </h1>
-          <p className="mt-2 text-[16px] text-[#475569]">
+          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
             Catat kas harian, tinjau transaksi pribadi, dan siapkan berkas pengajuan KUR Anda
           </p>
         </div>
@@ -629,7 +629,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       <ScrollFadeUp delay={0.03}>
       <section
         aria-label="Konteks profil UMKM aktif"
-        className="siaga-glossy-card no-print mt-5 flex flex-col gap-4 rounded-[20px] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between"
+        className="siaga-glossy-card no-print mt-6 flex flex-col gap-4 rounded-[20px] p-4 sm:p-6 lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -696,12 +696,12 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       </ScrollFadeUp>
 
       {/* 4 SQL KPI Cards */}
-      <dl className="no-print mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <dl className="no-print mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {metrics.map((item, idx) => (
           <ScrollFadeUp key={item.label} delay={idx * 0.05} className="h-full">
             <InteractiveTiltCard
               maxTilt={4}
-              className="siaga-glossy-card h-full min-w-0 rounded-[20px] p-5"
+              className="siaga-glossy-card h-full min-w-0 rounded-[20px] p-5 sm:p-6"
             >
               <dt className="text-[13px] font-medium text-[#475569]">{item.label}</dt>
               <dd className="mt-2">
@@ -711,7 +711,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   <span className="text-[24px] font-semibold text-[#475569]">-</span>
                 )}
               </dd>
-              <dd className="mt-1.5 text-[12px] tabular-nums text-[#475569]">{item.note}</dd>
+              <dd className="mt-2 text-[12px] leading-snug tabular-nums text-[#475569]">{item.note}</dd>
             </InteractiveTiltCard>
           </ScrollFadeUp>
         ))}
@@ -720,7 +720,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
       {/* Sub-Portal Clean Text Tabs */}
       <nav
         aria-label="Sub-menu workspace UMKM"
-        className="no-print mt-6 flex flex-nowrap gap-5 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:gap-6 sm:overflow-visible"
+        className="no-print mt-8 flex flex-nowrap gap-6 overflow-x-auto border-b border-[#DCE4F0] sm:flex-wrap sm:overflow-visible"
       >
         {[
           { to: '/workspace', id: 'WORKSPACE', label: 'Pembukuan, Verifikasi & Simulasi KUR' },
@@ -777,41 +777,41 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           {/* Priority Action Recommendations & Monthly Cashflow Trend */}
           <ScrollFadeUp className="no-print">
             <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-7">
+            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                <h2 className="siaga-section-h2">
                   Langkah Prioritas Peningkatan Skor KUR
                 </h2>
                 <span className="inline-flex h-6 items-center rounded-full bg-[#F4F7FC] px-2.5 text-[12px] font-medium tabular-nums text-[#475569]">
                   Skor Saat Ini: {evaluation.readiness_score}/100
                 </span>
               </div>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
                 Rekomendasi langkah paling berdampak berdasarkan catatan kas usaha Anda
               </p>
 
               {summary.action_items && summary.action_items.length > 0 ? (
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {summary.action_items.map((act) => (
                     <div
                       key={act.id}
-                      className="flex flex-col justify-between rounded-[16px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]"
+                      className="flex flex-col justify-between rounded-[14px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]"
                     >
                       <div>
-                        <span className="inline-flex h-6 items-center rounded-full bg-[#E8F1FF] px-2.5 text-[11px] font-semibold text-[#1249B8]">
+                        <span className="inline-flex h-6 items-center rounded-full bg-[#E8F1FF] px-2.5 text-[12px] font-semibold text-[#1249B8]">
                           {act.impact}
                         </span>
-                        <h3 className="mt-2 text-[14px] font-semibold text-[#0F172A]">
+                        <h3 className="mt-2.5 text-[14px] font-semibold leading-snug text-[#0F172A]">
                           {act.title}
                         </h3>
-                        <p className="mt-1 text-[12px] leading-relaxed text-[#475569]">
+                        <p className="mt-1.5 text-[12px] leading-relaxed text-[#475569]">
                           {act.description}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleActionClick(act)}
-                        className="mt-3 inline-flex min-h-[40px] w-fit items-center rounded-[10px] bg-[#0F172A] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
+                        className="mt-4 inline-flex min-h-[40px] w-fit items-center rounded-[10px] bg-[#0F172A] px-4 text-[12px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8]"
                       >
                         {act.cta_label}
                       </button>
@@ -819,58 +819,65 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                   ))}
                 </div>
               ) : (
-                <div className="mt-4 rounded-[14px] bg-[#DFF5E4] p-4 text-[13px] font-medium text-[#176B39]">
+                <div className="mt-4 rounded-[14px] bg-[#DFF5E4] p-4 text-[13px] font-medium leading-relaxed text-[#176B39]">
                   Seluruh indikator pembukuan, persetujuan pemilik, legalitas, dan izin bank sudah lengkap.
                 </div>
               )}
             </div>
 
             {/* Monthly Cashflow Question-Driven Chart */}
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-5">
-              <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F172A]">
-                Bagaimana Perbandingan Omzet & Beban per Bulan?
+            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
+              <h2 className="siaga-section-h2">
+                Bagaimana Perbandingan Omzet &amp; Beban per Bulan?
               </h2>
-              <p className="mt-1 text-[13px] text-[#475569]">
-                Agregasi kas bulanan (biru: omzet usaha, abu gelap: beban operasional).
-              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-[12px] font-medium text-[#475569]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
+                  <span>Omzet Usaha</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#475569]" />
+                  <span>Beban Operasional</span>
+                </span>
+              </div>
 
               {monthlyTrends.length === 0 ? (
-                <p className="mt-6 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] text-[#475569]">
+                <p className="mt-6 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] leading-relaxed text-[#475569]">
                   Belum ada riwayat transaksi bulanan. Catat transaksi pertama di panel Pembukuan Cepat.
                 </p>
               ) : (
-                <div className="mt-4 space-y-3.5">
+                <div className="mt-5 space-y-4">
                   {monthlyTrends.map((m) => {
                     const incPct = Math.max(4, Math.round((Number(m.income) / maxTrendIncome) * 100));
                     const expPct = Math.max(4, Math.round((Number(m.expense) / maxTrendIncome) * 100));
                     return (
                       <div key={m.month_key} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-[12px]">
+                        <div className="flex items-center justify-between gap-2 text-[12px]">
                           <span className="font-semibold text-[#0F172A]">{m.month_label}</span>
-                          <span className="font-medium tabular-nums text-[#176B39]">
+                          <span className="font-semibold tabular-nums text-[#176B39]">
                             Laba: {formatIdr(m.net_profit)}
                           </span>
                         </div>
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2.5">
                             <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#F4F7FC]">
                               <div
                                 className="h-full rounded-full bg-[#2563EB]"
                                 style={{ width: `${incPct}%` }}
                               />
                             </div>
-                            <span className="w-24 text-right text-[11px] tabular-nums text-[#475569]">
+                            <span className="w-28 shrink-0 text-right text-[12px] font-medium tabular-nums text-[#0F172A]">
                               {formatIdr(m.income)}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2.5">
                             <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F4F7FC]">
                               <div
                                 className="h-full rounded-full bg-[#475569]"
                                 style={{ width: `${expPct}%` }}
                               />
                             </div>
-                            <span className="w-24 text-right text-[11px] tabular-nums text-[#475569]">
+                            <span className="w-28 shrink-0 text-right text-[12px] tabular-nums text-[#475569]">
                               {formatIdr(m.expense)}
                             </span>
                           </div>
@@ -947,13 +954,13 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         /* TAB 2: LAPORAN LABA RUGI & ESTIMASI PPH FINAL UMKM */
         <ScrollFadeUp className="mt-6 space-y-6 print:mt-0">
           <section className="space-y-6">
-          <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DCE4F0] pb-5">
+          <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 print:border-0 print:p-0">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DCE4F0] pb-6">
               <div>
-                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A]">
-                  Laporan Laba Rugi & Estimasi Pajak UMKM
+                <h2 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
+                  Laporan Laba Rugi &amp; Estimasi Pajak UMKM
                 </h2>
-                <p className="mt-1 text-[14px] tabular-nums text-[#475569]">
+                <p className="mt-1.5 text-[14px] leading-relaxed tabular-nums text-[#475569]">
                   {profile.business_name} | Pemilik: {profile.owner_name} | Periode tercatat:{' '}
                   {evaluation.months_recorded} bulan ({evaluation.total_transactions} transaksi)
                 </p>
@@ -1021,7 +1028,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                           className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[13px]"
                         >
                           <div className="flex items-center gap-2">
-                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${meta.badgeClass}`}>
+                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${meta.badgeClass}`}>
                               {meta.label}
                             </span>
                             <span className="font-medium text-[#0F172A]">{cat.category}</span>
@@ -1041,7 +1048,7 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
 
               {/* PPh Final UMKM 0.5% Card */}
               <div className="lg:col-span-5">
-                <div className="print-avoid-break rounded-[20px] bg-[#F4F7FC] p-5 sm:p-6">
+                <div className="print-avoid-break rounded-[20px] bg-[#F4F7FC] p-6">
                   <span
                     className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${
                       Number(evaluation.estimated_pph_final) > 0
@@ -1054,16 +1061,16 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
                       : 'Bebas PPh Final (Di Bawah Ambang)'}
                   </span>
 
-                  <h3 className="mt-3 text-[18px] font-semibold text-[#0F172A]">
+                  <h3 className="mt-3 text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#0F172A]">
                     Estimasi PPh Final UMKM 0,5% (PP 55/2022)
                   </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
                     Wajib Pajak Orang Pribadi UMKM mendapat fasilitas bebas PPh Final untuk peredaran
                     bruto (omzet) sampai Rp 500.000.000 per tahun. Pajak 0,5% hanya dihitung atas
                     selisih di atas ambang tersebut.
                   </p>
 
-                  <dl className="mt-4 space-y-2.5 rounded-[16px] bg-[#FFFFFF] p-4 text-[13px]">
+                  <dl className="mt-4 space-y-2.5 rounded-[14px] bg-[#FFFFFF] p-4 text-[13px]">
                     <div className="flex items-center justify-between">
                       <dt className="text-[#475569]">Kategori Wajib Pajak</dt>
                       <dd className="font-semibold text-[#0F172A]">
@@ -1107,17 +1114,17 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <form
             onSubmit={handleSaveSettings}
-            className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-7"
+            className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7"
           >
-            <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-[#0F172A]">
-              Identitas Usaha, Pajak & Izin Berbagi ke Bank
+            <h2 className="siaga-section-h2">
+              Identitas Usaha, Pajak &amp; Izin Berbagi ke Bank
             </h2>
-            <p className="mt-1 text-[13px] text-[#475569]">
+            <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
               Informasi ini digunakan pada Dossier KUR Siap-Bank, pemetaan kecamatan Pembina UMKM, dan pengaturan akses mitra bank.
             </p>
 
             {settingsDraft && (
-              <div className="mt-5 space-y-4">
+              <div className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="set-business" className="text-[13px] font-medium text-[#0F172A]">
@@ -1346,22 +1353,22 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
           </form>
 
           {/* Bank Review Status Side Card */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6">
-              <h3 className="text-[18px] font-semibold text-[#0F172A]">
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
+              <h3 className="siaga-section-h2">
                 Status Peninjauan Mitra Bank
               </h3>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-[#475569]">
                 Pembaruan langsung dari meja analis KUR perbankan atas berkas yang Anda izinkan.
               </p>
 
               {!profile.bank_consent ? (
-                <div className="mt-4 rounded-[16px] bg-[#F4F7FC] p-4 text-[13px] text-[#475569]">
+                <div className="mt-4 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] leading-relaxed text-[#475569]">
                   Izin berbagi berkas ke mitra bank saat ini <strong>Nonaktif</strong>. Usaha Anda
                   tidak ditampilkan di daftar pengajuan Portal Mitra Bank.
                 </div>
               ) : summary.bank_review ? (
-                <div className="mt-4 space-y-3 rounded-[16px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]">
+                <div className="mt-4 space-y-3 rounded-[14px] bg-[#F4F7FC] p-4 ring-1 ring-[#DCE4F0]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     {bankReviewMeta && (
                       <span className={`inline-flex h-6 items-center rounded-full px-3 text-[12px] font-semibold ${bankReviewMeta.badgeClass}`}>
@@ -1426,18 +1433,18 @@ export default function UmkmWorkspacePage({ pathname, onNotify }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.985 }}
               transition={{ duration: 0.22 }}
-              className="clearday-float-shadow w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-7"
+              className="clearday-float-shadow w-full max-w-lg overflow-y-auto rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8"
               style={{ maxHeight: 'calc(100vh - 2rem)' }}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2
                     id="new-profile-modal-title"
-                    className="text-[22px] font-medium tracking-[-0.02em] text-[#0F172A]"
+                    className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-[22px]"
                   >
                     Buat Profil Usaha Baru
                   </h2>
-                  <p className="mt-1 text-[14px] text-[#475569]">
+                  <p className="mt-1.5 max-w-[55ch] text-[14px] leading-relaxed text-[#475569]">
                     Tambahkan unit usaha baru untuk pembukuan terpisah dan simulasi KUR.
                   </p>
                 </div>

@@ -193,21 +193,21 @@ export default function QuickBookkeepingPanel({
     <section
       id="panel-pembukuan"
       aria-labelledby="heading-pembukuan"
-      className="no-print siaga-glossy-card rounded-[20px] p-5 sm:p-8"
+      className="no-print siaga-glossy-card rounded-[20px] p-6 sm:p-8"
     >
       <div>
         <h2
           id="heading-pembukuan"
-          className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0F172A]"
+          className="siaga-section-h2"
         >
           Pembukuan Cepat
         </h2>
-        <p className="mt-1 text-[15px] text-[#475569]">
+        <p className="mt-1.5 max-w-[65ch] text-[14px] leading-relaxed text-[#475569] sm:text-[15px]">
           Catat kas harian dengan bahasa sehari-hari. Sistem memisahkan pemasukan, beban usaha, dan indikasi prive.
         </p>
       </div>
 
-      <form onSubmit={handleParseSubmit} className="mt-5 space-y-3">
+      <form onSubmit={handleParseSubmit} className="mt-6 space-y-4">
         <div>
           <label
             htmlFor="raw-tx-input"
@@ -289,7 +289,7 @@ export default function QuickBookkeepingPanel({
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onSubmit={handleSaveDraft}
-            className="mt-5 rounded-[14px] bg-[#F4F7FC] p-5"
+            className="mt-6 rounded-[14px] bg-[#F4F7FC] p-5 sm:p-6"
           >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[15px] font-semibold text-[#0F172A]">Hasil Analisis Transaksi</h3>
@@ -460,7 +460,7 @@ export default function QuickBookkeepingPanel({
                       className="absolute inset-0 rounded-[8px] bg-[#E8F1FF]"
                     />
                   )}
-                  <span className="relative z-10">
+                  <span className="relative z-10 tabular-nums">
                     {filter.label} ({counts[filter.id]})
                   </span>
                 </button>

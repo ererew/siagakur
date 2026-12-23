@@ -289,7 +289,7 @@ export default function SiagaAssistantWidget({
                       className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`max-w-[90%] rounded-[16px] px-3.5 py-2.5 text-[13px] leading-[1.55] tabular-nums ${
+                        className={`max-w-[90%] rounded-[14px] px-3.5 py-2.5 text-[13px] leading-relaxed tabular-nums ${
                           isUser
                             ? 'bg-[#0F172A] text-[#FFFFFF]'
                             : 'border border-[#DCE4F0] bg-[#F4F7FC] text-[#0F172A]'
@@ -313,7 +313,7 @@ export default function SiagaAssistantWidget({
                         )}
 
                         {!isUser && msg.source && (
-                          <details className="mt-2 text-[11px] text-[#475569]">
+                          <details className="mt-2 text-[12px] text-[#475569]">
                             <summary className="inline-flex items-center font-medium hover:text-[#0F172A]">
                               Detail Teknis
                             </summary>

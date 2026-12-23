@@ -297,7 +297,7 @@ export default function LandingPage() {
   return (
     <main id="main-workspace" className="bg-[#FFFFFF] text-[#0F172A]">
       {/* Band 1: White Canvas + Oversized Sunlight Hero Container */}
-      <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-5 sm:px-6 md:px-8 md:pt-7">
+      <div className="mx-auto max-w-[1312px] px-4 pb-12 pt-6 sm:px-6 md:pt-8 lg:px-8">
         <section ref={heroRef} className="nera-hero-surface p-6 sm:p-10 lg:p-14">
           <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <motion.div
@@ -323,7 +323,7 @@ export default function LandingPage() {
               </h1>
 
               <p
-                className="clearday-hero-fade mt-5 max-w-xl text-[16px] leading-[1.6] text-[#F8FAFC] sm:text-[18px]"
+                className="clearday-hero-fade mt-6 max-w-[58ch] text-[16px] leading-relaxed text-[#F8FAFC] sm:text-[18px]"
                 style={{ animationDelay: '240ms' }}
               >
                 Catat kas harian usaha dengan bahasa sehari-hari, pantau rasio cicilan aman, dan
@@ -380,7 +380,7 @@ export default function LandingPage() {
               </div>
 
               {/* Measured Live Counters */}
-              <div className="mt-9 min-h-[78px] border-t border-[#FFFFFF]/30 pt-5">
+              <div className="mt-8 min-h-[78px] border-t border-[#FFFFFF]/30 pt-6">
                 {statsLoading ? (
                   <p className="text-[13px] text-[#E8F1FF]">Memuat ringkasan data</p>
                 ) : statsError ? (
@@ -416,9 +416,9 @@ export default function LandingPage() {
               style={prefersReduced ? undefined : { y: heroCardY }}
               className="min-w-0 lg:col-span-5"
             >
-              <div className="siaga-glossy-card rounded-[20px] p-5 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-6">
+              <div className="siaga-glossy-card rounded-[20px] p-6 text-[#0F172A] shadow-[0_24px_80px_0_rgba(15,23,42,0.22)] sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#0F172A]">
+                  <h2 className="text-[18px] font-bold leading-[1.25] tracking-[-0.02em] text-[#0F172A]">
                     Coba Catat Transaksi Cepat
                   </h2>
                   {srcMeta && (
@@ -427,7 +427,7 @@ export default function LandingPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[14px] text-[#475569]">
+                <p className="mt-1.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
                   Ketik catatan kas harian untuk melihat pemisahan kas usaha dan pengeluaran pribadi
                 </p>
 
@@ -525,15 +525,15 @@ export default function LandingPage() {
       </div>
 
       {/* Band 2: Split Color-Block 3-Column Feature Pillars Grid */}
-      <section className="nera-split-band py-12">
-        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <section className="nera-split-band py-16">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {THREE_PILLARS.map((pillar, idx) => (
               <ScrollFadeUp key={pillar.num} delay={idx * 0.05} className="h-full">
                 <InteractiveTiltCard
                   as="article"
                   maxTilt={4}
-                  className="siaga-glossy-card flex h-full flex-col justify-between rounded-[16px] p-6"
+                  className="siaga-glossy-card flex h-full flex-col justify-between rounded-[20px] p-6 sm:p-8"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -547,7 +547,7 @@ export default function LandingPage() {
                     <h2 className="nera-heading-sm mt-4 text-[#0F172A]">
                       {pillar.title}
                     </h2>
-                    <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">
+                    <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-[#475569]">
                       {pillar.body}
                     </p>
                   </div>
@@ -559,14 +559,14 @@ export default function LandingPage() {
       </section>
 
       {/* Band 3: Clean 2x2 Capability Grid (Semua yang Dibutuhkan UMKM untuk Siap KUR) */}
-      <section id="fitur" className="border-t border-[#DCE4F0] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
-          <ScrollFadeUp className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <section id="fitur" className="border-t border-[#DCE4F0] bg-[#FFFFFF] py-16 md:py-20">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 lg:px-8">
+          <ScrollFadeUp className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <h2 className="nera-display-sm text-[#0F172A]">
                 Semua yang Dibutuhkan UMKM untuk Siap KUR
               </h2>
-              <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">
+              <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-[#475569]">
                 Satu ruang kerja terpadu untuk merapikan pembukuan harian, memisahkan kas pribadi, dan menyiapkan berkas pengajuan KUR
               </p>
             </div>
@@ -591,13 +591,13 @@ export default function LandingPage() {
             </div>
           </ScrollFadeUp>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {UMKM_CAPABILITIES.map((card, idx) => (
               <ScrollFadeUp key={card.id} delay={idx * 0.06} className="h-full">
                 <InteractiveTiltCard
                   as="article"
                   maxTilt={3.5}
-                  className={`siaga-glossy-card flex h-full flex-col justify-between rounded-[20px] p-6 sm:p-7 ${
+                  className={`siaga-glossy-card flex h-full flex-col justify-between rounded-[20px] p-6 sm:p-8 ${
                     card.recommended
                       ? 'clearday-sheen-surface border border-[#2563EB]/35 shadow-[0_14px_32px_-20px_rgba(37,99,235,0.22)]'
                       : ''
@@ -609,12 +609,12 @@ export default function LandingPage() {
                         {card.title}
                       </h3>
                       {card.recommended && (
-                        <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-[#E8F1FF] px-3 text-[11px] font-bold text-[#1249B8]">
+                        <span className="inline-flex h-6 shrink-0 items-center rounded-md bg-[#E8F1FF] px-3 text-[12px] font-bold text-[#1249B8]">
                           Mulai Cepat
                         </span>
                       )}
                     </div>
-                    <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">{card.focus}</p>
+                    <p className="mt-3 max-w-[65ch] text-[14px] leading-relaxed text-[#475569]">{card.focus}</p>
                   </div>
                   <div className="mt-6">
                     <AppLink
@@ -636,10 +636,10 @@ export default function LandingPage() {
       </section>
 
       {/* Band 4: White Canvas - Segmented Toggle Showcase */}
-      <section className="bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
+      <section className="bg-[#FFFFFF] py-16 md:py-20">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 lg:px-8">
           <ScrollFadeUp>
-            <InteractiveTiltCard tilt={false} className="siaga-glossy-card rounded-[20px] p-6 sm:p-10">
+            <InteractiveTiltCard tilt={false} className="siaga-glossy-card rounded-[20px] p-6 sm:p-8 lg:p-10">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div
                   role="tablist"
@@ -679,19 +679,19 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <div className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+              <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
                   <h3 className="text-[28px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F172A] sm:text-[34px]">
                     {segmentData.title}
                   </h3>
-                  <p className="mt-3 text-[16px] leading-[1.6] text-[#475569]">
+                  <p className="mt-3 max-w-[65ch] text-[16px] leading-relaxed text-[#475569]">
                     {segmentData.description}
                   </p>
-                  <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     {segmentData.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 rounded-[12px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[13px] font-medium text-[#0F172A]"
+                        className="flex items-start gap-2.5 rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[13px] font-medium leading-snug text-[#0F172A]"
                       >
                         <span
                           aria-hidden="true"
@@ -707,7 +707,7 @@ export default function LandingPage() {
                   </ul>
                 </div>
 
-                <div className="flex flex-col items-start justify-between gap-5 rounded-[16px] border border-[#DCE4F0] bg-[#F4F7FC] p-6 lg:col-span-4">
+                <div className="flex flex-col items-start justify-between gap-6 rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] p-6 lg:col-span-4">
                   <div className="flex items-center gap-3.5">
                     <SiagaMascotBadge size="lg" />
                     <div>
@@ -734,8 +734,8 @@ export default function LandingPage() {
       </section>
 
       {/* Band 5: Full-Bleed Surface (#F4F7FC) - Interactive 4-Step How SiagaKur Works */}
-      <section id="cara-kerja" className="border-t border-[#DCE4F0] bg-[#F4F7FC] py-16">
-        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
+      <section id="cara-kerja" className="border-t border-[#DCE4F0] bg-[#F4F7FC] py-16 md:py-20">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 lg:px-8">
           <ScrollFadeUp className="max-w-3xl">
             <span className="inline-flex h-8 items-center rounded-md bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
               Alur Kerja Terverifikasi
@@ -743,12 +743,12 @@ export default function LandingPage() {
             <h2 className="nera-display-sm mt-3 text-[#0F172A]">
               Cara Kerja SiagaKur dalam 4 Tahap
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.6] text-[#475569]">
+            <p className="mt-3 max-w-[65ch] text-[16px] leading-relaxed text-[#475569]">
               Klik setiap tahapan untuk melihat bagaimana catatan kas harian berubah menjadi berkas siap-bank
             </p>
           </ScrollFadeUp>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             <ScrollFadeUp delay={0.06} className="lg:col-span-5">
               <div className="relative pl-7">
                 <div
@@ -812,22 +812,22 @@ export default function LandingPage() {
             </ScrollFadeUp>
 
             <ScrollFadeUp delay={0.12} className="lg:col-span-7">
-              <div role="tabpanel" className="siaga-glossy-card rounded-[20px] p-6 sm:p-9">
+              <div role="tabpanel" className="siaga-glossy-card rounded-[20px] p-6 sm:p-8">
                 <span className="inline-flex h-8 items-center rounded-full bg-[#E8F1FF] px-3.5 text-[12px] font-bold text-[#1249B8]">
                   Tahap {activeStep.num}
                 </span>
-                <h3 className="nera-heading-sm mt-3.5 text-[#0F172A]">
+                <h3 className="nera-heading-sm mt-4 text-[#0F172A]">
                   {activeStep.title}
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-[#475569]">
+                <p className="mt-3 max-w-[65ch] text-[16px] leading-relaxed text-[#475569]">
                   {activeStep.detail}
                 </p>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-6 space-y-3">
                   {activeStep.points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 rounded-[12px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[14px] font-medium text-[#0F172A]"
+                      className="flex items-start gap-2.5 rounded-[14px] border border-[#DCE4F0] bg-[#F4F7FC] px-4 py-3.5 text-[14px] font-medium text-[#0F172A]"
                     >
                       <span
                         aria-hidden="true"
@@ -860,19 +860,19 @@ export default function LandingPage() {
       </section>
 
       {/* Band 6: Rounded Dark Navy CTA Card on White Canvas */}
-      <section className="bg-[#FFFFFF] py-14 md:py-16">
-        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 md:px-8">
+      <section className="bg-[#FFFFFF] py-16 md:py-20">
+        <div className="mx-auto max-w-[1312px] px-4 sm:px-6 lg:px-8">
           <ScrollFadeUp>
-            <div className="nera-dark-cta-band siaga-glossy-navy relative overflow-hidden rounded-[28px] border border-[#2563EB]/30 p-7 shadow-[0_24px_60px_-24px_rgba(11,19,40,0.45)] sm:p-10 lg:p-12">
+            <div className="nera-dark-cta-band siaga-glossy-navy relative overflow-hidden rounded-[24px] border border-[#2563EB]/30 p-6 shadow-[0_24px_60px_-24px_rgba(11,19,40,0.45)] sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                 <div className="lg:col-span-7">
                   <h2 className="text-[30px] font-bold leading-[1.08] tracking-[-0.03em] text-[#FFFFFF] sm:text-[42px]">
                     Siap Rapikan Pembukuan Usaha Anda Hari Ini?
                   </h2>
-                  <p className="mt-3.5 max-w-xl text-[15px] leading-[1.6] text-[#DBEAFE] sm:text-[16px]">
+                  <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-[#DBEAFE] sm:text-[16px]">
                     Pisahkan kas usaha dari kebutuhan pribadi dan susun berkas pengajuan KUR yang jelas dalam satu workspace
                   </p>
-                  <div className="mt-7">
+                  <div className="mt-8">
                     <AppLink
                       to={user ? defaultHomeForRole(user.role) : '/masuk'}
                       className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] bg-[#FFFFFF] py-1.5 pl-6 pr-2 text-[14px] font-bold text-[#1249B8] shadow-[0_12px_26px_0_rgba(15,23,42,0.18)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#F4F7FC] active:scale-[0.98]"

@@ -136,12 +136,12 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
 
   return (
     <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
-    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:px-8">
       <div className="max-w-2xl">
-        <h1 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] md:text-[42px]">
+        <h1 className="siaga-page-h1">
           {mode === 'REGISTER' ? 'Daftar Akun UMKM Baru' : 'Masuk ke SiagaKur'}
         </h1>
-        <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">
+        <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
           Masuk dengan akun Anda pada form berikut, atau gunakan mode cepat UMKM pada daftar profil contoh untuk langsung mencoba workspace
         </p>
         <div className="mt-4 lg:hidden">
@@ -172,7 +172,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
       </div>
 
       {user && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#2563EB]/25 bg-[#E8F1FF] px-4 py-3 text-[14px] text-[#0F172A]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#2563EB]/25 bg-[#E8F1FF] px-4 py-3 text-[14px] leading-relaxed text-[#0F172A]">
           <span>
             Anda saat ini masuk sebagai{' '}
             <strong>{user.organization_name || user.full_name}</strong> ({user.email}). Memilih
@@ -193,7 +193,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         <ScrollFadeUp className="lg:col-span-5">
         <section
           aria-label={mode === 'REGISTER' ? 'Form pendaftaran UMKM' : 'Form masuk akun'}
-          className="siaga-glossy-card rounded-[20px] p-6 sm:p-7"
+          className="siaga-glossy-card rounded-[20px] p-6 sm:p-8"
         >
           <div className="grid grid-cols-2 gap-1.5 rounded-[12px] bg-[#F4F7FC] p-1 ring-1 ring-[#DCE4F0]">
             <button
@@ -236,7 +236,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
           )}
 
           {mode === 'LOGIN' ? (
-            <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4">
               <div>
                 <label htmlFor="auth-email" className="text-[13px] font-medium text-[#0F172A]">
                   Alamat Email
@@ -278,7 +278,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               </button>
             </form>
           ) : (
-            <form onSubmit={handleRegisterSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleRegisterSubmit} className="mt-6 space-y-4">
               <div>
                 <label htmlFor="reg-business" className="text-[13px] font-medium text-[#0F172A]">
                   Nama Usaha UMKM
@@ -432,14 +432,14 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
         <section
           id="mode-cepat-umkm"
           aria-label="Masuk mode cepat khusus UMKM"
-          className="siaga-glossy-card scroll-mt-24 rounded-[20px] p-6 sm:p-7"
+          className="siaga-glossy-card scroll-mt-24 rounded-[20px] p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#0F172A]">
+              <h2 className="siaga-section-h2">
                 Masuk Mode Cepat UMKM
               </h2>
-              <p className="mt-1 text-[14px] text-[#475569]">
+              <p className="mt-1.5 max-w-[65ch] text-[14px] leading-relaxed text-[#475569]">
                 Pilih salah satu profil usaha contoh di bawah untuk langsung mencoba pembukuan, simulasi KUR, dan Asisten Siaga
               </p>
             </div>
@@ -456,7 +456,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
               Belum ada profil UMKM contoh di database. Jalankan seed database terlebih dahulu.
             </p>
           ) : (
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-6 space-y-3">
               {demoAccounts
                 .filter((a) => a.role === 'UMKM_OWNER')
                 .sort((a, b) => {
@@ -475,7 +475,7 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                   return (
                     <div
                       key={acc.email}
-                      className={`flex flex-col justify-between gap-3 rounded-[14px] border p-4 sm:flex-row sm:items-center ${
+                      className={`flex flex-col justify-between gap-4 rounded-[14px] border p-4 sm:flex-row sm:items-center ${
                         isCurrent || isDefaultStarter
                           ? 'border-[#2563EB]/35 bg-[#E8F1FF]'
                           : 'border-[#DCE4F0] bg-[#F4F7FC]'
@@ -487,16 +487,16 @@ export default function AuthPage({ initialMode = 'LOGIN', onAuthSuccess }) {
                             {acc.business_name || acc.organization_name || acc.full_name}
                           </p>
                           <span
-                            className={`inline-flex h-5 items-center rounded-full px-2.5 text-[11px] font-semibold ${scenarioMeta.badgeClass}`}
+                            className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-semibold ${scenarioMeta.badgeClass}`}
                           >
                             {scenarioMeta.badge}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[12px] text-[#475569]">
+                        <p className="mt-1 text-[12px] text-[#475569]">
                           <span>Email: </span>
                           <span className="font-semibold text-[#0F172A]">{acc.email}</span>
                         </p>
-                        <p className="mt-1 text-[12px] text-[#475569]">{acc.demo_hint}</p>
+                        <p className="mt-1 max-w-[60ch] text-[12px] leading-relaxed text-[#475569]">{acc.demo_hint}</p>
                       </div>
 
                       <div className="flex shrink-0 flex-wrap items-center gap-2">

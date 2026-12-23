@@ -101,12 +101,12 @@ export default function BankPortalPage({ onNotify }) {
 
   if (!canAccess) {
     return (
-      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-12 md:px-8">
-        <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center">
-          <h1 className="text-[24px] font-medium text-[#0F172A]">
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 text-center sm:p-8">
+          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
             Portal Analis KUR Mitra Perbankan
           </h1>
-          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#475569]">
+          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
             Masuk menggunakan akun Analis Bank atau Super Admin untuk meninjau berkas Dossier KUR
             dari UMKM yang telah memberikan izin akses bank.
           </p>
@@ -130,13 +130,14 @@ export default function BankPortalPage({ onNotify }) {
   };
 
   return (
-    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
+    <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:px-8">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0F172A] md:text-[36px]">
+          <h1 className="siaga-page-h1">
             Verifikasi Pengajuan KUR Mitra Bank
           </h1>
-          <p className="mt-1.5 max-w-2xl text-[15px] text-[#475569]">
+          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
             Hanya menampilkan UMKM yang mengizinkan berbagi Dossier KUR; transaksi harian mentah tetap privat
           </p>
         </div>
@@ -160,59 +161,59 @@ export default function BankPortalPage({ onNotify }) {
           Memuat antrean Dossier KUR yang diizinkan pemilik UMKM...
         </div>
       ) : (
-        <div className="mt-6 space-y-6">
+        <div className="mt-8 space-y-6">
           {data?.summary_note && (
-            <div className="rounded-[20px] border border-[#176B39]/20 bg-[#DFF5E4]/55 p-5">
+            <div className="rounded-[20px] border border-[#176B39]/20 bg-[#DFF5E4]/65 p-6">
               <p className="text-[13px] font-semibold text-[#176B39]">
                 Ringkasan antrean analis KUR
               </p>
-              <p className="mt-1 text-[14px] text-[#0F172A]">{data.summary_note}</p>
+              <p className="mt-1.5 max-w-[65ch] text-[14px] leading-relaxed text-[#0F172A]">{data.summary_note}</p>
             </div>
           )}
 
-          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Menunggu Peninjauan</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1249B8]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#1249B8]">
                 {counts.waiting_count}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Disetujui Bank</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#176B39]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#176B39]">
                 {counts.approved_count}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Revisi / Belum Disetujui</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#C5221F]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#C5221F]">
                 {counts.revision_count + counts.rejected_count}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Total Memberi Izin Akses</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {counts.consented_total}
               </dd>
             </div>
           </dl>
 
           {(data?.submissions || []).length === 0 ? (
-            <ScrollFadeUp className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center text-[14px] text-[#475569]">
+            <ScrollFadeUp className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center text-[14px] leading-relaxed text-[#475569]">
               Belum ada UMKM yang mengaktifkan izin akses bank. Pemilik UMKM dapat menyalakannya dari
-              menu Profil Usaha, Legalitas & Izin Bank.
+              menu Profil Usaha, Legalitas &amp; Izin Bank.
             </ScrollFadeUp>
           ) : (
             <ScrollFadeUp delay={0.06} className="overflow-x-auto rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF]">
               <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
                 <thead>
-                  <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold uppercase tracking-wide text-[#475569]">
-                    <th className="px-5 py-3.5">Nama Usaha & Pemilik</th>
-                    <th className="px-4 py-3.5">Kecamatan & Sektor</th>
-                    <th className="px-4 py-3.5">Skor & Rasio Cicilan</th>
+                  <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold text-[#475569]">
+                    <th className="px-6 py-3.5">Nama Usaha &amp; Pemilik</th>
+                    <th className="px-4 py-3.5">Kecamatan &amp; Sektor</th>
+                    <th className="px-4 py-3.5">Skor &amp; Rasio Cicilan</th>
                     <th className="px-4 py-3.5">Plafon Pengajuan</th>
                     <th className="px-4 py-3.5">Status Bank</th>
-                    <th className="px-5 py-3.5 text-right">Aksi Analis</th>
+                    <th className="px-6 py-3.5 text-right">Aksi Analis</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DCE4F0]">
@@ -223,22 +224,22 @@ export default function BankPortalPage({ onNotify }) {
                       READINESS_GRADE_META[sub.readiness_grade] || READINESS_GRADE_META.SIAP;
                     return (
                       <tr key={sub.umkm_id} className="hover:bg-[#F4F7FC]">
-                        <td className="px-5 py-4">
+                        <td className="px-6 py-4">
                           <p className="font-semibold text-[#0F172A]">{sub.business_name}</p>
-                          <p className="text-[12px] text-[#475569]">
+                          <p className="mt-0.5 text-[12px] tabular-nums text-[#475569]">
                             {sub.owner_name} | Legalitas {sub.legal_completeness_count}/3
                           </p>
                         </td>
                         <td className="px-4 py-4">
                           <p className="font-medium text-[#0F172A]">{sub.district}</p>
-                          <p className="text-[12px] text-[#475569]">{sub.sector}</p>
+                          <p className="mt-0.5 text-[12px] text-[#475569]">{sub.sector}</p>
                         </td>
                         <td className="px-4 py-4">
                           <div className="flex items-center gap-2">
                             <span className="font-semibold tabular-nums text-[#0F172A]">
                               {sub.readiness_score}/100
                             </span>
-                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium tabular-nums ${gMeta.lightBadgeClass}`}>
+                            <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium tabular-nums ${gMeta.lightBadgeClass}`}>
                               DSR {formatPercent(sub.dsr_percent)}
                             </span>
                           </div>
@@ -254,7 +255,7 @@ export default function BankPortalPage({ onNotify }) {
                             {bMeta.label}
                           </span>
                         </td>
-                        <td className="px-5 py-4 text-right">
+                        <td className="px-6 py-4 text-right">
                           <button
                             type="button"
                             onClick={() => openReviewModal(sub)}
@@ -292,7 +293,7 @@ export default function BankPortalPage({ onNotify }) {
               initial={{ opacity: 0, y: 10, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.985 }}
-              className="clearday-float-shadow w-full max-w-2xl overflow-y-auto rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-7"
+              className="clearday-float-shadow w-full max-w-2xl overflow-y-auto rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8"
               style={{ maxHeight: 'calc(100vh - 2rem)' }}
             >
               <div className="flex items-start justify-between gap-3">
@@ -300,10 +301,10 @@ export default function BankPortalPage({ onNotify }) {
                   <span className="inline-flex h-6 items-center rounded-full bg-[#DFF5E4] px-2.5 text-[12px] font-semibold text-[#176B39]">
                     Izin Akses Bank Aktif
                   </span>
-                  <h2 id="bank-review-modal-title" className="mt-2 text-[22px] font-semibold text-[#0F172A]">
+                  <h2 id="bank-review-modal-title" className="mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
                     Dossier KUR: {selected.business_name}
                   </h2>
-                  <p className="text-[13px] text-[#475569]">
+                  <p className="mt-1 text-[13px] text-[#475569]">
                     Pemilik: {selected.owner_name} | Kec. {selected.district} | Sektor: {selected.sector}
                   </p>
                 </div>
@@ -320,26 +321,26 @@ export default function BankPortalPage({ onNotify }) {
                 </button>
               </div>
 
-              <dl className="mt-5 grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+              <dl className="mt-6 grid grid-cols-2 gap-4 text-[13px] sm:grid-cols-4">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Skor Kesiapan</dt>
-                  <dd className="mt-1 text-[18px] font-semibold tabular-nums text-[#1249B8]">
+                  <dd className="mt-1 text-[18px] font-bold tracking-[-0.02em] tabular-nums text-[#1249B8]">
                     {selected.readiness_score}/100
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Rasio DSR</dt>
-                  <dd className="mt-1 text-[18px] font-semibold tabular-nums text-[#0F172A]">
+                  <dd className="mt-1 text-[18px] font-bold tracking-[-0.02em] tabular-nums text-[#0F172A]">
                     {formatPercent(selected.dsr_percent)}
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Laba Bersih / Bln</dt>
                   <dd className="mt-1 font-semibold tabular-nums text-[#176B39]">
                     {formatIdr(selected.monthly_net_profit)}
                   </dd>
                 </div>
-                <div className="rounded-[14px] bg-[#F4F7FC] p-3 ring-1 ring-[#DCE4F0]">
+                <div className="rounded-[14px] bg-[#F4F7FC] p-3.5 ring-1 ring-[#DCE4F0]">
                   <dt className="text-[#475569]">Rekomendasi Plafon</dt>
                   <dd className="mt-1 font-semibold tabular-nums text-[#0F172A]">
                     {formatIdr(selected.recommended_plafon)}
@@ -359,14 +360,14 @@ export default function BankPortalPage({ onNotify }) {
                 </span>
               </div>
 
-              <div className="mt-4 rounded-[16px] bg-[#F4F7FC] p-4 text-[13px] text-[#0F172A]">
+              <div className="mt-4 rounded-[14px] bg-[#F4F7FC] p-4 text-[13px] text-[#0F172A]">
                 <p className="font-semibold">
                   Ringkasan Dossier KUR{' '}
                   {selected.dossier_approved_at
                     ? `(Disetujui Pemilik: ${formatDateTimeId(selected.dossier_approved_at)})`
                     : '(Menunggu persetujuan akhir Dossier pemilik usaha)'}
                 </p>
-                <p className="mt-1 leading-relaxed text-[#475569]">
+                <p className="mt-1.5 max-w-[65ch] leading-relaxed text-[#475569]">
                   {selected.dossier_narrative ||
                     'Pemilik usaha telah menyalakan izin akses bank, namun belum menuntaskan persetujuan akhir Dossier pemilik usaha.'}
                 </p>
@@ -461,5 +462,6 @@ export default function BankPortalPage({ onNotify }) {
         )}
       </AnimatePresence>
     </main>
+    </div>
   );
 }

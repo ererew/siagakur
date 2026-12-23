@@ -110,12 +110,12 @@ export default function AdminPortalPage({ pathname, onNotify }) {
 
   if (!isSuperAdmin) {
     return (
-      <main id="main-workspace" className="mx-auto max-w-[960px] px-5 pb-20 pt-12 md:px-8">
-        <div className="rounded-[24px] border border-[#DCE4F0] bg-[#FFFFFF] p-8 text-center">
-          <h1 className="text-[24px] font-medium text-[#0F172A]">
+      <main id="main-workspace" className="mx-auto max-w-[960px] px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 text-center sm:p-8">
+          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
             Portal Khusus Super Admin SiagaKur
           </h1>
-          <p className="mx-auto mt-2 max-w-lg text-[14px] text-[#475569]">
+          <p className="mx-auto mt-2.5 max-w-[60ch] text-[14px] leading-relaxed text-[#475569]">
             Halaman pengelolaan peran pengguna dan kesehatan sistem hanya dapat dibuka dengan
             akun Administrator Sistem.
           </p>
@@ -131,17 +131,18 @@ export default function AdminPortalPage({ pathname, onNotify }) {
   }
 
   return (
-    <main id="main-workspace" className="mx-auto max-w-[1312px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
+    <div className="siaga-dashboard-backdrop min-h-[calc(100vh-72px)]">
+    <main id="main-workspace" className="mx-auto max-w-[1312px] px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:px-8">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-[#0F172A] md:text-[36px]">
+          <h1 className="siaga-page-h1">
             {view === 'PENGGUNA'
               ? 'Kelola Pengguna & Hak Akses'
               : view === 'SISTEM'
                 ? 'Kesehatan Sistem & Layanan AI'
                 : 'Portal Super Admin SiagaKur'}
           </h1>
-          <p className="mt-1.5 text-[15px] text-[#475569]">
+          <p className="mt-2.5 max-w-[65ch] text-[15px] leading-relaxed text-[#475569] sm:text-[16px]">
             {view === 'PENGGUNA'
               ? 'Atur peran akun pengguna; peran Super Admin dikunci untuk keamanan sistem'
               : 'Ringkasan kesehatan layanan, penggunaan mode AI, dan catatan gangguan terbaru'}
@@ -181,12 +182,12 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           Memuat data administrasi...
         </div>
       ) : view === 'IKHTISAR' && systemData ? (
-        <div className="mt-6 space-y-6">
-          <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-5">
+        <div className="mt-8 space-y-6">
+          <div className="rounded-[20px] border border-[#2563EB]/30 bg-[#E8F1FF]/85 p-6">
             <p className="text-[13px] font-semibold text-[#1249B8]">
               Status sistem terkini
             </p>
-            <p className="mt-1 text-[14px] tabular-nums text-[#0F172A]">
+            <p className="mt-1.5 max-w-[70ch] text-[14px] leading-relaxed tabular-nums text-[#0F172A]">
               {systemData.metrics.total_users} akun terdaftar ({systemData.metrics.total_umkm} profil UMKM,{' '}
               {systemData.metrics.total_transactions} transaksi), ukuran basis data{' '}
               <strong>{systemData.metrics.db_size_pretty}</strong>, mode pencatatan aktif:{' '}
@@ -197,18 +198,18 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PORTAL_SHORTCUTS.map((card, idx) => (
               <ScrollFadeUp key={card.to} delay={idx * 0.05} className="h-full">
                 <AppLink
                   to={card.to}
-                  className="wayfarer-lift-card flex h-full flex-col justify-between rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6"
+                  className="siaga-glossy-card wayfarer-lift-card flex h-full flex-col justify-between rounded-[20px] p-6 sm:p-8"
                 >
                   <div>
-                    <h2 className="text-[18px] font-semibold text-[#0F172A]">{card.title}</h2>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#475569]">{card.desc}</p>
+                    <h2 className="text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#0F172A]">{card.title}</h2>
+                    <p className="mt-2.5 max-w-[42ch] text-[13px] leading-relaxed text-[#475569]">{card.desc}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center text-[13px] font-semibold text-[#1249B8]">
+                  <span className="mt-5 inline-flex items-center text-[13px] font-semibold text-[#1249B8]">
                     Buka Modul
                   </span>
                 </AppLink>
@@ -217,14 +218,14 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </div>
         </div>
       ) : view === 'PENGGUNA' ? (
-        <div className="mt-6 overflow-x-auto rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF]">
+        <div className="mt-8 overflow-x-auto rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF]">
           <table className="w-full min-w-[700px] border-collapse text-left text-[14px]">
             <thead>
-              <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold uppercase tracking-wide text-[#475569]">
-                <th className="px-5 py-3.5">Nama Usaha / Organisasi</th>
+              <tr className="border-b border-[#DCE4F0] bg-[#F4F7FC] text-[12px] font-semibold text-[#475569]">
+                <th className="px-6 py-3.5">Nama Usaha / Organisasi</th>
                 <th className="px-4 py-3.5">Email Akun</th>
                 <th className="px-4 py-3.5">Peran Aktif</th>
-                <th className="px-5 py-3.5 text-right">Ubah Peran</th>
+                <th className="px-6 py-3.5 text-right">Ubah Peran</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#DCE4F0]">
@@ -233,11 +234,11 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                 const locked = u.role === 'SUPER_ADMIN';
                 return (
                   <tr key={u.id} className="hover:bg-[#F4F7FC]">
-                    <td className="px-5 py-4">
+                    <td className="px-6 py-4">
                       <p className="font-semibold text-[#0F172A]">
                         {u.business_name || u.organization_name || u.full_name}
                       </p>
-                      <p className="text-[12px] text-[#475569]">{u.full_name}</p>
+                      <p className="mt-0.5 text-[12px] text-[#475569]">{u.full_name}</p>
                     </td>
                     <td className="px-4 py-4 text-[#475569]">{u.email}</td>
                     <td className="px-4 py-4">
@@ -245,7 +246,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                         {rMeta.shortLabel}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-right">
+                    <td className="px-6 py-4 text-right">
                       {locked ? (
                         <span className="text-[13px] font-medium text-[#475569]">
                           Dikunci (Database)
@@ -277,29 +278,29 @@ export default function AdminPortalPage({ pathname, onNotify }) {
         </div>
       ) : systemData ? (
         /* TAB 3: OBSERVABILITAS SISTEM */
-        <div className="mt-6 space-y-6">
-          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+        <div className="mt-8 space-y-6">
+          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Total Pengguna</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {systemData.metrics.total_users}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Total Profil UMKM</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#0F172A]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#0F172A]">
                 {systemData.metrics.total_umkm}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Ukuran Basis Data</dt>
-              <dd className="mt-2 text-[28px] font-semibold tabular-nums text-[#1249B8]">
+              <dd className="mt-2 text-[28px] font-bold tracking-[-0.025em] tabular-nums text-[#1249B8]">
                 {systemData.metrics.db_size_pretty}
               </dd>
             </div>
-            <div className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-5">
+            <div className="siaga-glossy-card rounded-[20px] p-5 sm:p-6">
               <dt className="text-[13px] font-medium text-[#475569]">Status Basis Data</dt>
-              <dd className="mt-2 inline-flex items-center gap-2 text-[22px] font-semibold text-[#176B39]">
+              <dd className="mt-2 inline-flex items-center gap-2 text-[22px] font-bold tracking-[-0.02em] text-[#176B39]">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#176B39]" />
                 <span>Sehat</span>
               </dd>
@@ -308,16 +309,16 @@ export default function AdminPortalPage({ pathname, onNotify }) {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* AI Invocation Telemetry */}
-            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 lg:col-span-7">
+            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[18px] font-semibold text-[#0F172A]">
+                <h2 className="siaga-section-h2">
                   Pemakaian Layanan AI vs Mode Otomatis (7 Hari)
                 </h2>
-                <span className="inline-flex h-6 items-center rounded-full bg-[#F4F7FC] px-2.5 text-[12px] font-medium text-[#475569]">
+                <span className="inline-flex h-6 items-center rounded-full bg-[#F4F7FC] px-2.5 text-[12px] font-medium tabular-nums text-[#475569]">
                   Batas respons: {systemData.metrics.groq_timeout_ms}ms
                 </span>
               </div>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
                 Saat layanan AI tidak aktif atau lambat, sistem otomatis beralih ke mode lokal agar transaksi tetap lancar.
               </p>
 
@@ -366,16 +367,16 @@ export default function AdminPortalPage({ pathname, onNotify }) {
             </section>
 
             {/* Server Error Logs */}
-            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 lg:col-span-5">
-              <h2 className="text-[18px] font-semibold text-[#0F172A]">
+            <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
+              <h2 className="siaga-section-h2">
                 Catatan Gangguan Server
               </h2>
-              <p className="mt-1 text-[13px] text-[#475569]">
+              <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-[#475569]">
                 Mencatat gangguan teknis yang terjadi pada layanan server.
               </p>
 
               {systemData.recent_errors.length === 0 ? (
-                <div className="mt-5 rounded-[16px] bg-[#DFF5E4]/65 p-4 text-[13px] font-medium text-[#176B39]">
+                <div className="mt-5 rounded-[14px] bg-[#DFF5E4]/65 p-4 text-[13px] font-medium leading-relaxed text-[#176B39]">
                   Tidak ada gangguan tercatat. Seluruh layanan berjalan normal.
                 </div>
               ) : (
@@ -383,7 +384,7 @@ export default function AdminPortalPage({ pathname, onNotify }) {
                   {systemData.recent_errors.map((errItem) => (
                     <div key={errItem.id} className="py-3 text-[13px]">
                       <p className="font-semibold text-[#C5221F]">{errItem.error_message}</p>
-                      <p className="mt-0.5 text-[12px] text-[#475569]">
+                      <p className="mt-0.5 font-mono text-[12px] text-[#475569]">
                         {errItem.route_path} | {formatRelativeTimeId(errItem.created_at)}
                       </p>
                     </div>
@@ -394,13 +395,13 @@ export default function AdminPortalPage({ pathname, onNotify }) {
           </div>
 
           {/* Access Control Summary */}
-          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6">
+          <section className="rounded-[20px] border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#0F172A]">
+                <h2 className="siaga-section-h2">
                   Ringkasan Hak Akses Halaman
                 </h2>
-                <p className="mt-1 text-[13px] text-[#475569]">
+                <p className="mt-1.5 max-w-[65ch] text-[13px] leading-relaxed text-[#475569]">
                   Daftar halaman yang dapat diakses oleh masing-masing peran pengguna
                 </p>
               </div>
@@ -412,23 +413,23 @@ export default function AdminPortalPage({ pathname, onNotify }) {
               </AppLink>
             </div>
 
-            <div className="mt-4 divide-y divide-[#DCE4F0]">
+            <div className="mt-5 divide-y divide-[#DCE4F0]">
               {systemData.permission_matrix.map((row) => (
                 <div
                   key={row.route}
-                  className="flex flex-col justify-between gap-2 py-3 text-[13px] sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-2.5 py-3.5 text-[13px] sm:flex-row sm:items-center"
                 >
-                  <div>
-                    <code className="rounded bg-[#F4F7FC] px-2 py-0.5 font-semibold text-[#0F172A]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <code className="rounded-[6px] border border-[#DCE4F0] bg-[#F4F7FC] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#0F172A]">
                       {row.route}
                     </code>
-                    <span className="ml-2 text-[#475569]">{row.description}</span>
+                    <span className="leading-relaxed text-[#475569]">{row.description}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {row.roles.map((r) => (
                       <span
                         key={r}
-                        className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-medium ${(ROLE_META[r] || ROLE_META.UMKM_OWNER).badgeClass}`}
+                        className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium ${(ROLE_META[r] || ROLE_META.UMKM_OWNER).badgeClass}`}
                       >
                         {(ROLE_META[r] || ROLE_META.UMKM_OWNER).shortLabel}
                       </span>
@@ -441,5 +442,6 @@ export default function AdminPortalPage({ pathname, onNotify }) {
         </div>
       ) : null}
     </main>
+    </div>
   );
 }

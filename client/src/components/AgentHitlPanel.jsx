@@ -169,17 +169,17 @@ export default function AgentHitlPanel({
     <section
       id="panel-hitl"
       aria-labelledby="heading-hitl"
-      className="no-print siaga-glossy-card rounded-[20px] p-5 sm:p-8"
+      className="no-print siaga-glossy-card rounded-[20px] p-6 sm:p-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <h2
             id="heading-hitl"
-            className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#0F172A]"
+            className="siaga-section-h2"
           >
             Audit Kelayakan dan Persetujuan Pemilik
           </h2>
-          <p className="mt-1 text-[15px] text-[#475569]">
+          <p className="mt-1.5 max-w-[65ch] text-[14px] leading-relaxed text-[#475569] sm:text-[15px]">
             Sistem menandai transaksi meragukan dan menunggu konfirmasi Anda sebelum membuka dossier bank.
           </p>
         </div>
@@ -405,10 +405,10 @@ export default function AgentHitlPanel({
             Belum ada proposal audit. Klik <strong className="text-[#0F172A]">Jalankan Audit KUR</strong> di atas untuk memulai pemeriksaan berkas.
           </div>
         ) : (
-          <div className="mt-3 space-y-5">
-            <div className="rounded-[14px] bg-[#F4F7FC] p-5">
+          <div className="mt-4 space-y-6">
+            <div className="rounded-[14px] bg-[#F4F7FC] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[13px] font-medium text-[#475569]">
+                <span className="text-[13px] font-medium tabular-nums text-[#475569]">
                   Proposal #{latestProposal.id} | {formatDateTimeId(latestProposal.created_at)}
                 </span>
                 <span
@@ -421,7 +421,7 @@ export default function AgentHitlPanel({
                 </span>
               </div>
 
-              <p className="mt-3 text-[15px] leading-[1.55] text-[#0F172A]">
+              <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-[#0F172A]">
                 {latestProposal.ai_narrative}
               </p>
 
@@ -528,7 +528,7 @@ export default function AgentHitlPanel({
             </div>
 
             {/* Jejak agent_audit_logs dalam accordion Detail Teknis */}
-            <details className="rounded-[18px] bg-[#F4F7FC] p-3">
+            <details className="rounded-[14px] bg-[#F4F7FC] p-4">
               <summary className="flex min-h-[40px] items-center justify-between gap-3 px-2 text-[14px] font-medium text-[#0F172A]">
                 <span className="min-w-0">Detail Teknis &amp; Jejak Audit ({auditLogs.length} langkah)</span>
                 <span className="shrink-0 whitespace-nowrap text-[12px] text-[#475569]">Buka rincian</span>

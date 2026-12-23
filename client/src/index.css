@@ -201,6 +201,29 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.siaga-page-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 2.6vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--nera-ink);
+}
+
+.siaga-section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--nera-ink);
+}
+
+.siaga-prose {
+  max-width: 65ch;
+  line-height: 1.65;
+}
+
 .clearday-ease {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
